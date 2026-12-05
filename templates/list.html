@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}{{ table.title }}{% endblock %}
+{% block content %}
+<div class="page-head">
+    <h1>{{ table.title }}</h1>
+    <a class="btn" href="{{ url_for('add_row', name=name) }}">+ Add</a>
+</div>
+
+<form class="filters" method="get">
+    <input type="text" name="q" value="{{ search }}" placeholder="Search...">
+    {% if table.date_col %}
+        <label>From <input type="date" name="from" value="{{ date_from }}"></label>
+        <label>To <input type="date" name="to" value="{{ date_to }}"></label>
+    {% endif %}
+    <button type="submit">Filter</button>
+    <a href="{{ url_for('list_rows', name=name) }}">Clear</a>
+</form>
+
+<p class="count">{{ rows|length }} record(s)</p>
+
+{% if rows %}
+<table>
+    <tr>
+        {% for c in columns %}<th>{{ c }}</th>{% endfor %}
+        <th></th>
+    </tr>
+    {% for r in rows %}
+    <tr>
+        {% for c in columns %}
+            <td>{{ '' if r[c] is none else r[c] }}</td>
+        {% endfor %}
+        <td class="actions">
+            {% set keys = {} %}
+            {% for k in table.pk %}{% set _ = keys.update({k: r[k]}) %}{% endfor %}
+            <a href="{{ url_for('edit_row', name=name, **keys) }}">Edit</a>
+            <form method="post" action="{{ url_for('delete_row', name=name) }}"
+                  onsubmit="return confirm('Delete this record?');">
+                {% for k, v in keys.items() %}<input type="hidden" name="{{ k }}" value="{{ v }}">{% endfor %}
+                <button type="submit" class="link danger">Delete</button>
+            </form>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% else %}
+<p class="empty">No records found.</p>
+{% endif %}
+{% endblock %}

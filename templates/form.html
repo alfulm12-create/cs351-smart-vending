@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Edit' if editing else 'Add' }} - {{ table.title }}{% endblock %}
+{% block content %}
+<h1>{{ 'Edit' if editing else 'Add' }} - {{ table.title }}</h1>
+
+{% if editing %}
+<p class="count">
+    {% for k, v in pk.items() %}{{ k }} = {{ v }}{{ ', ' if not loop.last }}{% endfor %}
+</p>
+{% endif %}
+
+<form method="post" class="form">
+    {% for f in table.fields %}
+        {% set value = current.get(f.name, '') %}
+        {% set locked = editing and (f.lock_on_edit or f.name in table.pk) %}
+        <label>
+            {{ f.label }}{% if not f.optional %} <span class="req">*</span>{% endif %}
+
+            {% if f.type == 'fk' %}
+                <select name="{{ f.name }}" {{ 'disabled' if locked }} {{ 'required' if not f.optional }}>
+                    <option value="">-- choose --</option>
+                    {% for o in options[f.name] %}
+                        <option value="{{ o.id }}" {{ 'selected' if value|string == o.id|string }}>{{ o.label }}</option>
+                    {% endfor %}
+                </select>
+            {% elif f.type == 'choice' %}
+                <select name="{{ f.name }}" {{ 'required' if not f.optional }}>
+                    <option value="">-- choose --</option>
+                    {% for o in f.options %}
+                        <option value="{{ o }}" {{ 'selected' if value == o }}>{{ o }}</option>
+                    {% endfor %}
+                </select>
+            {% elif f.type == 'textarea' %}
+                <textarea name="{{ f.name }}" maxlength="{{ f.max }}" rows="3">{{ value }}</textarea>
+            {% elif f.type == 'int' %}
+                <input type="number" step="1" name="{{ f.name }}" value="{{ value }}"
+                       {% if f.min is defined %}min="{{ f.min }}"{% endif %} {{ 'required' if not f.optional }}>
+            {% elif f.type == 'decimal' %}
+                <input type="number" step="0.01" name="{{ f.name }}" value="{{ value }}"
+                       {% if f.min is defined %}min="{{ f.min }}"{% endif %} {{ 'required' if not f.optional }}>
+            {% elif f.type == 'date' %}
+                <input type="date" name="{{ f.name }}" value="{{ value }}" {{ 'required' if not f.optional }}>
+            {% elif f.type == 'datetime' %}
+                <input type="datetime-local" name="{{ f.name }}" value="{{ value }}" {{ 'required' if not f.optional }}>
+            {% else %}
+                <input type="text" name="{{ f.name }}" value="{{ value }}" maxlength="{{ f.max }}"
+                       {{ 'required' if not f.optional }}>
+            {% endif %}
+
+            {% if locked %}<small>This field cannot be changed.</small>{% endif %}
+        </label>
+    {% endfor %}
+
+    <div class="form-actions">
+        <button type="submit" class="btn">Save</button>
+        <a href="{{ url_for('list_rows', name=name) }}">Cancel</a>
+    </div>
+</form>
+{% endblock %}

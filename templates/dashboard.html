@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<h1>Dashboard</h1>
+
+<div class="cards">
+    <div class="card"><span>{{ counts.active_machines }} / {{ counts.machines }}</span>Active machines</div>
+    <div class="card"><span>{{ counts.products }}</span>Products</div>
+    <div class="card"><span>{{ counts.revenue_7d }} SAR</span>Revenue (last 7 days)</div>
+    <div class="card {{ 'warn' if counts.low_stock }}"><span>{{ counts.low_stock }}</span>Low-stock alerts</div>
+    <div class="card {{ 'warn' if counts.expiry }}"><span>{{ counts.expiry }}</span>Expiry alerts</div>
+</div>
+
+<div class="two-cols">
+    <section>
+        <h2>Low stock (active machines)</h2>
+        {% if low_stock %}
+        <table>
+            <tr><th>Machine</th><th>Product</th><th>Sellable</th><th>Minimum</th></tr>
+            {% for r in low_stock %}
+            <tr><td>{{ r.MachineCode }}</td><td>{{ r.ProductName }}</td>
+                <td class="bad">{{ r.SellableQty }}</td><td>{{ r.MinimumStockLevel }}</td></tr>
+            {% endfor %}
+        </table>
+        {% else %}<p class="empty">No low-stock items.</p>{% endif %}
+    </section>
+
+    <section>
+        <h2>Expired or expiring within 7 days</h2>
+        {% if expiry %}
+        <table>
+            <tr><th>Batch</th><th>Machine</th><th>Product</th><th>Expiry</th><th>Qty</th><th>Alert</th></tr>
+            {% for r in expiry %}
+            <tr><td>#{{ r.BatchID }}</td><td>{{ r.MachineCode }}</td><td>{{ r.ProductName }}</td>
+                <td>{{ r.ExpiryDate }}</td><td>{{ r.QuantityRemaining }}</td>
+                <td class="{{ 'bad' if r.DaysLeft < 0 else 'soon' }}">{{ r.AlertType }}</td></tr>
+            {% endfor %}
+        </table>
+        {% else %}<p class="empty">No expiry alerts.</p>{% endif %}
+    </section>
+</div>
+
+<section>
+    <h2>Sales per machine</h2>
+    <table>
+        <tr><th>Machine</th><th>Location</th><th>Status</th><th>Sales</th><th>Units sold</th><th>Revenue (SAR)</th></tr>
+        {% for r in machines %}
+        <tr><td>{{ r.MachineCode }}</td><td>{{ r.LocationName }}</td>
+            <td><span class="tag {{ r.Status|lower }}">{{ r.Status }}</span></td>
+            <td>{{ r.NumberOfSales }}</td><td>{{ r.UnitsSold }}</td><td>{{ r.Revenue }}</td></tr>
+        {% endfor %}
+    </table>
+</section>
+{% endblock %}

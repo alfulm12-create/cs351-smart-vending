@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Reports{% endblock %}
+{% block content %}
+<h1>Reports</h1>
+
+<form class="filters" method="get">
+    <select name="r">
+        {% for k, rep in reports.items() %}
+            <option value="{{ k }}" {{ 'selected' if k == key }}>{{ rep[0] }}</option>
+        {% endfor %}
+    </select>
+    <label>From <input type="date" name="from" value="{{ date_from }}"></label>
+    <label>To <input type="date" name="to" value="{{ date_to }}"></label>
+    <button type="submit">Show</button>
+</form>
+
+<h2>{{ title }}</h2>
+<p class="count">{{ date_from }} to {{ date_to }}</p>
+
+{% if rows %}
+<table>
+    <tr>{% for c in columns %}<th>{{ c }}</th>{% endfor %}</tr>
+    {% for r in rows %}
+    <tr>{% for c in columns %}<td>{{ r[c] }}</td>{% endfor %}</tr>
+    {% endfor %}
+</table>
+{% else %}
+<p class="empty">No results for this period.</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Smart Vending{% endblock %} - Smart Vending System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<aside class="sidebar">
+    <div class="brand">Smart Vending<br><small>Management System</small></div>
+    <nav>
+        <a href="{{ url_for('dashboard') }}" class="{{ 'active' if request.endpoint == 'dashboard' }}">Dashboard</a>
+        <a href="{{ url_for('reports') }}" class="{{ 'active' if request.endpoint == 'reports' }}">Reports</a>
+        <div class="nav-title">Data</div>
+        {% for key, t in TABLES.items() %}
+            <a href="{{ url_for('list_rows', name=key) }}"
+               class="{{ 'active' if request.view_args and request.view_args.get('name') == key }}">{{ t.title }}</a>
+        {% endfor %}
+    </nav>
+    <div class="footer">CS351 - UPM</div>
+</aside>
+
+<main class="content">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="msg {{ category }}">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+</main>
+</body>
+</html>
