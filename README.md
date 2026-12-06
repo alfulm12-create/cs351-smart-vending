@@ -1,5 +1,14 @@
 # Smart Vending Machine Management System - CS351 Deliverable 3
 
+## Live demo
+
+**Open the system in your browser, no installation needed:**
+https://alfulm12-create.github.io/cs351-smart-vending/
+
+The demo runs fully in the browser (SQLite) with the same tables, constraints,
+triggers, views, sample data and all 49 queries. The submitted version is the
+Flask + MySQL code in this repository.
+
 MySQL 8 database + Flask web interface.
 
 ## Folder contents
@@ -13,6 +22,7 @@ sql/05_queries.sql         49 queries: 5+ per table, 2+ aggregates per table
 app.py                     Flask application (add / view / edit / delete for all tables)
 config.py                  MySQL connection settings
 templates/, static/        HTML pages and CSS
+docs/index.html            The live demo page (GitHub Pages)
 ```
 
 ## Quick start on Windows with XAMPP
