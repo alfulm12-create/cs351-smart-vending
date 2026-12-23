@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>شرح كود المشروع</title>
-<meta name="claude:search" content="Arabic guide that explains the code of a Smart Vending database project built with Flask and MySQL. A vending machine picture holds the 15 Python functions; pick an operation to see which functions run and in what order. Covers every file, function, table, trigger and view.">
+<meta name="claude:search" content="Arabic study guide that explains the code of a Smart Vending database project built with Flask and MySQL. A vending machine picture holds the 15 Python functions; pick an operation to see which functions run and in what order. Covers the full app.py and all five SQL files with colour-coded code, results for 49 queries,.">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Readex+Pro:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#171112);--ink:light-dark(#1d1416,#f6ecec);--red:light-dark(#c8102e,#d92a45);--mint:light-dark(#d5f0e6,#16382f);--mi:light-dark(#0b4a39,#b9ecdb);--mut:light-dark(#65565a,#bba9ac);--line:light-dark(#e6dcde,#3a2c2f);--code:light-dark(#f8f3f3,#221a1c);--rt:light-dark(#b50e29,#ff8b9b)}
@@ -10,7 +10,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 'Readex Pro',
 h1,h2,h3,h4,p,dl,dd,ol,ul{margin:0;padding:0}ol,ul{list-style:none}h1{font-size:clamp(32px,5vw,50px);line-height:1.25}h2{font-size:clamp(26px,3.4vw,36px);line-height:1.3;margin-bottom:10px}
 [dir=ltr]{unicode-bidi:isolate}code,pre,h4[dir],dt[dir],td b[dir],td bdi{font-family:'IBM Plex Mono',Consolas,monospace}
 p code{background:var(--code);padding:1px 6px;border-radius:4px;font-size:.9em}
-pre{overflow-x:auto;margin:0;background:var(--code);border-radius:8px;padding:12px 14px;font-size:13px;line-height:1.65;text-align:left}pre i{display:inline-block;width:3.4em;color:var(--mut);font-style:normal;user-select:none}
+pre{overflow-x:auto;margin:0;background:#1c1618;color:#f3ecec;border-radius:8px;padding:12px 14px;font-size:13px;line-height:1.65;text-align:left}pre i{display:inline-block;width:3.4em;color:#8d7d80;font-style:normal;user-select:none}pre b{font-weight:400}.k{color:#ff86a5}pre .k{font-weight:600}.s{color:#ffd766}.f{color:#6fd3f7}.n{color:#c4a5ff}.t{color:#8fe3a8}.c{color:#a3979a}
 .lead{color:var(--mut);max-width:62ch;margin-bottom:26px}a{color:inherit}:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
@@ -27,6 +27,8 @@ pre{overflow-x:auto;margin:0;background:var(--code);border-radius:8px;padding:12
 <div class="mach"><div class="shelf"><b>الاتصال بالقاعدة</b><div><a href="#f-get_connection" data-f="get_connection" dir="ltr"><span>get_connection</span><small>A1</small></a><a href="#f-query" data-f="query" dir="ltr"><span>query</span><small>A2</small></a><a href="#f-execute" data-f="execute" dir="ltr"><span>execute</span><small>A3</small></a><a href="#f-friendly_error" data-f="friendly_error" dir="ltr"><span>friendly_error</span><small>A4</small></a></div></div><div class="shelf"><b>دوال مساعدة</b><div><a href="#f-get_table" data-f="get_table" dir="ltr"><span>get_table</span><small>B1</small></a><a href="#f-load_options" data-f="load_options" dir="ltr"><span>load_options</span><small>B2</small></a><a href="#f-read_form" data-f="read_form" dir="ltr"><span>read_form</span><small>B3</small></a><a href="#f-pk_from_args" data-f="pk_from_args" dir="ltr"><span>pk_from_args</span><small>B4</small></a><a href="#f-inject_tables" data-f="inject_tables" dir="ltr"><span>inject_tables</span><small>B5</small></a></div></div><div class="shelf"><b>صفحات الموقع</b><div><a href="#f-dashboard" data-f="dashboard" dir="ltr"><span>dashboard</span><small>C1</small></a><a href="#f-list_rows" data-f="list_rows" dir="ltr"><span>list_rows</span><small>C2</small></a><a href="#f-add_row" data-f="add_row" dir="ltr"><span>add_row</span><small>C3</small></a><a href="#f-edit_row" data-f="edit_row" dir="ltr"><span>edit_row</span><small>C4</small></a><a href="#f-delete_row" data-f="delete_row" dir="ltr"><span>delete_row</span><small>C5</small></a><a href="#f-reports" data-f="reports" dir="ltr"><span>reports</span><small>C6</small></a></div></div><div class="tray" id="tray" aria-live="polite"></div></div></div></div>
 
 
+<style>.bar{position:sticky;top:0;z-index:5;background:#1c1618;color:#f3ecec;padding:9px max(5vw,16px);font-size:14px}.bar .in{display:flex;flex-wrap:wrap;gap:4px 20px}.bar nav{display:flex;gap:2px 16px;overflow-x:auto;flex:1 1 100%}.bar a{flex:none;color:#fff;padding:6px 0;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#ffffff66}.bar span::before{content:"";display:inline-block;width:11px;height:11px;border-radius:3px;background:currentColor;margin-inline-end:6px}html{scroll-padding-top:110px}article{scroll-margin-top:0!important}@media(max-width:700px){.bar{font-size:13px}.bar .in{gap:2px 12px}}article h4{text-align:right}.scroll[dir=ltr] table{margin-right:0}.use{color:var(--mut);margin-bottom:10px}</style>
+<div class="bar"><div class="in"><nav aria-label="الأقسام"><a href="#files">الملفات</a><a href="#functions" dir="ltr">app.py</a><a href="#tables">الجداول</a><a href="#triggers">Triggers</a><a href="#data">البيانات</a><a href="#views">Views</a><a href="#queries">الاستعلامات</a></nav><span class="k">أمر</span><span class="t">جدول أو View</span><span class="f">function</span><span class="s">نص</span><span class="n">رقم أو NEW / OLD</span><span class="c">تعليق</span></div></div>
 <style>.files{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 48px}.files h3{font-size:20px;border-bottom:3px solid var(--red);padding-bottom:6px}.files dl div,.words div{padding:11px 0;border-bottom:1px solid var(--line)}dt[dir=ltr]{font-weight:600;font-size:15px;text-align:right;overflow-wrap:anywhere}@media(max-width:760px){.files{grid-template-columns:minmax(0,1fr)}}</style>
 <div class="band" id="files"><div class="in"><h2>كل ملف وش فايدته</h2><p class="lead">فايدة كل ملف في جملة.</p><div class="files"><section><h3>قاعدة البيانات</h3><dl><div><dt dir="ltr">sql/01_create_tables.sql</dt><dd>ينشئ القاعدة والجداول التسعة بكل القيود. يحذف القاعدة القديمة أول.</dd></div><div><dt dir="ltr">sql/02_triggers.sql</dt><dd>سبع قواعد تشتغل تلقائياً على البيع والمكائن والدفعات.</dd></div><div><dt dir="ltr">sql/03_insert_data.sql</dt><dd>يعبي البيانات التجريبية. التواريخ محسوبة من يوم التشغيل.</dd></div><div><dt dir="ltr">sql/04_views.sql</dt><dd>ستة استعلامات محفوظة بأسماء.</dd></div><div><dt dir="ltr">sql/05_queries.sql</dt><dd>الـ 49 استعلام المطلوبة. الموقع ما يعتمد عليه.</dd></div></dl></section><section><h3>البرنامج</h3><dl><div><dt dir="ltr">app.py</dt><dd>قلب الموقع. فيه الـ 15 function وإعدادات الجداول والتقارير.</dd></div><div><dt dir="ltr">config.py</dt><dd>بيانات الاتصال. إذا تغير الباسورد نعدله هنا بس.</dd></div><div><dt dir="ltr">requirements.txt</dt><dd>أسماء المكتبات المطلوبة: Flask و PyMySQL و cryptography.</dd></div></dl></section><section><h3>شكل الصفحات</h3><dl><div><dt dir="ltr">templates/base.html</dt><dd>الإطار المشترك: القائمة الجانبية ومكان الرسائل. باقي الصفحات تنبني عليه.</dd></div><div><dt dir="ltr">templates/dashboard.html</dt><dd>الصفحة الرئيسية.</dd></div><div><dt dir="ltr">templates/list.html</dt><dd>جدول العرض، والبحث، وأزرار التعديل والحذف.</dd></div><div><dt dir="ltr">templates/form.html</dt><dd>فورم واحد للإضافة والتعديل. يرسم كل خانة حسب نوعها.</dd></div><div><dt dir="ltr">templates/reports.html</dt><dd>صفحة التقارير.</dd></div><div><dt dir="ltr">static/style.css</dt><dd>الألوان والخطوط والمسافات.</dd></div></dl></section><section><h3>التشغيل</h3><dl><div><dt dir="ltr">setup_database.bat</dt><dd>يشغّل ملفات SQL من 01 إلى 04 بالترتيب.</dd></div><div><dt dir="ltr">run_app.bat</dt><dd>يثبت المكتبات ويفتح المتصفح ويشغّل app.py.</dd></div><div><dt dir="ltr">README.md</dt><dd>تعريف المشروع وطريقة تشغيله في GitHub.</dd></div><div><dt dir="ltr">.gitignore</dt><dd>يقول لـ Git وش الملفات اللي يتجاهلها.</dd></div><div><dt dir="ltr">docs/index.html</dt><dd>نسخة الأونلاين. SQLite داخل المتصفح، بدون Flask ولا MySQL. موجود في GitHub بس.</dd></div></dl></section></div></div></div>
 
@@ -36,190 +38,717 @@ pre{overflow-x:auto;margin:0;background:var(--code);border-radius:8px;padding:12
 <style>
 .grp{font-size:22px;color:var(--rt);margin:38px 0 6px}article{border-top:2px solid var(--ink);padding:20px 0 30px;scroll-margin-top:12px}article header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}article h4{font-size:clamp(20px,3vw,26px)}
 .what{font-size:20px;font-weight:600;margin:6px 0 10px}article dl{display:flex;flex-wrap:wrap;gap:4px 36px;margin-bottom:16px}article dl div{display:flex;gap:8px}article dt{color:var(--mut)}
-article ol li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:18px;align-items:center;padding:7px 0}article ol li pre{order:2}@media(max-width:800px){article ol li{grid-template-columns:minmax(0,1fr);gap:6px;padding:10px 0}article ol li pre{order:0}}
+article ol li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:18px;align-items:center;padding:7px 0}article ol li pre{order:2}@media(max-width:800px){article ol li{grid-template-columns:minmax(0,1fr);gap:6px;padding:10px 0}article ol li pre{order:0}}
 </style>
-<div class="band" id="functions"><div class="in"><h2>كل function سطر سطر</h2><p class="lead">أرقام الأسطر نفس اللي في ملف app.py.</p><h3 class="grp">الاتصال بالقاعدة</h3><article id="f-get_connection"><header><h4 dir="ltr">get_connection()</h4></header>
-<p class="what">تفتح اتصال بقاعدة البيانات.</p><dl><div><dt>تاخذ</dt><dd>ولا شي</dd></div><div><dt>ترجّع</dt><dd>الاتصال</dd></div></dl><ol><li><pre dir="ltr"><code><i>21</i>def get_connection():
-<i>22</i>    return pymysql.connect(
+<div class="band" id="functions"><div class="in"><h2>ملف app.py كامل</h2><p class="lead">أرقام الأسطر نفس اللي في الملف الأصلي.</p><h3 class="grp">الإعدادات</h3><article><h4>بداية الملف</h4><p class="what">المكتبات اللي نحتاجها وتشغيل Flask.</p><ol><li><pre dir="ltr"><code><i>7</i><b class="k">from</b> datetime <b class="k">import</b> datetime, timedelta</code></pre><p>نحتاج التاريخ والوقت لصفحة التقارير وفورم البيع.</p></li><li><pre dir="ltr"><code><i>9</i><b class="k">import</b> pymysql
+<i>10</i><b class="k">from</b> flask <b class="k">import</b> Flask, flash, redirect, render_template, request, url_for</code></pre><p>PyMySQL تتكلم مع القاعدة. و Flask تسوي الموقع، ومنها ناخذ الأدوات اللي نستخدمها بس.</p></li><li><pre dir="ltr"><code><i>12</i><b class="k">import</b> config</code></pre><p>ملفنا إحنا، فيه بيانات الاتصال.</p></li><li><pre dir="ltr"><code><i>14</i>app = <b class="f">Flask</b>(__name__)
+<i>15</i>app.secret_key = config.SECRET_KEY</code></pre><p>ننشئ الموقع. المفتاح السري تحتاجه Flask عشان رسائل flash.</p></li></ol></article><article><h4>القاموس TABLES</h4><p class="what">أهم فكرة في المشروع: نوصف كل جدول هنا، ونفس الدوال تخدم التسعة. هذا جدول Machine مثال.</p><ol><li><pre dir="ltr"><code><i>116</i><b class="s">&quot;Machine&quot;</b>: {
+<i>117</i>    <b class="s">&quot;title&quot;</b>: <b class="s">&quot;Machines&quot;</b>,
+<i>118</i>    <b class="s">&quot;pk&quot;</b>: [<b class="s">&quot;MachineID&quot;</b>],</code></pre><p>اسم الجدول، والعنوان اللي يطلع للمستخدم، والمفتاح الأساسي. المفتاح قائمة لأن MachineStock مفتاحه عمودين.</p></li><li><pre dir="ltr"><code><i>119</i><b class="s">&quot;fields&quot;</b>: [
+<i>120</i>    {<b class="s">&quot;name&quot;</b>: <b class="s">&quot;MachineCode&quot;</b>, <b class="s">&quot;label&quot;</b>: <b class="s">&quot;Machine code&quot;</b>, <b class="s">&quot;type&quot;</b>: <b class="s">&quot;text&quot;</b>, <b class="s">&quot;max&quot;</b>: <b class="n">30</b>},</code></pre><p>fields هي خانات الفورم. هذي خانة نص أقصاها 30 حرف.</p></li><li><pre dir="ltr"><code><i>121</i>{<b class="s">&quot;name&quot;</b>: <b class="s">&quot;Status&quot;</b>, <b class="s">&quot;label&quot;</b>: <b class="s">&quot;Status&quot;</b>, <b class="s">&quot;type&quot;</b>: <b class="s">&quot;choice&quot;</b>,
+<i>122</i> <b class="s">&quot;options&quot;</b>: [<b class="s">&quot;Active&quot;</b>, <b class="s">&quot;Maintenance&quot;</b>, <b class="s">&quot;Inactive&quot;</b>], <b class="s">&quot;default&quot;</b>: <b class="s">&quot;Active&quot;</b>},</code></pre><p>choice يعني قائمة ثابتة: ثلاث حالات، والافتراضي Active.</p></li><li><pre dir="ltr"><code><i>123</i>{<b class="s">&quot;name&quot;</b>: <b class="s">&quot;LocationID&quot;</b>, <b class="s">&quot;label&quot;</b>: <b class="s">&quot;Location&quot;</b>, <b class="s">&quot;type&quot;</b>: <b class="s">&quot;fk&quot;</b>,
+<i>124</i> <b class="s">&quot;options_sql&quot;</b>: <b class="s">&quot;</b><b class="k">SELECT</b> LocationID <b class="k">AS</b> id, LocationName <b class="k">AS</b> label <b class="k">FROM</b> <b class="t">Location</b> <b class="k">ORDER</b> <b class="k">BY</b> LocationName<b class="s">&quot;</b>},</code></pre><p>fk يعني قائمة تجي من جدول ثاني. id ينحفظ، و label يشوفه المستخدم.</p></li><li><pre dir="ltr"><code><i>126</i><b class="s">&quot;list_sql&quot;</b>: <b class="s">&quot;&quot;&quot;</b><b class="k">SELECT</b> m.MachineID, m.MachineCode, m.Status, l.LocationName <b class="k">AS</b> <b class="t">Location</b>
+<i>127</i>               <b class="k">FROM</b> <b class="t">Machine</b> m <b class="k">JOIN</b> <b class="t">Location</b> l <b class="k">ON</b> l.LocationID = m.LocationID<b class="s">&quot;&quot;&quot;</b>,</code></pre><p>الاستعلام اللي يعرض الجدول. فيه JOIN عشان يطلع اسم الموقع بدل رقمه.</p></li><li><pre dir="ltr"><code><i>128</i><b class="s">&quot;search&quot;</b>: [<b class="s">&quot;m.MachineCode&quot;</b>, <b class="s">&quot;m.Status&quot;</b>, <b class="s">&quot;l.LocationName&quot;</b>],
+<i>129</i><b class="s">&quot;order&quot;</b>: <b class="s">&quot;m.MachineID&quot;</b>,</code></pre><p>الأعمدة اللي البحث يدور فيها، والترتيب.</p></li></ol></article><article><h4>نفس الفكرة لجدول Sale</h4><p class="what">فيه إعدادات زيادة ما هي في Machine.</p><ol><li><pre dir="ltr"><code><i>189</i><b class="s">&quot;Sale&quot;</b>: {
+<i>190</i>    <b class="s">&quot;title&quot;</b>: <b class="s">&quot;Sales&quot;</b>,
+<i>191</i>    <b class="s">&quot;pk&quot;</b>: [<b class="s">&quot;SaleID&quot;</b>],</code></pre><p>المفتاح SaleID.</p></li><li><pre dir="ltr"><code><i>192</i><b class="s">&quot;fields&quot;</b>: [
+<i>193</i>    {<b class="s">&quot;name&quot;</b>: <b class="s">&quot;BatchID&quot;</b>, <b class="s">&quot;label&quot;</b>: <b class="s">&quot;Batch&quot;</b>, <b class="s">&quot;type&quot;</b>: <b class="s">&quot;fk&quot;</b>, <b class="s">&quot;lock_on_edit&quot;</b>: <b class="k">True</b>,
+<i>194</i>     <b class="s">&quot;options_sql&quot;</b>: <b class="s">&quot;&quot;&quot;</b><b class="k">SELECT</b> b.BatchID <b class="k">AS</b> id,
+<i>195</i>                              <b class="f">CONCAT</b>(<b class="s">&#x27;#&#x27;</b>, b.BatchID, <b class="s">&#x27;  &#x27;</b>, m.MachineCode, <b class="s">&#x27; - &#x27;</b>, p.ProductName,
+<i>196</i>                                     <b class="s">&#x27;  (&#x27;</b>, b.QuantityRemaining, <b class="s">&#x27; left, expires &#x27;</b>, b.ExpiryDate, <b class="s">&#x27;)&#x27;</b>) <b class="k">AS</b> label
+<i>197</i>                       <b class="k">FROM</b> <b class="t">StockBatch</b> b
+<i>198</i>                       <b class="k">JOIN</b> <b class="t">Machine</b> m <b class="k">ON</b> m.MachineID = b.MachineID
+<i>199</i>                       <b class="k">JOIN</b> <b class="t">Product</b> p <b class="k">ON</b> p.ProductID = b.ProductID</code></pre><p>قائمة الدفعات. CONCAT تجمع الرقم والمكينة والمنتج والباقي في سطر واحد يفهمه المستخدم. و lock_on_edit تمنع تغيير الدفعة وقت التعديل.</p></li><li><pre dir="ltr"><code><i>200</i>                   <b class="k">ORDER</b> <b class="k">BY</b> m.MachineCode, p.ProductName, b.ExpiryDate<b class="s">&quot;&quot;&quot;</b>},
+<i>201</i>{<b class="s">&quot;name&quot;</b>: <b class="s">&quot;SaleDateTime&quot;</b>, <b class="s">&quot;label&quot;</b>: <b class="s">&quot;Date and time&quot;</b>, <b class="s">&quot;type&quot;</b>: <b class="s">&quot;datetime&quot;</b>, <b class="s">&quot;default&quot;</b>: <b class="s">&quot;now&quot;</b>},</code></pre><p>الوقت الافتراضي الحين، والكمية الافتراضية 1.</p></li><li><pre dir="ltr"><code><i>202</i>{<b class="s">&quot;name&quot;</b>: <b class="s">&quot;Quantity&quot;</b>, <b class="s">&quot;label&quot;</b>: <b class="s">&quot;Quantity&quot;</b>, <b class="s">&quot;type&quot;</b>: <b class="s">&quot;int&quot;</b>, <b class="s">&quot;min&quot;</b>: <b class="n">1</b>, <b class="s">&quot;default&quot;</b>: <b class="n">1</b>},
+<i>203</i>{<b class="s">&quot;name&quot;</b>: <b class="s">&quot;UnitPriceAtSale&quot;</b>, <b class="s">&quot;label&quot;</b>: <b class="s">&quot;Unit price (leave empty = current price)&quot;</b>,</code></pre><p>السعر اختياري. لو تركه فاضي، add_row تجيب السعر الحالي.</p></li><li><pre dir="ltr"><code><i>204</i> <b class="s">&quot;type&quot;</b>: <b class="s">&quot;decimal&quot;</b>, <b class="s">&quot;min&quot;</b>: <b class="s">&quot;0.01&quot;</b>, <b class="s">&quot;optional&quot;</b>: <b class="k">True</b>},
+<i>205</i>{<b class="s">&quot;name&quot;</b>: <b class="s">&quot;PaymentMethod&quot;</b>, <b class="s">&quot;label&quot;</b>: <b class="s">&quot;Payment method&quot;</b>, <b class="s">&quot;type&quot;</b>: <b class="s">&quot;choice&quot;</b>,</code></pre><p>طريقة الدفع: كاش أو بطاقة.</p></li><li><pre dir="ltr"><code><i>206</i>     <b class="s">&quot;options&quot;</b>: [<b class="s">&quot;Cash&quot;</b>, <b class="s">&quot;Card&quot;</b>]},
+<i>207</i>],
+<i>208</i><b class="s">&quot;list_sql&quot;</b>: <b class="s">&quot;&quot;&quot;</b><b class="k">SELECT</b> SaleID, SaleDateTime, MachineCode <b class="k">AS</b> <b class="t">Machine</b>, ProductName <b class="k">AS</b> <b class="t">Product</b>,</code></pre><p>العرض يجي من الـ View، فما نحتاج نكتب الـ JOIN مرة ثانية.</p></li><li><pre dir="ltr"><code><i>209</i>                      Quantity, UnitPriceAtSale, SaleValue, PaymentMethod
+<i>210</i>               <b class="k">FROM</b> <b class="t">vw_SalesDetails</b><b class="s">&quot;&quot;&quot;</b>,
+<i>211</i><b class="s">&quot;search&quot;</b>: [<b class="s">&quot;MachineCode&quot;</b>, <b class="s">&quot;ProductName&quot;</b>, <b class="s">&quot;PaymentMethod&quot;</b>],</code></pre><p>date_col هو العمود اللي تشتغل عليه فلترة من وإلى. والترتيب من الأحدث.</p></li></ol></article><h3 class="grp">الاتصال بالقاعدة</h3><article id="f-get_connection"><header><h4 dir="ltr">get_connection()</h4></header>
+<p class="what">تفتح اتصال بقاعدة البيانات.</p><dl><div><dt>تاخذ</dt><dd>ولا شي</dd></div><div><dt>ترجّع</dt><dd>الاتصال</dd></div></dl><ol><li><pre dir="ltr"><code><i>21</i><b class="k">def</b> <b class="f">get_connection</b>():
+<i>22</i>    <b class="k">return</b> pymysql.<b class="f">connect</b>(
 <i>23</i>        host=config.DB_HOST,
 <i>24</i>        port=config.DB_PORT,
 <i>25</i>        user=config.DB_USER,
 <i>26</i>        password=config.DB_PASSWORD,
-<i>27</i>        database=config.DB_NAME,</code></pre><p>تاخذ العنوان والمستخدم والباسورد واسم القاعدة من ملف <code dir="ltr">config.py</code> وتفتح الاتصال.</p></li><li><pre dir="ltr"><code><i>28</i>cursorclass=pymysql.cursors.DictCursor,</code></pre><p>كل صف يرجع كـ dict، يعني نوصل للعمود باسمه بدل رقمه.</p></li><li><pre dir="ltr"><code><i>29</i>autocommit=False,</code></pre><p>ما ينحفظ أي تغيير إلا لما نقول <code dir="ltr">commit</code> بأنفسنا.</p></li></ol></article><article id="f-query"><header><h4 dir="ltr">query()</h4></header>
-<p class="what">تقرأ من القاعدة. لكل أوامر SELECT.</p><dl><div><dt>تاخذ</dt><dd>أمر SQL والقيم</dd></div><div><dt>ترجّع</dt><dd>قائمة صفوف</dd></div></dl><ol><li><pre dir="ltr"><code><i>35</i>conn = get_connection()</code></pre><p>تفتح اتصال.</p></li><li><pre dir="ltr"><code><i>37</i>with conn.cursor() as cur:
-<i>38</i>    cur.execute(sql, params or ())
-<i>39</i>    return cur.fetchall()</code></pre><p>الـ cursor هو اللي ينفذ الأمر. <code dir="ltr">fetchall</code> ترجع كل الصفوف.</p></li><li><pre dir="ltr"><code><i>40</i>finally:
-<i>41</i>    conn.close()</code></pre><p>تقفل الاتصال دايماً، حتى لو صار خطأ.</p></li></ol></article><article id="f-execute"><header><h4 dir="ltr">execute()</h4></header>
-<p class="what">تغيّر البيانات. لكل INSERT و UPDATE و DELETE.</p><dl><div><dt>تاخذ</dt><dd>أمر SQL والقيم</dd></div><div><dt>ترجّع</dt><dd>ولا شي</dd></div></dl><ol><li><pre dir="ltr"><code><i>48</i>with conn.cursor() as cur:
-<i>49</i>    cur.execute(sql, params or ())
-<i>50</i>conn.commit()</code></pre><p>تنفذ الأمر، وإذا نجح <code dir="ltr">commit</code> يحفظه نهائياً.</p></li><li><pre dir="ltr"><code><i>51</i>except Exception:
-<i>52</i>    conn.rollback()      # failed operation leaves no partial data
-<i>53</i>    raise</code></pre><p>إذا فشل، <code dir="ltr">rollback</code> يلغي كل شي، و <code dir="ltr">raise</code> يمرر الخطأ للصفحة عشان تعرضه.</p></li><li><pre dir="ltr"><code><i>54</i>finally:
-<i>55</i>    conn.close()</code></pre><p>تقفل الاتصال في الحالتين.</p></li></ol></article><article id="f-friendly_error"><header><h4 dir="ltr">friendly_error()</h4></header>
-<p class="what">تحوّل رقم خطأ القاعدة لجملة مفهومة.</p><dl><div><dt>تاخذ</dt><dd>الخطأ</dd></div><div><dt>ترجّع</dt><dd>رسالة</dd></div></dl><ol><li><pre dir="ltr"><code><i>60</i>code, msg = err.args[0], err.args[1]</code></pre><p>كل خطأ يجي معه رقم ورسالة. تفصلهم.</p></li><li><pre dir="ltr"><code><i>61</i>if code == 1451:
-<i>62</i>    return &quot;Cannot delete or change this record because other records depend on it.&quot;
-<i>63</i>if code == 1452:
-<i>64</i>    return &quot;The selected parent record does not exist (for a batch, the product must first be added to that machine in Machine Stock).&quot;</code></pre><p><code dir="ltr">1451</code> تحاول تحذف سجل مربوط فيه سجلات. <code dir="ltr">1452</code> السجل الأب ما هو موجود.</p></li><li><pre dir="ltr"><code><i>65</i>if code == 1048:
-<i>66</i>    return &quot;Please fill in all required fields.&quot;
-<i>67</i>if code == 1062:
-<i>68</i>    return &quot;Duplicate value: &quot; + msg
-<i>69</i>if code in (3819, 4025):      # 3819 = MySQL, 4025 = MariaDB (XAMPP)
-<i>70</i>    return &quot;Invalid value (check constraint failed): &quot; + msg</code></pre><p><code dir="ltr">1048</code> خانة مطلوبة فاضية. <code dir="ltr">1062</code> قيمة مكررة. <code dir="ltr">3819</code> أو <code dir="ltr">4025</code> قيد CHECK رفض القيمة.</p></li><li><pre dir="ltr"><code><i>71</i>if code == 1644:          # message raised by our triggers
-<i>72</i>    return msg</code></pre><p><code dir="ltr">1644</code> رسالة كتبناها إحنا في الـ Trigger، فتنعرض مثل ما هي.</p></li><li><pre dir="ltr"><code><i>73</i>return f&quot;Database error {code}: {msg}&quot;</code></pre><p>أي خطأ ثاني يطلع برقمه.</p></li></ol></article><h3 class="grp">دوال مساعدة</h3><article id="f-get_table"><header><h4 dir="ltr">get_table()</h4></header>
-<p class="what">تجيب إعدادات الجدول المطلوب من القاموس TABLES.</p><dl><div><dt>تاخذ</dt><dd>اسم الجدول</dd></div><div><dt>ترجّع</dt><dd>الإعدادات أو None</dd></div></dl><ol><li><pre dir="ltr"><code><i>239</i>if name not in TABLES:
-<i>240</i>    return None</code></pre><p>إذا الاسم مو واحد من التسعة ترجع <code dir="ltr">None</code>، والصفحة تعطي 404.</p></li><li><pre dir="ltr"><code><i>241</i>return TABLES[name]</code></pre><p>إذا موجود ترجع إعداداته.</p></li></ol></article><article id="f-load_options"><header><h4 dir="ltr">load_options()</h4></header>
-<p class="what">تعبي القوائم المنسدلة في الفورم.</p><dl><div><dt>تاخذ</dt><dd>إعدادات الجدول</dd></div><div><dt>ترجّع</dt><dd>الاختيارات</dd></div></dl><ol><li><pre dir="ltr"><code><i>247</i>for f in table[&quot;fields&quot;]:
-<i>248</i>    if f[&quot;type&quot;] == &quot;fk&quot;:
-<i>249</i>        options[f[&quot;name&quot;]] = query(f[&quot;options_sql&quot;])</code></pre><p>تمر على الحقول، وأي حقل نوعه <code dir="ltr">fk</code> تجيب له الاختيارات من الجدول الثاني. مثال: قائمة المواقع لما تضيف مكينة.</p></li></ol></article><article id="f-read_form"><header><h4 dir="ltr">read_form()</h4></header>
-<p class="what">تقرأ اللي كتبه المستخدم في الفورم.</p><dl><div><dt>تاخذ</dt><dd>الإعدادات، وهل هو تعديل</dd></div><div><dt>ترجّع</dt><dd>العمود وقيمته</dd></div></dl><ol><li><pre dir="ltr"><code><i>257</i>if editing and (f.get(&quot;lock_on_edit&quot;) or f[&quot;name&quot;] in table[&quot;pk&quot;]):
-<i>258</i>    continue                       # these columns are not changed on edit</code></pre><p>وقت التعديل تتخطى المفتاح الأساسي والحقول المقفلة، لأنها ما تتغير.</p></li><li><pre dir="ltr"><code><i>259</i>raw = request.form.get(f[&quot;name&quot;], &quot;&quot;).strip()
-<i>260</i>if raw == &quot;&quot;:
-<i>261</i>    values[f[&quot;name&quot;]] = None       # NULL (only allowed for optional fields)</code></pre><p>الخانة الفاضية تصير <code dir="ltr">None</code>، يعني NULL في القاعدة.</p></li><li><pre dir="ltr"><code><i>262</i>elif f[&quot;type&quot;] == &quot;datetime&quot;:
-<i>263</i>    values[f[&quot;name&quot;]] = raw.replace(&quot;T&quot;, &quot; &quot;)</code></pre><p>المتصفح يحط حرف T بين التاريخ والوقت، فنبدله بمسافة.</p></li><li><pre dir="ltr"><code><i>264</i>    else:
-<i>265</i>        values[f[&quot;name&quot;]] = raw
-<i>266</i>return values</code></pre><p>الباقي ينحفظ مثل ما هو، وترجع كل القيم.</p></li></ol></article><article id="f-pk_from_args"><header><h4 dir="ltr">pk_from_args()</h4></header>
-<p class="what">تاخذ المفتاح الأساسي من الرابط.</p><dl><div><dt>تاخذ</dt><dd>الإعدادات</dd></div><div><dt>ترجّع</dt><dd>المفتاح وقيمته</dd></div></dl><ol><li><pre dir="ltr"><code><i>269</i>def pk_from_args(table):
-<i>270</i>    return {k: request.args.get(k) for k in table[&quot;pk&quot;]}</code></pre><p>تمر على أعمدة المفتاح وتجيب قيمتها من الرابط. تشتغل مع المفتاح المركّب حق MachineStock لأنها تمر على كل الأعمدة.</p></li></ol></article><article id="f-inject_tables"><header><h4 dir="ltr">inject_tables()</h4></header>
-<p class="what">تخلي قائمة الجداول متوفرة في كل الصفحات.</p><dl><div><dt>تاخذ</dt><dd>ولا شي</dd></div><div><dt>ترجّع</dt><dd>TABLES</dd></div></dl><ol><li><pre dir="ltr"><code><i>276</i>@app.context_processor
-<i>277</i>def inject_tables():
-<i>278</i>    return {&quot;TABLES&quot;: TABLES}</code></pre><p>القائمة الجانبية في <code dir="ltr">base.html</code> تحتاج أسماء الجداول في كل صفحة، وهذي توفرها تلقائياً.</p></li></ol></article><h3 class="grp">صفحات الموقع</h3><article id="f-dashboard"><header><h4 dir="ltr">dashboard()</h4></header>
-<p class="what">الصفحة الرئيسية: الأرقام والتنبيهات.</p><dl><div><dt>تاخذ</dt><dd>ولا شي</dd></div><div><dt>ترجّع</dt><dd>صفحة dashboard.html</dd></div></dl><ol><li><pre dir="ltr"><code><i>281</i>@app.route(&quot;/&quot;)
-<i>282</i>def dashboard():</code></pre><p>الرابط <code dir="ltr">/</code> يشغّل هذي الدالة.</p></li><li><pre dir="ltr"><code><i>283</i>counts = query(&quot;&quot;&quot;
-<i>284</i>    SELECT (SELECT COUNT(*) FROM Machine WHERE Status = &#x27;Active&#x27;) AS active_machines,
-<i>285</i>           (SELECT COUNT(*) FROM Machine)                         AS machines,
-<i>286</i>           (SELECT COUNT(*) FROM Product)                         AS products,
-<i>287</i>           (SELECT COALESCE(SUM(Quantity * UnitPriceAtSale), 0) FROM Sale
-<i>288</i>             WHERE SaleDateTime &gt;= CURDATE() - INTERVAL 7 DAY)    AS revenue_7d,
-<i>289</i>           (SELECT COUNT(*) FROM vw_LowStockAlerts)               AS low_stock,
-<i>290</i>           (SELECT COUNT(*) FROM vw_ExpiryAlerts)                 AS expiry
-<i>291</i>&quot;&quot;&quot;)[0]</code></pre><p>استعلام واحد يجيب خمس أرقام: المكائن الشغالة، كل المكائن، المنتجات، إيراد آخر 7 أيام، وعدد التنبيهات بنوعيها.</p></li><li><pre dir="ltr"><code><i>292</i>low_stock = query(&quot;SELECT * FROM vw_LowStockAlerts ORDER BY SellableQty&quot;)
-<i>293</i>expiry = query(&quot;SELECT * FROM vw_ExpiryAlerts ORDER BY DaysLeft&quot;)
-<i>294</i>machines = query(&quot;SELECT * FROM vw_MachineSalesSummary ORDER BY Revenue DESC&quot;)</code></pre><p>الجداول الثلاثة تحت تجي جاهزة من الـ Views.</p></li><li><pre dir="ltr"><code><i>295</i>return render_template(&quot;dashboard.html&quot;, counts=counts, low_stock=low_stock,
+<i>27</i>        database=config.DB_NAME,</code></pre><p>تاخذ العنوان والمستخدم والباسورد واسم القاعدة من ملف <code dir="ltr">config.py</code> وتفتح الاتصال.</p></li><li><pre dir="ltr"><code><i>28</i>cursorclass=pymysql.cursors.DictCursor,</code></pre><p>كل صف يرجع كـ dict، يعني نوصل للعمود باسمه بدل رقمه.</p></li><li><pre dir="ltr"><code><i>29</i>autocommit=<b class="k">False</b>,</code></pre><p>ما ينحفظ أي تغيير إلا لما نقول <code dir="ltr">commit</code> بأنفسنا.</p></li></ol></article><article id="f-query"><header><h4 dir="ltr">query()</h4></header>
+<p class="what">تقرأ من القاعدة. لكل أوامر SELECT.</p><dl><div><dt>تاخذ</dt><dd>أمر SQL والقيم</dd></div><div><dt>ترجّع</dt><dd>قائمة صفوف</dd></div></dl><ol><li><pre dir="ltr"><code><i>35</i>conn = <b class="f">get_connection</b>()</code></pre><p>تفتح اتصال.</p></li><li><pre dir="ltr"><code><i>37</i><b class="k">with</b> conn.<b class="f">cursor</b>() <b class="k">as</b> cur:
+<i>38</i>    cur.<b class="f">execute</b>(sql, params <b class="k">or</b> ())
+<i>39</i>    <b class="k">return</b> cur.<b class="f">fetchall</b>()</code></pre><p>الـ cursor هو اللي ينفذ الأمر. <code dir="ltr">fetchall</code> ترجع كل الصفوف.</p></li><li><pre dir="ltr"><code><i>40</i><b class="k">finally</b>:
+<i>41</i>    conn.<b class="f">close</b>()</code></pre><p>تقفل الاتصال دايماً، حتى لو صار خطأ.</p></li></ol></article><article id="f-execute"><header><h4 dir="ltr">execute()</h4></header>
+<p class="what">تغيّر البيانات. لكل INSERT و UPDATE و DELETE.</p><dl><div><dt>تاخذ</dt><dd>أمر SQL والقيم</dd></div><div><dt>ترجّع</dt><dd>ولا شي</dd></div></dl><ol><li><pre dir="ltr"><code><i>48</i><b class="k">with</b> conn.<b class="f">cursor</b>() <b class="k">as</b> cur:
+<i>49</i>    cur.<b class="f">execute</b>(sql, params <b class="k">or</b> ())
+<i>50</i>conn.<b class="f">commit</b>()</code></pre><p>تنفذ الأمر، وإذا نجح <code dir="ltr">commit</code> يحفظه نهائياً.</p></li><li><pre dir="ltr"><code><i>51</i><b class="k">except</b> Exception:
+<i>52</i>    conn.<b class="f">rollback</b>()      <b class="c"># failed operation leaves no partial data</b>
+<i>53</i>    <b class="k">raise</b></code></pre><p>إذا فشل، <code dir="ltr">rollback</code> يلغي كل شي، و <code dir="ltr">raise</code> يمرر الخطأ للصفحة عشان تعرضه.</p></li><li><pre dir="ltr"><code><i>54</i><b class="k">finally</b>:
+<i>55</i>    conn.<b class="f">close</b>()</code></pre><p>تقفل الاتصال في الحالتين.</p></li></ol></article><article id="f-friendly_error"><header><h4 dir="ltr">friendly_error()</h4></header>
+<p class="what">تحوّل رقم خطأ القاعدة لجملة مفهومة.</p><dl><div><dt>تاخذ</dt><dd>الخطأ</dd></div><div><dt>ترجّع</dt><dd>رسالة</dd></div></dl><ol><li><pre dir="ltr"><code><i>60</i>code, msg = err.args[<b class="n">0</b>], err.args[<b class="n">1</b>]</code></pre><p>كل خطأ يجي معه رقم ورسالة. تفصلهم.</p></li><li><pre dir="ltr"><code><i>61</i><b class="k">if</b> code == <b class="n">1451</b>:
+<i>62</i>    <b class="k">return</b> <b class="s">&quot;Cannot delete or change this record because other records depend on it.&quot;</b>
+<i>63</i><b class="k">if</b> code == <b class="n">1452</b>:
+<i>64</i>    <b class="k">return</b> <b class="s">&quot;The selected parent record does not exist (for a batch, the product must first be added to that machine in Machine Stock).&quot;</b></code></pre><p><code dir="ltr">1451</code> تحاول تحذف سجل مربوط فيه سجلات. <code dir="ltr">1452</code> السجل الأب ما هو موجود.</p></li><li><pre dir="ltr"><code><i>65</i><b class="k">if</b> code == <b class="n">1048</b>:
+<i>66</i>    <b class="k">return</b> <b class="s">&quot;Please fill in all required fields.&quot;</b>
+<i>67</i><b class="k">if</b> code == <b class="n">1062</b>:
+<i>68</i>    <b class="k">return</b> <b class="s">&quot;Duplicate value: &quot;</b> + msg
+<i>69</i><b class="k">if</b> code <b class="k">in</b> (<b class="n">3819</b>, <b class="n">4025</b>):      <b class="c"># 3819 = MySQL, 4025 = MariaDB (XAMPP)</b>
+<i>70</i>    <b class="k">return</b> <b class="s">&quot;Invalid value (check constraint failed): &quot;</b> + msg</code></pre><p><code dir="ltr">1048</code> خانة مطلوبة فاضية. <code dir="ltr">1062</code> قيمة مكررة. <code dir="ltr">3819</code> أو <code dir="ltr">4025</code> قيد CHECK رفض القيمة.</p></li><li><pre dir="ltr"><code><i>71</i><b class="k">if</b> code == <b class="n">1644</b>:          <b class="c"># message raised by our triggers</b>
+<i>72</i>    <b class="k">return</b> msg</code></pre><p><code dir="ltr">1644</code> رسالة كتبناها إحنا في الـ Trigger، فتنعرض مثل ما هي.</p></li><li><pre dir="ltr"><code><i>73</i><b class="k">return</b> f<b class="s">&quot;Database error {code}: {msg}&quot;</b></code></pre><p>أي خطأ ثاني يطلع برقمه.</p></li></ol></article><h3 class="grp">دوال مساعدة</h3><article id="f-get_table"><header><h4 dir="ltr">get_table()</h4></header>
+<p class="what">تجيب إعدادات الجدول المطلوب من القاموس TABLES.</p><dl><div><dt>تاخذ</dt><dd>اسم الجدول</dd></div><div><dt>ترجّع</dt><dd>الإعدادات أو None</dd></div></dl><ol><li><pre dir="ltr"><code><i>239</i><b class="k">if</b> name <b class="k">not</b> <b class="k">in</b> TABLES:
+<i>240</i>    <b class="k">return</b> <b class="k">None</b></code></pre><p>إذا الاسم مو واحد من التسعة ترجع <code dir="ltr">None</code>، والصفحة تعطي 404.</p></li><li><pre dir="ltr"><code><i>241</i><b class="k">return</b> TABLES[name]</code></pre><p>إذا موجود ترجع إعداداته.</p></li></ol></article><article id="f-load_options"><header><h4 dir="ltr">load_options()</h4></header>
+<p class="what">تعبي القوائم المنسدلة في الفورم.</p><dl><div><dt>تاخذ</dt><dd>إعدادات الجدول</dd></div><div><dt>ترجّع</dt><dd>الاختيارات</dd></div></dl><ol><li><pre dir="ltr"><code><i>247</i><b class="k">for</b> f <b class="k">in</b> table[<b class="s">&quot;fields&quot;</b>]:
+<i>248</i>    <b class="k">if</b> f[<b class="s">&quot;type&quot;</b>] == <b class="s">&quot;fk&quot;</b>:
+<i>249</i>        options[f[<b class="s">&quot;name&quot;</b>]] = <b class="f">query</b>(f[<b class="s">&quot;options_sql&quot;</b>])</code></pre><p>تمر على الحقول، وأي حقل نوعه <code dir="ltr">fk</code> تجيب له الاختيارات من الجدول الثاني. مثال: قائمة المواقع لما تضيف مكينة.</p></li></ol></article><article id="f-read_form"><header><h4 dir="ltr">read_form()</h4></header>
+<p class="what">تقرأ اللي كتبه المستخدم في الفورم.</p><dl><div><dt>تاخذ</dt><dd>الإعدادات، وهل هو تعديل</dd></div><div><dt>ترجّع</dt><dd>العمود وقيمته</dd></div></dl><ol><li><pre dir="ltr"><code><i>257</i><b class="k">if</b> editing <b class="k">and</b> (f.<b class="f">get</b>(<b class="s">&quot;lock_on_edit&quot;</b>) <b class="k">or</b> f[<b class="s">&quot;name&quot;</b>] <b class="k">in</b> table[<b class="s">&quot;pk&quot;</b>]):
+<i>258</i>    <b class="k">continue</b>                       <b class="c"># these columns are not changed on edit</b></code></pre><p>وقت التعديل تتخطى المفتاح الأساسي والحقول المقفلة، لأنها ما تتغير.</p></li><li><pre dir="ltr"><code><i>259</i>raw = request.form.<b class="f">get</b>(f[<b class="s">&quot;name&quot;</b>], <b class="s">&quot;&quot;</b>).<b class="f">strip</b>()
+<i>260</i><b class="k">if</b> raw == <b class="s">&quot;&quot;</b>:
+<i>261</i>    values[f[<b class="s">&quot;name&quot;</b>]] = <b class="k">None</b>       <b class="c"># NULL (only allowed for optional fields)</b></code></pre><p>الخانة الفاضية تصير <code dir="ltr">None</code>، يعني NULL في القاعدة.</p></li><li><pre dir="ltr"><code><i>262</i><b class="k">elif</b> f[<b class="s">&quot;type&quot;</b>] == <b class="s">&quot;datetime&quot;</b>:
+<i>263</i>    values[f[<b class="s">&quot;name&quot;</b>]] = raw.<b class="f">replace</b>(<b class="s">&quot;T&quot;</b>, <b class="s">&quot; &quot;</b>)</code></pre><p>المتصفح يحط حرف T بين التاريخ والوقت، فنبدله بمسافة.</p></li><li><pre dir="ltr"><code><i>264</i>    <b class="k">else</b>:
+<i>265</i>        values[f[<b class="s">&quot;name&quot;</b>]] = raw
+<i>266</i><b class="k">return</b> values</code></pre><p>الباقي ينحفظ مثل ما هو، وترجع كل القيم.</p></li></ol></article><article id="f-pk_from_args"><header><h4 dir="ltr">pk_from_args()</h4></header>
+<p class="what">تاخذ المفتاح الأساسي من الرابط.</p><dl><div><dt>تاخذ</dt><dd>الإعدادات</dd></div><div><dt>ترجّع</dt><dd>المفتاح وقيمته</dd></div></dl><ol><li><pre dir="ltr"><code><i>269</i><b class="k">def</b> <b class="f">pk_from_args</b>(table):
+<i>270</i>    <b class="k">return</b> {k: request.args.<b class="f">get</b>(k) <b class="k">for</b> k <b class="k">in</b> table[<b class="s">&quot;pk&quot;</b>]}</code></pre><p>تمر على أعمدة المفتاح وتجيب قيمتها من الرابط. تشتغل مع المفتاح المركّب حق MachineStock لأنها تمر على كل الأعمدة.</p></li></ol></article><article id="f-inject_tables"><header><h4 dir="ltr">inject_tables()</h4></header>
+<p class="what">تخلي قائمة الجداول متوفرة في كل الصفحات.</p><dl><div><dt>تاخذ</dt><dd>ولا شي</dd></div><div><dt>ترجّع</dt><dd>TABLES</dd></div></dl><ol><li><pre dir="ltr"><code><i>276</i><b class="f">@app.context_processor</b>
+<i>277</i><b class="k">def</b> <b class="f">inject_tables</b>():
+<i>278</i>    <b class="k">return</b> {<b class="s">&quot;TABLES&quot;</b>: TABLES}</code></pre><p>القائمة الجانبية في <code dir="ltr">base.html</code> تحتاج أسماء الجداول في كل صفحة، وهذي توفرها تلقائياً.</p></li></ol></article><h3 class="grp">صفحات الموقع</h3><article id="f-dashboard"><header><h4 dir="ltr">dashboard()</h4></header>
+<p class="what">الصفحة الرئيسية: الأرقام والتنبيهات.</p><dl><div><dt>تاخذ</dt><dd>ولا شي</dd></div><div><dt>ترجّع</dt><dd>صفحة dashboard.html</dd></div></dl><ol><li><pre dir="ltr"><code><i>281</i><b class="f">@app.route</b>(<b class="s">&quot;/&quot;</b>)
+<i>282</i><b class="k">def</b> <b class="f">dashboard</b>():</code></pre><p>الرابط <code dir="ltr">/</code> يشغّل هذي الدالة.</p></li><li><pre dir="ltr"><code><i>283</i>counts = <b class="f">query</b>(<b class="s">&quot;&quot;&quot;</b>
+<i>284</i>    <b class="k">SELECT</b> (<b class="k">SELECT</b> <b class="f">COUNT</b>(*) <b class="k">FROM</b> <b class="t">Machine</b> <b class="k">WHERE</b> Status = <b class="s">&#x27;Active&#x27;</b>) <b class="k">AS</b> active_machines,
+<i>285</i>           (<b class="k">SELECT</b> <b class="f">COUNT</b>(*) <b class="k">FROM</b> <b class="t">Machine</b>)                         <b class="k">AS</b> machines,
+<i>286</i>           (<b class="k">SELECT</b> <b class="f">COUNT</b>(*) <b class="k">FROM</b> <b class="t">Product</b>)                         <b class="k">AS</b> products,
+<i>287</i>           (<b class="k">SELECT</b> <b class="f">COALESCE</b>(<b class="f">SUM</b>(Quantity * UnitPriceAtSale), <b class="n">0</b>) <b class="k">FROM</b> <b class="t">Sale</b>
+<i>288</i>             <b class="k">WHERE</b> SaleDateTime &gt;= <b class="f">CURDATE</b>() - <b class="k">INTERVAL</b> <b class="n">7</b> <b class="k">DAY</b>)    <b class="k">AS</b> revenue_7d,
+<i>289</i>           (<b class="k">SELECT</b> <b class="f">COUNT</b>(*) <b class="k">FROM</b> <b class="t">vw_LowStockAlerts</b>)               <b class="k">AS</b> low_stock,
+<i>290</i>           (<b class="k">SELECT</b> <b class="f">COUNT</b>(*) <b class="k">FROM</b> <b class="t">vw_ExpiryAlerts</b>)                 <b class="k">AS</b> expiry
+<i>291</i><b class="s">&quot;&quot;&quot;</b>)[<b class="n">0</b>]</code></pre><p>استعلام واحد يجيب خمس أرقام: المكائن الشغالة، كل المكائن، المنتجات، إيراد آخر 7 أيام، وعدد التنبيهات بنوعيها.</p></li><li><pre dir="ltr"><code><i>292</i>low_stock = <b class="f">query</b>(<b class="s">&quot;</b><b class="k">SELECT</b> * <b class="k">FROM</b> <b class="t">vw_LowStockAlerts</b> <b class="k">ORDER</b> <b class="k">BY</b> SellableQty<b class="s">&quot;</b>)
+<i>293</i>expiry = <b class="f">query</b>(<b class="s">&quot;</b><b class="k">SELECT</b> * <b class="k">FROM</b> <b class="t">vw_ExpiryAlerts</b> <b class="k">ORDER</b> <b class="k">BY</b> DaysLeft<b class="s">&quot;</b>)
+<i>294</i>machines = <b class="f">query</b>(<b class="s">&quot;</b><b class="k">SELECT</b> * <b class="k">FROM</b> <b class="t">vw_MachineSalesSummary</b> <b class="k">ORDER</b> <b class="k">BY</b> Revenue <b class="k">DESC</b><b class="s">&quot;</b>)</code></pre><p>الجداول الثلاثة تحت تجي جاهزة من الـ Views.</p></li><li><pre dir="ltr"><code><i>295</i><b class="k">return</b> <b class="f">render_template</b>(<b class="s">&quot;dashboard.html&quot;</b>, counts=counts, low_stock=low_stock,
 <i>296</i>                       expiry=expiry, machines=machines)</code></pre><p>ترسل كل شي لملف الـ HTML.</p></li></ol></article><article id="f-list_rows"><header><h4 dir="ltr">list_rows()</h4></header>
-<p class="what">تعرض سجلات أي جدول. هذي الـ Read.</p><dl><div><dt>تاخذ</dt><dd>اسم الجدول</dd></div><div><dt>ترجّع</dt><dd>صفحة list.html</dd></div></dl><ol><li><pre dir="ltr"><code><i>299</i>@app.route(&quot;/t/&lt;name&gt;&quot;)
-<i>300</i>def list_rows(name):
-<i>301</i>    table = get_table(name)
-<i>302</i>    if table is None:
-<i>303</i>        return &quot;Unknown table&quot;, 404</code></pre><p>تجيب إعدادات الجدول، وإذا الاسم غلط ترجع 404.</p></li><li><pre dir="ltr"><code><i>308</i>search = request.args.get(&quot;q&quot;, &quot;&quot;).strip()
-<i>309</i>if search:
-<i>310</i>    cols = &quot;, &quot;.join(table[&quot;search&quot;])
-<i>311</i>    where.append(f&quot;CONCAT_WS(&#x27; &#x27;, {cols}) LIKE %s&quot;)
-<i>312</i>    params.append(f&quot;%{search}%&quot;)</code></pre><p>البحث: يدمج أعمدة البحث ويدور فيها بـ <code dir="ltr">LIKE</code>.</p></li><li><pre dir="ltr"><code><i>314</i>date_from = request.args.get(&quot;from&quot;, &quot;&quot;)
-<i>315</i>date_to = request.args.get(&quot;to&quot;, &quot;&quot;)
-<i>316</i>if table.get(&quot;date_col&quot;):
-<i>317</i>    if date_from:
-<i>318</i>        where.append(f&quot;DATE({table[&#x27;date_col&#x27;]}) &gt;= %s&quot;)
-<i>319</i>        params.append(date_from)
-<i>320</i>    if date_to:
-<i>321</i>        where.append(f&quot;DATE({table[&#x27;date_col&#x27;]}) &lt;= %s&quot;)
-<i>322</i>        params.append(date_to)</code></pre><p>فلترة من تاريخ إلى تاريخ، للجداول اللي فيها عمود تاريخ بس.</p></li><li><pre dir="ltr"><code><i>324</i>if where:
-<i>325</i>    sql += &quot; WHERE &quot; + &quot; AND &quot;.join(where)
-<i>326</i>sql += &quot; ORDER BY &quot; + table[&quot;order&quot;]</code></pre><p>تركّب الشروط بـ WHERE و AND، وترتب بـ ORDER BY.</p></li><li><pre dir="ltr"><code><i>328</i>rows = query(sql, params)
-<i>329</i>columns = list(rows[0].keys()) if rows else []
-<i>330</i>hidden = table.get(&quot;hide&quot;, [])
-<i>331</i>return render_template(&quot;list.html&quot;, name=name, table=table, rows=rows,
-<i>332</i>                       columns=[c for c in columns if c not in hidden],
+<p class="what">تعرض سجلات أي جدول. هذي الـ Read.</p><dl><div><dt>تاخذ</dt><dd>اسم الجدول</dd></div><div><dt>ترجّع</dt><dd>صفحة list.html</dd></div></dl><ol><li><pre dir="ltr"><code><i>299</i><b class="f">@app.route</b>(<b class="s">&quot;/t/&lt;name&gt;&quot;</b>)
+<i>300</i><b class="k">def</b> <b class="f">list_rows</b>(name):
+<i>301</i>    table = <b class="f">get_table</b>(name)
+<i>302</i>    <b class="k">if</b> table <b class="k">is</b> <b class="k">None</b>:
+<i>303</i>        <b class="k">return</b> <b class="s">&quot;Unknown table&quot;</b>, <b class="n">404</b></code></pre><p>تجيب إعدادات الجدول، وإذا الاسم غلط ترجع 404.</p></li><li><pre dir="ltr"><code><i>308</i>search = request.args.<b class="f">get</b>(<b class="s">&quot;q&quot;</b>, <b class="s">&quot;&quot;</b>).<b class="f">strip</b>()
+<i>309</i><b class="k">if</b> search:
+<i>310</i>    cols = <b class="s">&quot;, &quot;</b>.<b class="f">join</b>(table[<b class="s">&quot;search&quot;</b>])
+<i>311</i>    where.<b class="f">append</b>(f<b class="s">&quot;CONCAT_WS(&#x27; &#x27;, {cols}) LIKE %s&quot;</b>)
+<i>312</i>    params.<b class="f">append</b>(f<b class="s">&quot;%{search}%&quot;</b>)</code></pre><p>البحث: يدمج أعمدة البحث ويدور فيها بـ <code dir="ltr">LIKE</code>.</p></li><li><pre dir="ltr"><code><i>314</i>date_from = request.args.<b class="f">get</b>(<b class="s">&quot;from&quot;</b>, <b class="s">&quot;&quot;</b>)
+<i>315</i>date_to = request.args.<b class="f">get</b>(<b class="s">&quot;to&quot;</b>, <b class="s">&quot;&quot;</b>)
+<i>316</i><b class="k">if</b> table.<b class="f">get</b>(<b class="s">&quot;date_col&quot;</b>):
+<i>317</i>    <b class="k">if</b> date_from:
+<i>318</i>        where.<b class="f">append</b>(f<b class="s">&quot;DATE({table[&#x27;date_col&#x27;]}) &gt;= %s&quot;</b>)
+<i>319</i>        params.<b class="f">append</b>(date_from)
+<i>320</i>    <b class="k">if</b> date_to:
+<i>321</i>        where.<b class="f">append</b>(f<b class="s">&quot;DATE({table[&#x27;date_col&#x27;]}) &lt;= %s&quot;</b>)
+<i>322</i>        params.<b class="f">append</b>(date_to)</code></pre><p>فلترة من تاريخ إلى تاريخ، للجداول اللي فيها عمود تاريخ بس.</p></li><li><pre dir="ltr"><code><i>324</i><b class="k">if</b> where:
+<i>325</i>    sql += <b class="s">&quot;</b> <b class="k">WHERE</b> <b class="s">&quot;</b> + <b class="s">&quot; AND &quot;</b>.<b class="f">join</b>(where)
+<i>326</i>sql += <b class="s">&quot; ORDER BY &quot;</b> + table[<b class="s">&quot;order&quot;</b>]</code></pre><p>تركّب الشروط بـ WHERE و AND، وترتب بـ ORDER BY.</p></li><li><pre dir="ltr"><code><i>328</i>rows = <b class="f">query</b>(sql, params)
+<i>329</i>columns = <b class="f">list</b>(rows[<b class="n">0</b>].<b class="f">keys</b>()) <b class="k">if</b> rows <b class="k">else</b> []
+<i>330</i>hidden = table.<b class="f">get</b>(<b class="s">&quot;hide&quot;</b>, [])
+<i>331</i><b class="k">return</b> <b class="f">render_template</b>(<b class="s">&quot;list.html&quot;</b>, name=name, table=table, rows=rows,
+<i>332</i>                       columns=[c <b class="k">for</b> c <b class="k">in</b> columns <b class="k">if</b> c <b class="k">not</b> <b class="k">in</b> hidden],
 <i>333</i>                       search=search, date_from=date_from, date_to=date_to)</code></pre><p>تنفذ الاستعلام وترسل الصفوف للصفحة، وتخفي الأعمدة اللي ما نبي نعرضها.</p></li></ol></article><article id="f-add_row"><header><h4 dir="ltr">add_row()</h4></header>
-<p class="what">تضيف سجل جديد. هذي الـ Create.</p><dl><div><dt>تاخذ</dt><dd>اسم الجدول</dd></div><div><dt>ترجّع</dt><dd>فورم فاضي، أو حفظ ورجوع للقائمة</dd></div></dl><ol><li><pre dir="ltr"><code><i>342</i>if request.method == &quot;POST&quot;:
-<i>343</i>    values = read_form(table, editing=False)</code></pre><p>GET يعني افتح الفورم. POST يعني المستخدم ضغط حفظ، فتقرأ القيم.</p></li><li><pre dir="ltr"><code><i>344</i># Sale with no price entered: use the product&#x27;s current price
-<i>345</i>if name == &quot;Sale&quot; and values.get(&quot;UnitPriceAtSale&quot;) is None and values.get(&quot;BatchID&quot;):
-<i>346</i>    price = query(&quot;&quot;&quot;SELECT p.CurrentPrice FROM StockBatch b
-<i>347</i>                     JOIN Product p ON p.ProductID = b.ProductID
-<i>348</i>                     WHERE b.BatchID = %s&quot;&quot;&quot;, [values[&quot;BatchID&quot;]])
-<i>349</i>    if price:
-<i>350</i>        values[&quot;UnitPriceAtSale&quot;] = price[0][&quot;CurrentPrice&quot;]</code></pre><p>للبيع بس: إذا السعر فاضي تاخذ السعر الحالي للمنتج.</p></li><li><pre dir="ltr"><code><i>351</i>cols = &quot;, &quot;.join(values.keys())
-<i>352</i>marks = &quot;, &quot;.join([&quot;%s&quot;] * len(values))
-<i>353</i>try:
-<i>354</i>    execute(f&quot;INSERT INTO {name} ({cols}) VALUES ({marks})&quot;, list(values.values()))</code></pre><p>تبني أمر <code dir="ltr">INSERT</code> وتحط <code dir="ltr">%s</code> مكان كل قيمة.</p></li><li><pre dir="ltr"><code><i>355</i>flash(&quot;Record added successfully.&quot;, &quot;ok&quot;)
-<i>356</i>return redirect(url_for(&quot;list_rows&quot;, name=name))</code></pre><p>نجح: رسالة خضراء ورجوع للقائمة.</p></li><li><pre dir="ltr"><code><i>357</i>except pymysql.MySQLError as e:
-<i>358</i>    flash(friendly_error(e), &quot;error&quot;)
-<i>359</i>    current = request.form</code></pre><p>فشل: رسالة الخطأ، والفورم يبقى معبى باللي كتبه.</p></li><li><pre dir="ltr"><code><i>360</i>else:
-<i>361</i>    # fill default values (same defaults as the database)
+<p class="what">تضيف سجل جديد. هذي الـ Create.</p><dl><div><dt>تاخذ</dt><dd>اسم الجدول</dd></div><div><dt>ترجّع</dt><dd>فورم فاضي، أو حفظ ورجوع للقائمة</dd></div></dl><ol><li><pre dir="ltr"><code><i>342</i><b class="k">if</b> request.method == <b class="s">&quot;POST&quot;</b>:
+<i>343</i>    values = <b class="f">read_form</b>(table, editing=<b class="k">False</b>)</code></pre><p>GET يعني افتح الفورم. POST يعني المستخدم ضغط حفظ، فتقرأ القيم.</p></li><li><pre dir="ltr"><code><i>344</i><b class="c"># Sale with no price entered: use the product&#x27;s current price</b>
+<i>345</i><b class="k">if</b> name == <b class="s">&quot;Sale&quot;</b> <b class="k">and</b> values.<b class="f">get</b>(<b class="s">&quot;UnitPriceAtSale&quot;</b>) <b class="k">is</b> <b class="k">None</b> <b class="k">and</b> values.<b class="f">get</b>(<b class="s">&quot;BatchID&quot;</b>):
+<i>346</i>    price = <b class="f">query</b>(<b class="s">&quot;&quot;&quot;</b><b class="k">SELECT</b> p.CurrentPrice <b class="k">FROM</b> <b class="t">StockBatch</b> b
+<i>347</i>                     <b class="k">JOIN</b> <b class="t">Product</b> p <b class="k">ON</b> p.ProductID = b.ProductID
+<i>348</i>                     <b class="k">WHERE</b> b.BatchID = <b class="s">%s&quot;&quot;&quot;</b>, [values[<b class="s">&quot;BatchID&quot;</b>]])
+<i>349</i>    <b class="k">if</b> price:
+<i>350</i>        values[<b class="s">&quot;UnitPriceAtSale&quot;</b>] = price[<b class="n">0</b>][<b class="s">&quot;CurrentPrice&quot;</b>]</code></pre><p>للبيع بس: إذا السعر فاضي تاخذ السعر الحالي للمنتج.</p></li><li><pre dir="ltr"><code><i>351</i>cols = <b class="s">&quot;, &quot;</b>.<b class="f">join</b>(values.<b class="f">keys</b>())
+<i>352</i>marks = <b class="s">&quot;, &quot;</b>.<b class="f">join</b>([<b class="s">&quot;%s&quot;</b>] * <b class="f">len</b>(values))
+<i>353</i><b class="k">try</b>:
+<i>354</i>    <b class="f">execute</b>(f<b class="s">&quot;</b><b class="k">INSERT</b> <b class="k">INTO</b> {name} ({cols}) <b class="k">VALUES</b> ({marks})<b class="s">&quot;</b>, <b class="f">list</b>(values.<b class="f">values</b>()))</code></pre><p>تبني أمر <code dir="ltr">INSERT</code> وتحط <code dir="ltr">%s</code> مكان كل قيمة.</p></li><li><pre dir="ltr"><code><i>355</i><b class="f">flash</b>(<b class="s">&quot;Record added successfully.&quot;</b>, <b class="s">&quot;ok&quot;</b>)
+<i>356</i><b class="k">return</b> <b class="f">redirect</b>(<b class="f">url_for</b>(<b class="s">&quot;list_rows&quot;</b>, name=name))</code></pre><p>نجح: رسالة خضراء ورجوع للقائمة.</p></li><li><pre dir="ltr"><code><i>357</i><b class="k">except</b> pymysql.MySQLError <b class="k">as</b> e:
+<i>358</i>    <b class="f">flash</b>(<b class="f">friendly_error</b>(e), <b class="s">&quot;error&quot;</b>)
+<i>359</i>    current = request.form</code></pre><p>فشل: رسالة الخطأ، والفورم يبقى معبى باللي كتبه.</p></li><li><pre dir="ltr"><code><i>360</i><b class="k">else</b>:
+<i>361</i>    <b class="c"># fill default values (same defaults as the database)</b>
 <i>362</i>    current = {}
-<i>363</i>    for f in table[&quot;fields&quot;]:
-<i>364</i>        if f.get(&quot;default&quot;) == &quot;now&quot;:
-<i>365</i>            current[f[&quot;name&quot;]] = datetime.now().strftime(&quot;%Y-%m-%dT%H:%M&quot;)
-<i>366</i>        elif &quot;default&quot; in f:
-<i>367</i>            current[f[&quot;name&quot;]] = f[&quot;default&quot;]</code></pre><p>أول ما يفتح الفورم تحط القيم الافتراضية، مثل الوقت الحالي.</p></li></ol></article><article id="f-edit_row"><header><h4 dir="ltr">edit_row()</h4></header>
-<p class="what">تعدّل سجل موجود. هذي الـ Update.</p><dl><div><dt>تاخذ</dt><dd>اسم الجدول، والمفتاح من الرابط</dd></div><div><dt>ترجّع</dt><dd>فورم معبى، أو حفظ ورجوع للقائمة</dd></div></dl><ol><li><pre dir="ltr"><code><i>378</i>pk = pk_from_args(table)
-<i>379</i>pk_where = &quot; AND &quot;.join(f&quot;{k} = %s&quot; for k in pk)</code></pre><p>تاخذ المفتاح وتبني منه شرط WHERE.</p></li><li><pre dir="ltr"><code><i>381</i>if request.method == &quot;POST&quot;:
-<i>382</i>    values = read_form(table, editing=True)
-<i>383</i>    sets = &quot;, &quot;.join(f&quot;{c} = %s&quot; for c in values)
-<i>384</i>    try:
-<i>385</i>        execute(f&quot;UPDATE {name} SET {sets} WHERE {pk_where}&quot;,
-<i>386</i>                list(values.values()) + list(pk.values()))
-<i>387</i>        flash(&quot;Record updated successfully.&quot;, &quot;ok&quot;)
-<i>388</i>        return redirect(url_for(&quot;list_rows&quot;, name=name))</code></pre><p>POST: تبني أمر <code dir="ltr">UPDATE</code> للسجل هذا بس، وترجع للقائمة.</p></li><li><pre dir="ltr"><code><i>389</i>except pymysql.MySQLError as e:
-<i>390</i>    flash(friendly_error(e), &quot;error&quot;)</code></pre><p>إذا رفضت القاعدة تطلع رسالة الخطأ.</p></li><li><pre dir="ltr"><code><i>392</i>rows = query(f&quot;SELECT * FROM {name} WHERE {pk_where}&quot;, list(pk.values()))
-<i>393</i>if not rows:
-<i>394</i>    flash(&quot;Record not found.&quot;, &quot;error&quot;)
-<i>395</i>    return redirect(url_for(&quot;list_rows&quot;, name=name))</code></pre><p>تجيب بيانات السجل الحالية. إذا ما لقته ترجع للقائمة.</p></li><li><pre dir="ltr"><code><i>397</i>current = {}
-<i>398</i>for k, v in rows[0].items():
-<i>399</i>    if isinstance(v, datetime):
-<i>400</i>        current[k] = v.strftime(&quot;%Y-%m-%dT%H:%M&quot;)
-<i>401</i>    else:
-<i>402</i>        current[k] = &quot;&quot; if v is None else v
-<i>403</i>if request.method == &quot;POST&quot;:      # keep what the user typed after an error
-<i>404</i>    current.update({k: v for k, v in request.form.items()})</code></pre><p>تعبي الفورم بالقيم الحالية، وبعد الخطأ تخلي اللي كتبه المستخدم.</p></li></ol></article><article id="f-delete_row"><header><h4 dir="ltr">delete_row()</h4></header>
-<p class="what">تحذف سجل. هذي الـ Delete.</p><dl><div><dt>تاخذ</dt><dd>اسم الجدول والمفتاح</dd></div><div><dt>ترجّع</dt><dd>رجوع للقائمة</dd></div></dl><ol><li><pre dir="ltr"><code><i>410</i>@app.route(&quot;/t/&lt;name&gt;/delete&quot;, methods=[&quot;POST&quot;])
-<i>411</i>def delete_row(name):</code></pre><p>تقبل POST بس، فما أحد يحذف بمجرد فتح رابط.</p></li><li><pre dir="ltr"><code><i>415</i>pk = {k: request.form.get(k) for k in table[&quot;pk&quot;]}
-<i>416</i>pk_where = &quot; AND &quot;.join(f&quot;{k} = %s&quot; for k in pk)</code></pre><p>تاخذ المفتاح من الفورم وتبني الشرط.</p></li><li><pre dir="ltr"><code><i>417</i>try:
-<i>418</i>    execute(f&quot;DELETE FROM {name} WHERE {pk_where}&quot;, list(pk.values()))
-<i>419</i>    flash(&quot;Record deleted.&quot;, &quot;ok&quot;)
-<i>420</i>except pymysql.MySQLError as e:
-<i>421</i>    flash(friendly_error(e), &quot;error&quot;)</code></pre><p>تنفذ <code dir="ltr">DELETE</code>. إذا السجل مربوط بغيره القاعدة ترفض وتطلع الرسالة.</p></li><li><pre dir="ltr"><code><i>422</i>return redirect(url_for(&quot;list_rows&quot;, name=name))</code></pre><p>ترجع للقائمة في الحالتين.</p></li></ol></article><article id="f-reports"><header><h4 dir="ltr">reports()</h4></header>
-<p class="what">صفحة التقارير: ستة تقارير بفترة تختارها.</p><dl><div><dt>تاخذ</dt><dd>نوع التقرير والتاريخين من الرابط</dd></div><div><dt>ترجّع</dt><dd>صفحة reports.html</dd></div></dl><ol><li><pre dir="ltr"><code><i>470</i>key = request.args.get(&quot;r&quot;, &quot;location&quot;)
-<i>471</i>if key not in REPORTS:
-<i>472</i>    key = &quot;location&quot;</code></pre><p>أي تقرير؟ إذا الاسم غلط تعرض تقرير المواقع.</p></li><li><pre dir="ltr"><code><i>473</i>date_from = request.args.get(&quot;from&quot;) or (datetime.now() - timedelta(days=30)).strftime(&quot;%Y-%m-%d&quot;)
-<i>474</i>date_to = request.args.get(&quot;to&quot;) or datetime.now().strftime(&quot;%Y-%m-%d&quot;)</code></pre><p>إذا ما اخترت تاريخ تاخذ آخر 30 يوم.</p></li><li><pre dir="ltr"><code><i>475</i>title, sql = REPORTS[key]
-<i>476</i>rows = query(sql, (date_from, date_to))</code></pre><p>تجيب الاستعلام من القاموس REPORTS وتنفذه بالتاريخين.</p></li><li><pre dir="ltr"><code><i>477</i>columns = list(rows[0].keys()) if rows else []
-<i>478</i>return render_template(&quot;reports.html&quot;, reports=REPORTS, key=key, title=title,
-<i>479</i>                       rows=rows, columns=columns, date_from=date_from, date_to=date_to)</code></pre><p>ترسل النتيجة للصفحة.</p></li></ol></article></div></div>
+<i>363</i>    <b class="k">for</b> f <b class="k">in</b> table[<b class="s">&quot;fields&quot;</b>]:
+<i>364</i>        <b class="k">if</b> f.<b class="f">get</b>(<b class="s">&quot;default&quot;</b>) == <b class="s">&quot;now&quot;</b>:
+<i>365</i>            current[f[<b class="s">&quot;name&quot;</b>]] = datetime.<b class="f">now</b>().<b class="f">strftime</b>(<b class="s">&quot;%Y-%m-%dT%H:%M&quot;</b>)
+<i>366</i>        <b class="k">elif</b> <b class="s">&quot;default&quot;</b> <b class="k">in</b> f:
+<i>367</i>            current[f[<b class="s">&quot;name&quot;</b>]] = f[<b class="s">&quot;default&quot;</b>]</code></pre><p>أول ما يفتح الفورم تحط القيم الافتراضية، مثل الوقت الحالي.</p></li></ol></article><article id="f-edit_row"><header><h4 dir="ltr">edit_row()</h4></header>
+<p class="what">تعدّل سجل موجود. هذي الـ Update.</p><dl><div><dt>تاخذ</dt><dd>اسم الجدول، والمفتاح من الرابط</dd></div><div><dt>ترجّع</dt><dd>فورم معبى، أو حفظ ورجوع للقائمة</dd></div></dl><ol><li><pre dir="ltr"><code><i>378</i>pk = <b class="f">pk_from_args</b>(table)
+<i>379</i>pk_where = <b class="s">&quot; AND &quot;</b>.<b class="f">join</b>(f<b class="s">&quot;{k} = %s&quot;</b> <b class="k">for</b> k <b class="k">in</b> pk)</code></pre><p>تاخذ المفتاح وتبني منه شرط WHERE.</p></li><li><pre dir="ltr"><code><i>381</i><b class="k">if</b> request.method == <b class="s">&quot;POST&quot;</b>:
+<i>382</i>    values = <b class="f">read_form</b>(table, editing=<b class="k">True</b>)
+<i>383</i>    sets = <b class="s">&quot;, &quot;</b>.<b class="f">join</b>(f<b class="s">&quot;{c} = %s&quot;</b> <b class="k">for</b> c <b class="k">in</b> values)
+<i>384</i>    <b class="k">try</b>:
+<i>385</i>        <b class="f">execute</b>(f<b class="s">&quot;</b><b class="k">UPDATE</b> {name} <b class="k">SET</b> {sets} <b class="k">WHERE</b> {pk_where}<b class="s">&quot;</b>,
+<i>386</i>                <b class="f">list</b>(values.<b class="f">values</b>()) + <b class="f">list</b>(pk.<b class="f">values</b>()))
+<i>387</i>        <b class="f">flash</b>(<b class="s">&quot;Record updated successfully.&quot;</b>, <b class="s">&quot;ok&quot;</b>)
+<i>388</i>        <b class="k">return</b> <b class="f">redirect</b>(<b class="f">url_for</b>(<b class="s">&quot;list_rows&quot;</b>, name=name))</code></pre><p>POST: تبني أمر <code dir="ltr">UPDATE</code> للسجل هذا بس، وترجع للقائمة.</p></li><li><pre dir="ltr"><code><i>389</i><b class="k">except</b> pymysql.MySQLError <b class="k">as</b> e:
+<i>390</i>    <b class="f">flash</b>(<b class="f">friendly_error</b>(e), <b class="s">&quot;error&quot;</b>)</code></pre><p>إذا رفضت القاعدة تطلع رسالة الخطأ.</p></li><li><pre dir="ltr"><code><i>392</i>rows = <b class="f">query</b>(f<b class="s">&quot;</b><b class="k">SELECT</b> * <b class="k">FROM</b> {name} <b class="k">WHERE</b> {pk_where}<b class="s">&quot;</b>, <b class="f">list</b>(pk.<b class="f">values</b>()))
+<i>393</i><b class="k">if</b> <b class="k">not</b> rows:
+<i>394</i>    <b class="f">flash</b>(<b class="s">&quot;Record not found.&quot;</b>, <b class="s">&quot;error&quot;</b>)
+<i>395</i>    <b class="k">return</b> <b class="f">redirect</b>(<b class="f">url_for</b>(<b class="s">&quot;list_rows&quot;</b>, name=name))</code></pre><p>تجيب بيانات السجل الحالية. إذا ما لقته ترجع للقائمة.</p></li><li><pre dir="ltr"><code><i>397</i>current = {}
+<i>398</i><b class="k">for</b> k, v <b class="k">in</b> rows[<b class="n">0</b>].<b class="f">items</b>():
+<i>399</i>    <b class="k">if</b> <b class="f">isinstance</b>(v, datetime):
+<i>400</i>        current[k] = v.<b class="f">strftime</b>(<b class="s">&quot;%Y-%m-%dT%H:%M&quot;</b>)
+<i>401</i>    <b class="k">else</b>:
+<i>402</i>        current[k] = <b class="s">&quot;&quot;</b> <b class="k">if</b> v <b class="k">is</b> <b class="k">None</b> <b class="k">else</b> v
+<i>403</i><b class="k">if</b> request.method == <b class="s">&quot;POST&quot;</b>:      <b class="c"># keep what the user typed after an error</b>
+<i>404</i>    current.<b class="f">update</b>({k: v <b class="k">for</b> k, v <b class="k">in</b> request.form.<b class="f">items</b>()})</code></pre><p>تعبي الفورم بالقيم الحالية، وبعد الخطأ تخلي اللي كتبه المستخدم.</p></li></ol></article><article id="f-delete_row"><header><h4 dir="ltr">delete_row()</h4></header>
+<p class="what">تحذف سجل. هذي الـ Delete.</p><dl><div><dt>تاخذ</dt><dd>اسم الجدول والمفتاح</dd></div><div><dt>ترجّع</dt><dd>رجوع للقائمة</dd></div></dl><ol><li><pre dir="ltr"><code><i>410</i><b class="f">@app.route</b>(<b class="s">&quot;/t/&lt;name&gt;/delete&quot;</b>, methods=[<b class="s">&quot;POST&quot;</b>])
+<i>411</i><b class="k">def</b> <b class="f">delete_row</b>(name):</code></pre><p>تقبل POST بس، فما أحد يحذف بمجرد فتح رابط.</p></li><li><pre dir="ltr"><code><i>415</i>pk = {k: request.form.<b class="f">get</b>(k) <b class="k">for</b> k <b class="k">in</b> table[<b class="s">&quot;pk&quot;</b>]}
+<i>416</i>pk_where = <b class="s">&quot; AND &quot;</b>.<b class="f">join</b>(f<b class="s">&quot;{k} = %s&quot;</b> <b class="k">for</b> k <b class="k">in</b> pk)</code></pre><p>تاخذ المفتاح من الفورم وتبني الشرط.</p></li><li><pre dir="ltr"><code><i>417</i><b class="k">try</b>:
+<i>418</i>    <b class="f">execute</b>(f<b class="s">&quot;</b><b class="k">DELETE</b> <b class="k">FROM</b> {name} <b class="k">WHERE</b> {pk_where}<b class="s">&quot;</b>, <b class="f">list</b>(pk.<b class="f">values</b>()))
+<i>419</i>    <b class="f">flash</b>(<b class="s">&quot;Record deleted.&quot;</b>, <b class="s">&quot;ok&quot;</b>)
+<i>420</i><b class="k">except</b> pymysql.MySQLError <b class="k">as</b> e:
+<i>421</i>    <b class="f">flash</b>(<b class="f">friendly_error</b>(e), <b class="s">&quot;error&quot;</b>)</code></pre><p>تنفذ <code dir="ltr">DELETE</code>. إذا السجل مربوط بغيره القاعدة ترفض وتطلع الرسالة.</p></li><li><pre dir="ltr"><code><i>422</i><b class="k">return</b> <b class="f">redirect</b>(<b class="f">url_for</b>(<b class="s">&quot;list_rows&quot;</b>, name=name))</code></pre><p>ترجع للقائمة في الحالتين.</p></li></ol></article><article id="f-reports"><header><h4 dir="ltr">reports()</h4></header>
+<p class="what">صفحة التقارير: ستة تقارير بفترة تختارها.</p><dl><div><dt>تاخذ</dt><dd>نوع التقرير والتاريخين من الرابط</dd></div><div><dt>ترجّع</dt><dd>صفحة reports.html</dd></div></dl><ol><li><pre dir="ltr"><code><i>470</i>key = request.args.<b class="f">get</b>(<b class="s">&quot;r&quot;</b>, <b class="s">&quot;location&quot;</b>)
+<i>471</i><b class="k">if</b> key <b class="k">not</b> <b class="k">in</b> REPORTS:
+<i>472</i>    key = <b class="s">&quot;location&quot;</b></code></pre><p>أي تقرير؟ إذا الاسم غلط تعرض تقرير المواقع.</p></li><li><pre dir="ltr"><code><i>473</i>date_from = request.args.<b class="f">get</b>(<b class="s">&quot;from&quot;</b>) <b class="k">or</b> (datetime.<b class="f">now</b>() - <b class="f">timedelta</b>(days=<b class="n">30</b>)).<b class="f">strftime</b>(<b class="s">&quot;%Y-%m-%d&quot;</b>)
+<i>474</i>date_to = request.args.<b class="f">get</b>(<b class="s">&quot;to&quot;</b>) <b class="k">or</b> datetime.<b class="f">now</b>().<b class="f">strftime</b>(<b class="s">&quot;%Y-%m-%d&quot;</b>)</code></pre><p>إذا ما اخترت تاريخ تاخذ آخر 30 يوم.</p></li><li><pre dir="ltr"><code><i>475</i>title, sql = REPORTS[key]
+<i>476</i>rows = <b class="f">query</b>(sql, (date_from, date_to))</code></pre><p>تجيب الاستعلام من القاموس REPORTS وتنفذه بالتاريخين.</p></li><li><pre dir="ltr"><code><i>477</i>columns = <b class="f">list</b>(rows[<b class="n">0</b>].<b class="f">keys</b>()) <b class="k">if</b> rows <b class="k">else</b> []
+<i>478</i><b class="k">return</b> <b class="f">render_template</b>(<b class="s">&quot;reports.html&quot;</b>, reports=REPORTS, key=key, title=title,
+<i>479</i>                       rows=rows, columns=columns, date_from=date_from, date_to=date_to)</code></pre><p>ترسل النتيجة للصفحة.</p></li></ol></article><h3 class="grp">التقارير والتشغيل</h3><article><h4>القاموس REPORTS</h4><p class="what">كل تقرير له اسم وعنوان واستعلام. دالة reports تختار واحد وتنفذه. الـ %s الثنتين هي من تاريخ وإلى تاريخ.</p><ol><li><pre dir="ltr"><code><i>429</i><b class="s">&quot;location&quot;</b>: (<b class="s">&quot;Total sales per location&quot;</b>, <b class="s">&quot;&quot;&quot;</b>
+<i>430</i>    <b class="k">SELECT</b> LocationName, <b class="f">COUNT</b>(*) <b class="k">AS</b> NumberOfSales, <b class="f">SUM</b>(Quantity) <b class="k">AS</b> UnitsSold,
+<i>431</i>           <b class="f">SUM</b>(SaleValue) <b class="k">AS</b> Revenue
+<i>432</i>    <b class="k">FROM</b> <b class="t">vw_SalesDetails</b>
+<i>433</i>    <b class="k">WHERE</b> <b class="f">DATE</b>(SaleDateTime) <b class="k">BETWEEN</b> <b class="s">%s</b> <b class="k">AND</b> <b class="s">%s</b>
+<i>434</i>    <b class="k">GROUP</b> <b class="k">BY</b> LocationName <b class="k">ORDER</b> <b class="k">BY</b> Revenue <b class="k">DESC</b><b class="s">&quot;&quot;&quot;</b>),</code></pre><p>المبيعات لكل موقع: نجمّع حسب الموقع، ونعد المبيعات، ونجمع القطع والإيراد.</p></li><li><pre dir="ltr"><code><i>435</i><b class="s">&quot;machine&quot;</b>: (<b class="s">&quot;Total sales per machine&quot;</b>, <b class="s">&quot;&quot;&quot;</b>
+<i>436</i>    <b class="k">SELECT</b> MachineCode, LocationName, <b class="f">COUNT</b>(*) <b class="k">AS</b> NumberOfSales,
+<i>437</i>           <b class="f">SUM</b>(Quantity) <b class="k">AS</b> UnitsSold, <b class="f">SUM</b>(SaleValue) <b class="k">AS</b> Revenue
+<i>438</i>    <b class="k">FROM</b> <b class="t">vw_SalesDetails</b>
+<i>439</i>    <b class="k">WHERE</b> <b class="f">DATE</b>(SaleDateTime) <b class="k">BETWEEN</b> <b class="s">%s</b> <b class="k">AND</b> <b class="s">%s</b>
+<i>440</i>    <b class="k">GROUP</b> <b class="k">BY</b> MachineCode, LocationName <b class="k">ORDER</b> <b class="k">BY</b> Revenue <b class="k">DESC</b><b class="s">&quot;&quot;&quot;</b>),</code></pre><p>نفسه، بس لكل مكينة.</p></li><li><pre dir="ltr"><code><i>441</i><b class="s">&quot;best&quot;</b>: (<b class="s">&quot;Best-selling products&quot;</b>, <b class="s">&quot;&quot;&quot;</b>
+<i>442</i>    <b class="k">SELECT</b> ProductName, <b class="f">SUM</b>(Quantity) <b class="k">AS</b> UnitsSold, <b class="f">SUM</b>(SaleValue) <b class="k">AS</b> Revenue
+<i>443</i>    <b class="k">FROM</b> <b class="t">vw_SalesDetails</b>
+<i>444</i>    <b class="k">WHERE</b> <b class="f">DATE</b>(SaleDateTime) <b class="k">BETWEEN</b> <b class="s">%s</b> <b class="k">AND</b> <b class="s">%s</b>
+<i>445</i>    <b class="k">GROUP</b> <b class="k">BY</b> ProductID, ProductName <b class="k">ORDER</b> <b class="k">BY</b> UnitsSold <b class="k">DESC</b> <b class="k">LIMIT</b> <b class="n">5</b><b class="s">&quot;&quot;&quot;</b>),</code></pre><p>الأكثر مبيعاً: ترتيب تنازلي DESC، وأول 5 بس.</p></li><li><pre dir="ltr"><code><i>446</i><b class="s">&quot;worst&quot;</b>: (<b class="s">&quot;Worst-selling products (including not sold)&quot;</b>, <b class="s">&quot;&quot;&quot;</b>
+<i>447</i>    <b class="k">SELECT</b> p.ProductName, <b class="f">COALESCE</b>(<b class="f">SUM</b>(s.Quantity), <b class="n">0</b>) <b class="k">AS</b> UnitsSold
+<i>448</i>    <b class="k">FROM</b> <b class="t">Product</b> p
+<i>449</i>    <b class="k">LEFT</b> <b class="k">JOIN</b> <b class="t">StockBatch</b> b <b class="k">ON</b> b.ProductID = p.ProductID
+<i>450</i>    <b class="k">LEFT</b> <b class="k">JOIN</b> <b class="t">Sale</b> s <b class="k">ON</b> s.BatchID = b.BatchID
+<i>451</i>                    <b class="k">AND</b> <b class="f">DATE</b>(s.SaleDateTime) <b class="k">BETWEEN</b> <b class="s">%s</b> <b class="k">AND</b> <b class="s">%s</b>
+<i>452</i>    <b class="k">GROUP</b> <b class="k">BY</b> p.ProductID, p.ProductName <b class="k">ORDER</b> <b class="k">BY</b> UnitsSold <b class="k">ASC</b> <b class="k">LIMIT</b> <b class="n">5</b><b class="s">&quot;&quot;&quot;</b>),</code></pre><p>الأقل مبيعاً: LEFT JOIN عشان المنتج اللي ما انباع يطلع. شرط التاريخ حطيناه في ON مو في WHERE، لأن WHERE بيشيل المنتجات اللي بدون مبيعات.</p></li><li><pre dir="ltr"><code><i>453</i><b class="s">&quot;nosales&quot;</b>: (<b class="s">&quot;Machines with no sales in the period&quot;</b>, <b class="s">&quot;&quot;&quot;</b>
+<i>454</i>    <b class="k">SELECT</b> m.MachineCode, m.Status, l.LocationName
+<i>455</i>    <b class="k">FROM</b> <b class="t">Machine</b> m <b class="k">JOIN</b> <b class="t">Location</b> l <b class="k">ON</b> l.LocationID = m.LocationID
+<i>456</i>    <b class="k">WHERE</b> <b class="k">NOT</b> <b class="k">EXISTS</b> (
+<i>457</i>        <b class="k">SELECT</b> <b class="n">1</b> <b class="k">FROM</b> <b class="t">Sale</b> s <b class="k">JOIN</b> <b class="t">StockBatch</b> b <b class="k">ON</b> b.BatchID = s.BatchID
+<i>458</i>        <b class="k">WHERE</b> b.MachineID = m.MachineID
+<i>459</i>          <b class="k">AND</b> <b class="f">DATE</b>(s.SaleDateTime) <b class="k">BETWEEN</b> <b class="s">%s</b> <b class="k">AND</b> <b class="s">%s</b>)<b class="s">&quot;&quot;&quot;</b>),</code></pre><p>مكائن بدون مبيعات: NOT EXISTS يعني ما فيه ولا بيع يطابق في هذي الفترة.</p></li><li><pre dir="ltr"><code><i>460</i><b class="s">&quot;payment&quot;</b>: (<b class="s">&quot;Sales by payment method&quot;</b>, <b class="s">&quot;&quot;&quot;</b>
+<i>461</i>    <b class="k">SELECT</b> PaymentMethod, <b class="f">COUNT</b>(*) <b class="k">AS</b> NumberOfSales, <b class="f">SUM</b>(SaleValue) <b class="k">AS</b> Revenue
+<i>462</i>    <b class="k">FROM</b> <b class="t">vw_SalesDetails</b>
+<i>463</i>    <b class="k">WHERE</b> <b class="f">DATE</b>(SaleDateTime) <b class="k">BETWEEN</b> <b class="s">%s</b> <b class="k">AND</b> <b class="s">%s</b>
+<i>464</i>    <b class="k">GROUP</b> <b class="k">BY</b> PaymentMethod<b class="s">&quot;&quot;&quot;</b>),</code></pre><p>المبيعات حسب طريقة الدفع.</p></li></ol></article><article><h4>آخر سطرين</h4><p class="what">نقطة البداية.</p><ol><li><pre dir="ltr"><code><i>482</i><b class="k">if</b> __name__ == <b class="s">&quot;__main__&quot;</b>:
+<i>483</i>    app.<b class="f">run</b>(debug=<b class="k">True</b>)</code></pre><p>إذا شغّلت الملف مباشرة، يشتغل الموقع. debug يعني تطلع تفاصيل الخطأ، وهذا للتطوير بس.</p></li></ol></article></div></div>
 
 <style>table{width:100%;border-collapse:collapse}th{text-align:start;color:var(--mut);font-weight:400}td,th{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}td bdi{font-size:14px;overflow-wrap:anywhere}
 .tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}.tr h4{font-size:16px;text-align:right;overflow-wrap:anywhere}.tr p{margin-bottom:8px}.tr b{color:var(--rt)}
 @media(max-width:760px){.tr{grid-template-columns:minmax(0,1fr)}thead{display:none}tr{display:block;padding:10px 0;border-bottom:1px solid var(--line)}td{display:block;border:0;padding:2px 0}td[data-l]::before{content:attr(data-l) ": ";color:var(--mut)}}</style>
-<div class="band" id="tables" style="background:var(--code)"><div class="in"><h2>الجداول التسعة</h2><table><thead><tr><th>الجدول</th><th>Primary Key</th><th>Foreign Key</th><th>وش فيه</th></tr></thead><tbody><tr><td><b dir="ltr">Location</b></td><td><bdi dir="ltr">LocationID</bdi></td><td><bdi dir="ltr">—</bdi></td><td>مواقع المكائن.</td></tr><tr><td><b dir="ltr">Supplier</b></td><td><bdi dir="ltr">SupplierID</bdi></td><td><bdi dir="ltr">—</bdi></td><td>الموردين. الإيميل اختياري.</td></tr><tr><td><b dir="ltr">Technician</b></td><td><bdi dir="ltr">TechnicianID</bdi></td><td><bdi dir="ltr">—</bdi></td><td>الفنيين.</td></tr><tr><td><b dir="ltr">Machine</b></td><td><bdi dir="ltr">MachineID</bdi></td><td><bdi dir="ltr">LocationID</bdi></td><td>الكود ما يتكرر. الحالة: Active أو Maintenance أو Inactive.</td></tr><tr><td><b dir="ltr">Product</b></td><td><bdi dir="ltr">ProductID</bdi></td><td><bdi dir="ltr">SupplierID</bdi></td><td>السعر أكبر من صفر.</td></tr><tr><td><b dir="ltr">MachineStock</b></td><td><bdi dir="ltr">MachineID + ProductID</bdi></td><td><bdi dir="ltr">MachineID, ProductID</bdi></td><td>أي منتج في أي مكينة. الحد الأدنى الافتراضي 5.</td></tr><tr><td><b dir="ltr">StockBatch</b></td><td><bdi dir="ltr">BatchID</bdi></td><td><bdi dir="ltr">(MachineID, ProductID)</bdi></td><td>دفعة بتاريخ انتهاء. الكمية ما تنزل تحت الصفر.</td></tr><tr><td><b dir="ltr">Sale</b></td><td><bdi dir="ltr">SaleID</bdi></td><td><bdi dir="ltr">BatchID</bdi></td><td>البيع. الدفع Cash أو Card بس.</td></tr><tr><td><b dir="ltr">Visit</b></td><td><bdi dir="ltr">VisitID</bdi></td><td><bdi dir="ltr">MachineID, TechnicianID</bdi></td><td>زيارة. النوع Refill أو Maintenance.</td></tr></tbody></table></div></div>
-<div class="band" id="triggers"><div class="in"><h2>الـ Triggers السبعة</h2><p class="lead">تشتغل لحالها داخل القاعدة. SIGNAL يعني ارفض العملية وطلّع هذي الرسالة.</p><ul class="tr"><li><h4 dir="ltr">trg_sale_before_insert</h4><b>قبل إضافة بيع</b><p>يتأكد إن المكينة شغالة، والتاريخ داخل الصلاحية، والكمية تكفي. وإذا السعر فاضي ياخذ السعر الحالي.</p><pre dir="ltr"><code><i>43</i>IF v_status &lt;&gt; &#x27;Active&#x27; THEN
-<i>44</i>    SIGNAL SQLSTATE &#x27;45000&#x27; SET MESSAGE_TEXT = &#x27;Sale rejected: machine is not Active.&#x27;;
-<i>45</i>END IF;
-<i>46</i>
-<i>47</i>IF DATE(NEW.SaleDateTime) &lt; v_loaded OR DATE(NEW.SaleDateTime) &gt; v_expiry THEN
-<i>48</i>    SIGNAL SQLSTATE &#x27;45000&#x27; SET MESSAGE_TEXT = &#x27;Sale rejected: sale date is outside the batch loaded/expiry dates.&#x27;;
-<i>49</i>END IF;
-<i>50</i>
-<i>51</i>IF NEW.Quantity &gt; v_remaining THEN
-<i>52</i>    SIGNAL SQLSTATE &#x27;45000&#x27; SET MESSAGE_TEXT = &#x27;Sale rejected: not enough units in this batch.&#x27;;
-<i>53</i>END IF;</code></pre></li><li><h4 dir="ltr">trg_sale_after_insert</h4><b>بعد إضافة بيع</b><p>ينقص الكمية من الدفعة.</p><pre dir="ltr"><code><i>67</i>UPDATE StockBatch
-<i>68</i>   SET QuantityRemaining = QuantityRemaining - NEW.Quantity
-<i>69</i> WHERE BatchID = NEW.BatchID;</code></pre></li><li><h4 dir="ltr">trg_sale_before_update</h4><b>قبل تعديل بيع</b><p>يمنع تغيير الدفعة، ويتأكد إن الزيادة متوفرة.</p><pre dir="ltr"><code><i>82</i>IF NEW.BatchID &lt;&gt; OLD.BatchID THEN
-<i>83</i>    SIGNAL SQLSTATE &#x27;45000&#x27; SET MESSAGE_TEXT = &#x27;The batch of an existing sale cannot be changed. Delete the sale and add a new one.&#x27;;
-<i>84</i>END IF;
-<i>85</i>
-<i>86</i>SELECT QuantityRemaining INTO v_remaining
-<i>87</i>  FROM StockBatch WHERE BatchID = NEW.BatchID;
+<div class="band" id="tables" style="background:var(--code)"><div class="in"><h2>ملف 01: الجداول التسعة</h2><p class="lead">هذا ملخصها، وتحته كود كل جدول.</p><table><thead><tr><th>الجدول</th><th>Primary Key</th><th>Foreign Key</th><th>وش فيه</th></tr></thead><tbody><tr><td><b dir="ltr">Location</b></td><td><bdi dir="ltr">LocationID</bdi></td><td><bdi dir="ltr">—</bdi></td><td>مواقع المكائن.</td></tr><tr><td><b dir="ltr">Supplier</b></td><td><bdi dir="ltr">SupplierID</bdi></td><td><bdi dir="ltr">—</bdi></td><td>الموردين. الإيميل اختياري.</td></tr><tr><td><b dir="ltr">Technician</b></td><td><bdi dir="ltr">TechnicianID</bdi></td><td><bdi dir="ltr">—</bdi></td><td>الفنيين.</td></tr><tr><td><b dir="ltr">Machine</b></td><td><bdi dir="ltr">MachineID</bdi></td><td><bdi dir="ltr">LocationID</bdi></td><td>الكود ما يتكرر. الحالة: Active أو Maintenance أو Inactive.</td></tr><tr><td><b dir="ltr">Product</b></td><td><bdi dir="ltr">ProductID</bdi></td><td><bdi dir="ltr">SupplierID</bdi></td><td>السعر أكبر من صفر.</td></tr><tr><td><b dir="ltr">MachineStock</b></td><td><bdi dir="ltr">MachineID + ProductID</bdi></td><td><bdi dir="ltr">MachineID, ProductID</bdi></td><td>أي منتج في أي مكينة. الحد الأدنى الافتراضي 5.</td></tr><tr><td><b dir="ltr">StockBatch</b></td><td><bdi dir="ltr">BatchID</bdi></td><td><bdi dir="ltr">(MachineID, ProductID)</bdi></td><td>دفعة بتاريخ انتهاء. الكمية ما تنزل تحت الصفر.</td></tr><tr><td><b dir="ltr">Sale</b></td><td><bdi dir="ltr">SaleID</bdi></td><td><bdi dir="ltr">BatchID</bdi></td><td>البيع. الدفع Cash أو Card بس.</td></tr><tr><td><b dir="ltr">Visit</b></td><td><bdi dir="ltr">VisitID</bdi></td><td><bdi dir="ltr">MachineID, TechnicianID</bdi></td><td>زيارة. النوع Refill أو Maintenance.</td></tr></tbody></table><article><h4 dir="ltr">بداية الملف</h4><ol><li><pre dir="ltr"><code><i>9</i><b class="k">DROP</b> <b class="k">DATABASE</b> <b class="k">IF</b> <b class="k">EXISTS</b> vending_db;
+<i>10</i><b class="k">CREATE</b> <b class="k">DATABASE</b> vending_db <b class="k">CHARACTER</b> <b class="k">SET</b> utf8mb4 <b class="k">COLLATE</b> utf8mb4_unicode_ci;
+<i>11</i><b class="k">USE</b> vending_db;</code></pre><p>يحذف القاعدة القديمة وينشئ وحدة جديدة ويدخل فيها. utf8mb4 عشان تقبل العربي.</p></li></ol></article><article><h4 dir="ltr">Location</h4><ol><li><pre dir="ltr"><code><i>16</i><b class="k">CREATE</b> <b class="k">TABLE</b> <b class="t">Location</b> (
+<i>17</i>    LocationID    <b class="k">INT</b>           <b class="k">NOT</b> <b class="k">NULL</b> <b class="k">AUTO_INCREMENT</b>,
+<i>18</i>    LocationName  <b class="k">VARCHAR</b>(<b class="n">100</b>)  <b class="k">NOT</b> <b class="k">NULL</b>,
+<i>19</i>    Address       <b class="k">VARCHAR</b>(<b class="n">255</b>)  <b class="k">NOT</b> <b class="k">NULL</b>,
+<i>20</i>    <b class="k">CONSTRAINT</b> pk_location <b class="k">PRIMARY</b> <b class="k">KEY</b> (LocationID)
+<i>21</i>);</code></pre><p>أبسط جدول. الرقم يتولد لحاله، والاسم والعنوان مطلوبين.</p></li></ol></article><article><h4 dir="ltr">Supplier</h4><ol><li><pre dir="ltr"><code><i>26</i><b class="k">CREATE</b> <b class="k">TABLE</b> <b class="t">Supplier</b> (
+<i>27</i>    SupplierID    <b class="k">INT</b>           <b class="k">NOT</b> <b class="k">NULL</b> <b class="k">AUTO_INCREMENT</b>,
+<i>28</i>    SupplierName  <b class="k">VARCHAR</b>(<b class="n">100</b>)  <b class="k">NOT</b> <b class="k">NULL</b>,
+<i>29</i>    Phone         <b class="k">VARCHAR</b>(<b class="n">20</b>)   <b class="k">NOT</b> <b class="k">NULL</b>,
+<i>30</i>    Email         <b class="k">VARCHAR</b>(<b class="n">254</b>)  <b class="k">NULL</b>,          <b class="c">-- optional</b>
+<i>31</i>    <b class="k">CONSTRAINT</b> pk_supplier <b class="k">PRIMARY</b> <b class="k">KEY</b> (SupplierID)
+<i>32</i>);</code></pre><p>الإيميل NULL يعني اختياري. الباقي NOT NULL يعني مطلوب.</p></li></ol></article><article><h4 dir="ltr">Technician</h4><ol><li><pre dir="ltr"><code><i>37</i><b class="k">CREATE</b> <b class="k">TABLE</b> <b class="t">Technician</b> (
+<i>38</i>    TechnicianID    <b class="k">INT</b>           <b class="k">NOT</b> <b class="k">NULL</b> <b class="k">AUTO_INCREMENT</b>,
+<i>39</i>    TechnicianName  <b class="k">VARCHAR</b>(<b class="n">100</b>)  <b class="k">NOT</b> <b class="k">NULL</b>,
+<i>40</i>    Phone           <b class="k">VARCHAR</b>(<b class="n">20</b>)   <b class="k">NOT</b> <b class="k">NULL</b>,
+<i>41</i>    <b class="k">CONSTRAINT</b> pk_technician <b class="k">PRIMARY</b> <b class="k">KEY</b> (TechnicianID)
+<i>42</i>);</code></pre><p>نفس الفكرة: رقم واسم وجوال.</p></li></ol></article><article><h4 dir="ltr">Machine</h4><ol><li><pre dir="ltr"><code><i>47</i><b class="k">CREATE</b> <b class="k">TABLE</b> <b class="t">Machine</b> (
+<i>48</i>    MachineID    <b class="k">INT</b>          <b class="k">NOT</b> <b class="k">NULL</b> <b class="k">AUTO_INCREMENT</b>,
+<i>49</i>    MachineCode  <b class="k">VARCHAR</b>(<b class="n">30</b>)  <b class="k">NOT</b> <b class="k">NULL</b>,</code></pre><p>AUTO_INCREMENT يولّد الرقم. VARCHAR(30) نص أقصاه 30 حرف.</p></li><li><pre dir="ltr"><code><i>50</i>Status       <b class="k">VARCHAR</b>(<b class="n">20</b>)  <b class="k">NOT</b> <b class="k">NULL</b> <b class="k">DEFAULT</b> <b class="s">&#x27;Active&#x27;</b>,
+<i>51</i>LocationID   <b class="k">INT</b>          <b class="k">NOT</b> <b class="k">NULL</b>,</code></pre><p>الحالة تصير Active إذا ما كتبناها. و LocationID يقول المكينة وين.</p></li><li><pre dir="ltr"><code><i>52</i><b class="k">CONSTRAINT</b> pk_machine        <b class="k">PRIMARY</b> <b class="k">KEY</b> (MachineID),
+<i>53</i><b class="k">CONSTRAINT</b> uq_machine_code   <b class="k">UNIQUE</b> (MachineCode),</code></pre><p>MachineID هو المفتاح. و UNIQUE يمنع كودين متشابهين.</p></li><li><pre dir="ltr"><code><i>54</i><b class="k">CONSTRAINT</b> chk_machine_status <b class="k">CHECK</b> (Status <b class="k">IN</b> (<b class="s">&#x27;Active&#x27;</b>, <b class="s">&#x27;Maintenance&#x27;</b>, <b class="s">&#x27;Inactive&#x27;</b>)),</code></pre><p>CHECK يقبل ثلاث كلمات بس.</p></li><li><pre dir="ltr"><code><i>55</i>    <b class="k">CONSTRAINT</b> fk_machine_location <b class="k">FOREIGN</b> <b class="k">KEY</b> (LocationID)
+<i>56</i>        <b class="k">REFERENCES</b> <b class="t">Location</b> (LocationID)
+<i>57</i>        <b class="k">ON</b> <b class="k">DELETE</b> <b class="k">RESTRICT</b> <b class="k">ON</b> <b class="k">UPDATE</b> <b class="k">RESTRICT</b>
+<i>58</i>);</code></pre><p>المفتاح الأجنبي: الموقع لازم يكون موجود. RESTRICT يمنع حذف موقع فيه مكائن.</p></li></ol></article><article><h4 dir="ltr">Product</h4><ol><li><pre dir="ltr"><code><i>63</i><b class="k">CREATE</b> <b class="k">TABLE</b> <b class="t">Product</b> (
+<i>64</i>    ProductID     <b class="k">INT</b>            <b class="k">NOT</b> <b class="k">NULL</b> <b class="k">AUTO_INCREMENT</b>,
+<i>65</i>    ProductName   <b class="k">VARCHAR</b>(<b class="n">100</b>)   <b class="k">NOT</b> <b class="k">NULL</b>,
+<i>66</i>    Category      <b class="k">VARCHAR</b>(<b class="n">50</b>)    <b class="k">NOT</b> <b class="k">NULL</b>,
+<i>67</i>    CurrentPrice  <b class="k">DECIMAL</b>(<b class="n">10</b>,<b class="n">2</b>)  <b class="k">NOT</b> <b class="k">NULL</b>,
+<i>68</i>    Calories      <b class="k">INT</b>            <b class="k">NOT</b> <b class="k">NULL</b>,
+<i>69</i>    SupplierID    <b class="k">INT</b>            <b class="k">NOT</b> <b class="k">NULL</b>,</code></pre><p>DECIMAL(10,2) للفلوس: 10 خانات منها 2 بعد الفاصلة. أدق من الأرقام العشرية العادية.</p></li><li><pre dir="ltr"><code><i>70</i><b class="k">CONSTRAINT</b> pk_product          <b class="k">PRIMARY</b> <b class="k">KEY</b> (ProductID),
+<i>71</i><b class="k">CONSTRAINT</b> chk_product_price   <b class="k">CHECK</b> (CurrentPrice &gt; <b class="n">0</b>),
+<i>72</i><b class="k">CONSTRAINT</b> chk_product_cal     <b class="k">CHECK</b> (Calories &gt;= <b class="n">0</b>),</code></pre><p>السعر أكبر من صفر، والسعرات صفر أو أكثر.</p></li><li><pre dir="ltr"><code><i>73</i>    <b class="k">CONSTRAINT</b> fk_product_supplier <b class="k">FOREIGN</b> <b class="k">KEY</b> (SupplierID)
+<i>74</i>        <b class="k">REFERENCES</b> <b class="t">Supplier</b> (SupplierID)
+<i>75</i>        <b class="k">ON</b> <b class="k">DELETE</b> <b class="k">RESTRICT</b> <b class="k">ON</b> <b class="k">UPDATE</b> <b class="k">RESTRICT</b>
+<i>76</i>);</code></pre><p>كل منتج له مورد موجود.</p></li></ol></article><article><h4 dir="ltr">MachineStock</h4><ol><li><pre dir="ltr"><code><i>82</i><b class="k">CREATE</b> <b class="k">TABLE</b> <b class="t">MachineStock</b> (
+<i>83</i>    MachineID          <b class="k">INT</b>  <b class="k">NOT</b> <b class="k">NULL</b>,
+<i>84</i>    ProductID          <b class="k">INT</b>  <b class="k">NOT</b> <b class="k">NULL</b>,
+<i>85</i>    MinimumStockLevel  <b class="k">INT</b>  <b class="k">NOT</b> <b class="k">NULL</b> <b class="k">DEFAULT</b> <b class="n">5</b>,</code></pre><p>يربط المكينة بالمنتج. الحد الأدنى الافتراضي 5.</p></li><li><pre dir="ltr"><code><i>86</i><b class="k">CONSTRAINT</b> pk_machinestock   <b class="k">PRIMARY</b> <b class="k">KEY</b> (MachineID, ProductID),
+<i>87</i><b class="k">CONSTRAINT</b> chk_min_level     <b class="k">CHECK</b> (MinimumStockLevel &gt;= <b class="n">0</b>),</code></pre><p>مفتاح مركّب من عمودين: نفس المنتج ما ينضاف مرتين لنفس المكينة.</p></li><li><pre dir="ltr"><code><i>88</i>    <b class="k">CONSTRAINT</b> fk_ms_machine <b class="k">FOREIGN</b> <b class="k">KEY</b> (MachineID)
+<i>89</i>        <b class="k">REFERENCES</b> <b class="t">Machine</b> (MachineID)
+<i>90</i>        <b class="k">ON</b> <b class="k">DELETE</b> <b class="k">RESTRICT</b> <b class="k">ON</b> <b class="k">UPDATE</b> <b class="k">RESTRICT</b>,
+<i>91</i>    <b class="k">CONSTRAINT</b> fk_ms_product <b class="k">FOREIGN</b> <b class="k">KEY</b> (ProductID)
+<i>92</i>        <b class="k">REFERENCES</b> <b class="t">Product</b> (ProductID)
+<i>93</i>        <b class="k">ON</b> <b class="k">DELETE</b> <b class="k">RESTRICT</b> <b class="k">ON</b> <b class="k">UPDATE</b> <b class="k">RESTRICT</b>
+<i>94</i>);</code></pre><p>مفتاحين أجنبيين: واحد للمكينة وواحد للمنتج.</p></li></ol></article><article><h4 dir="ltr">StockBatch</h4><ol><li><pre dir="ltr"><code><i>99</i><b class="k">CREATE</b> <b class="k">TABLE</b> <b class="t">StockBatch</b> (
+<i>100</i>    BatchID            <b class="k">INT</b>   <b class="k">NOT</b> <b class="k">NULL</b> <b class="k">AUTO_INCREMENT</b>,
+<i>101</i>    MachineID          <b class="k">INT</b>   <b class="k">NOT</b> <b class="k">NULL</b>,
+<i>102</i>    ProductID          <b class="k">INT</b>   <b class="k">NOT</b> <b class="k">NULL</b>,
+<i>103</i>    LoadedDate         <b class="k">DATE</b>  <b class="k">NOT</b> <b class="k">NULL</b>,
+<i>104</i>    ExpiryDate         <b class="k">DATE</b>  <b class="k">NOT</b> <b class="k">NULL</b>,
+<i>105</i>    QuantityRemaining  <b class="k">INT</b>   <b class="k">NOT</b> <b class="k">NULL</b>,</code></pre><p>كل دفعة لها تاريخ تحميل وتاريخ انتهاء وكمية باقية.</p></li><li><pre dir="ltr"><code><i>106</i><b class="k">CONSTRAINT</b> pk_stockbatch    <b class="k">PRIMARY</b> <b class="k">KEY</b> (BatchID),
+<i>107</i><b class="k">CONSTRAINT</b> chk_batch_qty    <b class="k">CHECK</b> (QuantityRemaining &gt;= <b class="n">0</b>),
+<i>108</i><b class="k">CONSTRAINT</b> chk_batch_dates  <b class="k">CHECK</b> (ExpiryDate &gt;= LoadedDate),</code></pre><p>الكمية ما تنزل تحت الصفر، والانتهاء ما يكون قبل التحميل.</p></li><li><pre dir="ltr"><code><i>109</i>    <b class="c">-- one composite FK: the product must be assigned to that machine</b>
+<i>110</i>    <b class="k">CONSTRAINT</b> fk_batch_machinestock <b class="k">FOREIGN</b> <b class="k">KEY</b> (MachineID, ProductID)
+<i>111</i>        <b class="k">REFERENCES</b> <b class="t">MachineStock</b> (MachineID, ProductID)
+<i>112</i>        <b class="k">ON</b> <b class="k">DELETE</b> <b class="k">RESTRICT</b> <b class="k">ON</b> <b class="k">UPDATE</b> <b class="k">RESTRICT</b>
+<i>113</i>);</code></pre><p>مفتاح أجنبي مركّب: المنتج لازم يكون مسجل في نفس المكينة أول.</p></li></ol></article><article><h4 dir="ltr">Sale</h4><ol><li><pre dir="ltr"><code><i>118</i><b class="k">CREATE</b> <b class="k">TABLE</b> <b class="t">Sale</b> (
+<i>119</i>    SaleID           <b class="k">INT</b>            <b class="k">NOT</b> <b class="k">NULL</b> <b class="k">AUTO_INCREMENT</b>,
+<i>120</i>    BatchID          <b class="k">INT</b>            <b class="k">NOT</b> <b class="k">NULL</b>,
+<i>121</i>    SaleDateTime     <b class="k">TIMESTAMP</b>      <b class="k">NOT</b> <b class="k">NULL</b> <b class="k">DEFAULT</b> <b class="k">CURRENT_TIMESTAMP</b>,</code></pre><p>كل بيع من دفعة. الوقت الافتراضي هو الحين.</p></li><li><pre dir="ltr"><code><i>122</i>Quantity         <b class="k">INT</b>            <b class="k">NOT</b> <b class="k">NULL</b> <b class="k">DEFAULT</b> <b class="n">1</b>,
+<i>123</i>UnitPriceAtSale  <b class="k">DECIMAL</b>(<b class="n">10</b>,<b class="n">2</b>)  <b class="k">NOT</b> <b class="k">NULL</b>,
+<i>124</i>PaymentMethod    <b class="k">VARCHAR</b>(<b class="n">10</b>)    <b class="k">NOT</b> <b class="k">NULL</b>,</code></pre><p>السعر وقت البيع محفوظ هنا، عشان ما يتأثر لو تغير سعر المنتج.</p></li><li><pre dir="ltr"><code><i>125</i><b class="k">CONSTRAINT</b> pk_sale          <b class="k">PRIMARY</b> <b class="k">KEY</b> (SaleID),
+<i>126</i><b class="k">CONSTRAINT</b> chk_sale_qty     <b class="k">CHECK</b> (Quantity &gt; <b class="n">0</b>),
+<i>127</i><b class="k">CONSTRAINT</b> chk_sale_price   <b class="k">CHECK</b> (UnitPriceAtSale &gt; <b class="n">0</b>),
+<i>128</i><b class="k">CONSTRAINT</b> chk_sale_payment <b class="k">CHECK</b> (PaymentMethod <b class="k">IN</b> (<b class="s">&#x27;Cash&#x27;</b>, <b class="s">&#x27;Card&#x27;</b>)),</code></pre><p>الكمية والسعر أكبر من صفر، والدفع Cash أو Card.</p></li><li><pre dir="ltr"><code><i>129</i>    <b class="k">CONSTRAINT</b> fk_sale_batch <b class="k">FOREIGN</b> <b class="k">KEY</b> (BatchID)
+<i>130</i>        <b class="k">REFERENCES</b> <b class="t">StockBatch</b> (BatchID)
+<i>131</i>        <b class="k">ON</b> <b class="k">DELETE</b> <b class="k">RESTRICT</b> <b class="k">ON</b> <b class="k">UPDATE</b> <b class="k">RESTRICT</b>
+<i>132</i>);</code></pre><p>ما ينحذف سجل دفعة لها مبيعات.</p></li></ol></article><article><h4 dir="ltr">Visit</h4><ol><li><pre dir="ltr"><code><i>137</i><b class="k">CREATE</b> <b class="k">TABLE</b> <b class="t">Visit</b> (
+<i>138</i>    VisitID        <b class="k">INT</b>           <b class="k">NOT</b> <b class="k">NULL</b> <b class="k">AUTO_INCREMENT</b>,
+<i>139</i>    MachineID      <b class="k">INT</b>           <b class="k">NOT</b> <b class="k">NULL</b>,
+<i>140</i>    TechnicianID   <b class="k">INT</b>           <b class="k">NOT</b> <b class="k">NULL</b>,
+<i>141</i>    VisitDateTime  <b class="k">TIMESTAMP</b>     <b class="k">NOT</b> <b class="k">NULL</b> <b class="k">DEFAULT</b> <b class="k">CURRENT_TIMESTAMP</b>,
+<i>142</i>    VisitType      <b class="k">VARCHAR</b>(<b class="n">15</b>)   <b class="k">NOT</b> <b class="k">NULL</b>,
+<i>143</i>    Notes          <b class="k">VARCHAR</b>(<b class="n">500</b>)  <b class="k">NULL</b>,          <b class="c">-- optional</b></code></pre><p>زيارة الفني للمكينة. الملاحظات اختيارية.</p></li><li><pre dir="ltr"><code><i>144</i><b class="k">CONSTRAINT</b> pk_visit       <b class="k">PRIMARY</b> <b class="k">KEY</b> (VisitID),
+<i>145</i><b class="k">CONSTRAINT</b> chk_visit_type <b class="k">CHECK</b> (VisitType <b class="k">IN</b> (<b class="s">&#x27;Refill&#x27;</b>, <b class="s">&#x27;Maintenance&#x27;</b>)),</code></pre><p>نوع الزيارة: تعبئة أو صيانة.</p></li><li><pre dir="ltr"><code><i>146</i>    <b class="k">CONSTRAINT</b> fk_visit_machine <b class="k">FOREIGN</b> <b class="k">KEY</b> (MachineID)
+<i>147</i>        <b class="k">REFERENCES</b> <b class="t">Machine</b> (MachineID)
+<i>148</i>        <b class="k">ON</b> <b class="k">DELETE</b> <b class="k">RESTRICT</b> <b class="k">ON</b> <b class="k">UPDATE</b> <b class="k">RESTRICT</b>,
+<i>149</i>    <b class="k">CONSTRAINT</b> fk_visit_technician <b class="k">FOREIGN</b> <b class="k">KEY</b> (TechnicianID)
+<i>150</i>        <b class="k">REFERENCES</b> <b class="t">Technician</b> (TechnicianID)
+<i>151</i>        <b class="k">ON</b> <b class="k">DELETE</b> <b class="k">RESTRICT</b> <b class="k">ON</b> <b class="k">UPDATE</b> <b class="k">RESTRICT</b>
+<i>152</i>);</code></pre><p>لازم المكينة والفني موجودين.</p></li></ol></article></div></div>
+<div class="band" id="triggers"><div class="in"><h2>ملف 02: الـ Triggers السبعة</h2><p class="lead">تشتغل لحالها داخل القاعدة. SIGNAL يعني ارفض العملية وطلّع هذي الرسالة.</p><article><h4 dir="ltr">trg_sale_before_insert</h4><p class="what">قبل إضافة بيع: يفحص البيع ويرفضه إذا فيه مشكلة.</p><ol><li><pre dir="ltr"><code><i>22</i><b class="k">CREATE</b> <b class="k">TRIGGER</b> <b class="t">trg_sale_before_insert</b>
+<i>23</i><b class="k">BEFORE</b> <b class="k">INSERT</b> <b class="k">ON</b> <b class="t">Sale</b>
+<i>24</i><b class="k">FOR</b> <b class="k">EACH</b> <b class="k">ROW</b>
+<i>25</i><b class="k">BEGIN</b></code></pre><p>اسم الـ Trigger، ومتى يشتغل: قبل INSERT على Sale، ولكل صف.</p></li><li><pre dir="ltr"><code><i>26</i><b class="k">DECLARE</b> v_status    <b class="k">VARCHAR</b>(<b class="n">20</b>);
+<i>27</i><b class="k">DECLARE</b> v_loaded    <b class="k">DATE</b>;
+<i>28</i><b class="k">DECLARE</b> v_expiry    <b class="k">DATE</b>;
+<i>29</i><b class="k">DECLARE</b> v_remaining <b class="k">INT</b>;
+<i>30</i><b class="k">DECLARE</b> v_price     <b class="k">DECIMAL</b>(<b class="n">10</b>,<b class="n">2</b>);</code></pre><p>متغيرات مؤقتة نحط فيها اللي بنفحصه.</p></li><li><pre dir="ltr"><code><i>32</i><b class="k">SELECT</b> m.Status, b.LoadedDate, b.ExpiryDate, b.QuantityRemaining, p.CurrentPrice
+<i>33</i>  <b class="k">INTO</b> v_status, v_loaded, v_expiry, v_remaining, v_price
+<i>34</i>  <b class="k">FROM</b> <b class="t">StockBatch</b> b
+<i>35</i>  <b class="k">JOIN</b> <b class="t">Machine</b> m <b class="k">ON</b> m.MachineID = b.MachineID
+<i>36</i>  <b class="k">JOIN</b> <b class="t">Product</b> p <b class="k">ON</b> p.ProductID = b.ProductID
+<i>37</i> <b class="k">WHERE</b> b.BatchID = <b class="n">NEW</b>.BatchID;</code></pre><p>يجيب حالة المكينة وتواريخ الدفعة والباقي والسعر، ويحطها في المتغيرات بـ INTO.</p></li><li><pre dir="ltr"><code><i>39</i><b class="k">IF</b> v_status <b class="k">IS</b> <b class="k">NULL</b> <b class="k">THEN</b>
+<i>40</i>    <b class="k">SIGNAL</b> <b class="k">SQLSTATE</b> <b class="s">&#x27;45000&#x27;</b> <b class="k">SET</b> <b class="k">MESSAGE_TEXT</b> = <b class="s">&#x27;Batch does not exist.&#x27;</b>;
+<i>41</i><b class="k">END</b> <b class="k">IF</b>;</code></pre><p>ما لقى شي؟ يعني رقم الدفعة غلط. SIGNAL يوقف العملية.</p></li><li><pre dir="ltr"><code><i>43</i><b class="k">IF</b> v_status &lt;&gt; <b class="s">&#x27;Active&#x27;</b> <b class="k">THEN</b>
+<i>44</i>    <b class="k">SIGNAL</b> <b class="k">SQLSTATE</b> <b class="s">&#x27;45000&#x27;</b> <b class="k">SET</b> <b class="k">MESSAGE_TEXT</b> = <b class="s">&#x27;Sale rejected: machine is not Active.&#x27;</b>;
+<i>45</i><b class="k">END</b> <b class="k">IF</b>;</code></pre><p>المكينة مو Active؟ ارفض. علامة <> تعني لا يساوي.</p></li><li><pre dir="ltr"><code><i>47</i><b class="k">IF</b> <b class="f">DATE</b>(<b class="n">NEW</b>.SaleDateTime) &lt; v_loaded <b class="k">OR</b> <b class="f">DATE</b>(<b class="n">NEW</b>.SaleDateTime) &gt; v_expiry <b class="k">THEN</b>
+<i>48</i>    <b class="k">SIGNAL</b> <b class="k">SQLSTATE</b> <b class="s">&#x27;45000&#x27;</b> <b class="k">SET</b> <b class="k">MESSAGE_TEXT</b> = <b class="s">&#x27;Sale rejected: sale date is outside the batch loaded/expiry dates.&#x27;</b>;
+<i>49</i><b class="k">END</b> <b class="k">IF</b>;</code></pre><p>تاريخ البيع قبل التحميل أو بعد الانتهاء؟ ارفض.</p></li><li><pre dir="ltr"><code><i>51</i><b class="k">IF</b> <b class="n">NEW</b>.Quantity &gt; v_remaining <b class="k">THEN</b>
+<i>52</i>    <b class="k">SIGNAL</b> <b class="k">SQLSTATE</b> <b class="s">&#x27;45000&#x27;</b> <b class="k">SET</b> <b class="k">MESSAGE_TEXT</b> = <b class="s">&#x27;Sale rejected: not enough units in this batch.&#x27;</b>;
+<i>53</i><b class="k">END</b> <b class="k">IF</b>;</code></pre><p>الكمية المطلوبة أكثر من الباقي؟ ارفض.</p></li><li><pre dir="ltr"><code><i>55</i>    <b class="k">IF</b> <b class="n">NEW</b>.UnitPriceAtSale <b class="k">IS</b> <b class="k">NULL</b> <b class="k">THEN</b>
+<i>56</i>        <b class="k">SET</b> <b class="n">NEW</b>.UnitPriceAtSale = v_price;
+<i>57</i>    <b class="k">END</b> <b class="k">IF</b>;
+<i>58</i><b class="k">END</b>$$</code></pre><p>السعر فاضي؟ حط السعر الحالي.</p></li></ol></article><article><h4 dir="ltr">trg_sale_after_insert</h4><p class="what">بعد إضافة بيع: ينقص المخزون.</p><ol><li><pre dir="ltr"><code><i>63</i><b class="k">CREATE</b> <b class="k">TRIGGER</b> <b class="t">trg_sale_after_insert</b>
+<i>64</i><b class="k">AFTER</b> <b class="k">INSERT</b> <b class="k">ON</b> <b class="t">Sale</b>
+<i>65</i><b class="k">FOR</b> <b class="k">EACH</b> <b class="k">ROW</b>
+<i>66</i><b class="k">BEGIN</b>
+<i>67</i>    <b class="k">UPDATE</b> <b class="t">StockBatch</b>
+<i>68</i>       <b class="k">SET</b> QuantityRemaining = QuantityRemaining - <b class="n">NEW</b>.Quantity
+<i>69</i>     <b class="k">WHERE</b> BatchID = <b class="n">NEW</b>.BatchID;
+<i>70</i><b class="k">END</b>$$</code></pre><p>الباقي = الباقي ناقص الكمية المباعة، للدفعة هذي بس.</p></li></ol></article><article><h4 dir="ltr">trg_sale_before_update</h4><p class="what">قبل تعديل بيع: يتأكد إن التعديل ممكن.</p><ol><li><pre dir="ltr"><code><i>76</i><b class="k">CREATE</b> <b class="k">TRIGGER</b> <b class="t">trg_sale_before_update</b>
+<i>77</i><b class="k">BEFORE</b> <b class="k">UPDATE</b> <b class="k">ON</b> <b class="t">Sale</b>
+<i>78</i><b class="k">FOR</b> <b class="k">EACH</b> <b class="k">ROW</b>
+<i>79</i><b class="k">BEGIN</b>
+<i>80</i>    <b class="k">DECLARE</b> v_remaining <b class="k">INT</b>;
+<i>81</i>
+<i>82</i>    <b class="k">IF</b> <b class="n">NEW</b>.BatchID &lt;&gt; <b class="n">OLD</b>.BatchID <b class="k">THEN</b>
+<i>83</i>        <b class="k">SIGNAL</b> <b class="k">SQLSTATE</b> <b class="s">&#x27;45000&#x27;</b> <b class="k">SET</b> <b class="k">MESSAGE_TEXT</b> = <b class="s">&#x27;The batch of an existing sale cannot be changed. Delete the sale and add a new one.&#x27;</b>;
+<i>84</i>    <b class="k">END</b> <b class="k">IF</b>;</code></pre><p>ممنوع تغيير الدفعة. لو غلطت، احذف البيع وأضفه من جديد.</p></li><li><pre dir="ltr"><code><i>86</i>    <b class="k">SELECT</b> QuantityRemaining <b class="k">INTO</b> v_remaining
+<i>87</i>      <b class="k">FROM</b> <b class="t">StockBatch</b> <b class="k">WHERE</b> BatchID = <b class="n">NEW</b>.BatchID;
 <i>88</i>
-<i>89</i>IF NEW.Quantity - OLD.Quantity &gt; v_remaining THEN
-<i>90</i>    SIGNAL SQLSTATE &#x27;45000&#x27; SET MESSAGE_TEXT = &#x27;Update rejected: not enough units in this batch.&#x27;;
-<i>91</i>END IF;</code></pre></li><li><h4 dir="ltr">trg_sale_after_update</h4><b>بعد تعديل بيع</b><p>يطبق الفرق بس على المخزون. كان 2 وصار 5؟ ينقص 3.</p><pre dir="ltr"><code><i>101</i>UPDATE StockBatch
-<i>102</i>   SET QuantityRemaining = QuantityRemaining + OLD.Quantity - NEW.Quantity
-<i>103</i> WHERE BatchID = NEW.BatchID;</code></pre></li><li><h4 dir="ltr">trg_sale_after_delete</h4><b>بعد حذف بيع</b><p>يرجع الكمية للدفعة.</p><pre dir="ltr"><code><i>113</i>UPDATE StockBatch
-<i>114</i>   SET QuantityRemaining = QuantityRemaining + OLD.Quantity
-<i>115</i> WHERE BatchID = OLD.BatchID;</code></pre></li><li><h4 dir="ltr">trg_machine_before_update</h4><b>قبل تعديل مكينة</b><p>يمنع نقل مكينة لها مبيعات لموقع ثاني، عشان تقارير المواقع القديمة تبقى صحيحة.</p><pre dir="ltr"><code><i>126</i>IF NEW.LocationID &lt;&gt; OLD.LocationID AND EXISTS (
-<i>127</i>    SELECT 1 FROM Sale s
-<i>128</i>    JOIN StockBatch b ON b.BatchID = s.BatchID
-<i>129</i>    WHERE b.MachineID = OLD.MachineID
-<i>130</i>) THEN
-<i>131</i>    SIGNAL SQLSTATE &#x27;45000&#x27; SET MESSAGE_TEXT = &#x27;This machine already has sales, so its location cannot be changed.&#x27;;
-<i>132</i>END IF;</code></pre></li><li><h4 dir="ltr">trg_batch_before_update</h4><b>قبل تعديل دفعة</b><p>يمنع تغيير مكينة أو منتج دفعة لها مبيعات.</p><pre dir="ltr"><code><i>143</i>IF (NEW.MachineID &lt;&gt; OLD.MachineID OR NEW.ProductID &lt;&gt; OLD.ProductID)
-<i>144</i>   AND EXISTS (SELECT 1 FROM Sale WHERE BatchID = OLD.BatchID) THEN
-<i>145</i>    SIGNAL SQLSTATE &#x27;45000&#x27; SET MESSAGE_TEXT = &#x27;This batch already has sales, so its machine or product cannot be changed.&#x27;;
-<i>146</i>END IF;</code></pre></li></ul></div></div>
-<div class="band" id="views" style="background:var(--code)"><div class="in"><h2>الـ Views الستة</h2><table><thead><tr><th>الاسم</th><th>وش يطلع</th><th>وين نستخدمه</th></tr></thead><tbody><tr><td><b dir="ltr">vw_SalesDetails</b></td><td>كل بيع مع اسم المكينة والموقع والمنتج والقيمة.</td><td>صفحة المبيعات والتقارير</td></tr><tr><td><b dir="ltr">vw_SellableStock</b></td><td>الكمية الصالحة للبيع لكل منتج في كل مكينة. المنتهي ما ينحسب.</td><td>صفحة Machine Stock</td></tr><tr><td><b dir="ltr">vw_LowStockAlerts</b></td><td>اللي كميته أقل من الحد الأدنى في المكائن الشغالة. مبني على اللي قبله.</td><td>الصفحة الرئيسية</td></tr><tr><td><b dir="ltr">vw_ExpiryAlerts</b></td><td>الدفعات المنتهية أو اللي باقي لها 7 أيام أو أقل.</td><td>الصفحة الرئيسية</td></tr><tr><td><b dir="ltr">vw_MachineSalesSummary</b></td><td>عدد مبيعات وإيراد كل مكينة. اللي ما باعت تطلع 0.</td><td>الصفحة الرئيسية</td></tr><tr><td><b dir="ltr">vw_VisitHistory</b></td><td>الزيارات مع اسم المكينة والفني.</td><td>صفحة الزيارات</td></tr></tbody></table></div></div>
+<i>89</i>    <b class="k">IF</b> <b class="n">NEW</b>.Quantity - <b class="n">OLD</b>.Quantity &gt; v_remaining <b class="k">THEN</b>
+<i>90</i>        <b class="k">SIGNAL</b> <b class="k">SQLSTATE</b> <b class="s">&#x27;45000&#x27;</b> <b class="k">SET</b> <b class="k">MESSAGE_TEXT</b> = <b class="s">&#x27;Update rejected: not enough units in this batch.&#x27;</b>;
+<i>91</i>    <b class="k">END</b> <b class="k">IF</b>;
+<i>92</i><b class="k">END</b>$$</code></pre><p>لو زدت الكمية، الزيادة لازم تكون متوفرة. نقارن الفرق بس، لأن القديم انخصم من قبل.</p></li></ol></article><article><h4 dir="ltr">trg_sale_after_update</h4><p class="what">بعد تعديل بيع: يطبق الفرق على المخزون.</p><ol><li><pre dir="ltr"><code><i>97</i><b class="k">CREATE</b> <b class="k">TRIGGER</b> <b class="t">trg_sale_after_update</b>
+<i>98</i><b class="k">AFTER</b> <b class="k">UPDATE</b> <b class="k">ON</b> <b class="t">Sale</b>
+<i>99</i><b class="k">FOR</b> <b class="k">EACH</b> <b class="k">ROW</b>
+<i>100</i><b class="k">BEGIN</b>
+<i>101</i>    <b class="k">UPDATE</b> <b class="t">StockBatch</b>
+<i>102</i>       <b class="k">SET</b> QuantityRemaining = QuantityRemaining + <b class="n">OLD</b>.Quantity - <b class="n">NEW</b>.Quantity
+<i>103</i>     <b class="k">WHERE</b> BatchID = <b class="n">NEW</b>.BatchID;
+<i>104</i><b class="k">END</b>$$</code></pre><p>يرجّع القديم وينقص الجديد. مثال: الباقي 10، وعدلت من 2 إلى 5، يصير 10 + 2 - 5 = 7.</p></li></ol></article><article><h4 dir="ltr">trg_sale_after_delete</h4><p class="what">بعد حذف بيع: يرجع الكمية.</p><ol><li><pre dir="ltr"><code><i>109</i><b class="k">CREATE</b> <b class="k">TRIGGER</b> <b class="t">trg_sale_after_delete</b>
+<i>110</i><b class="k">AFTER</b> <b class="k">DELETE</b> <b class="k">ON</b> <b class="t">Sale</b>
+<i>111</i><b class="k">FOR</b> <b class="k">EACH</b> <b class="k">ROW</b>
+<i>112</i><b class="k">BEGIN</b>
+<i>113</i>    <b class="k">UPDATE</b> <b class="t">StockBatch</b>
+<i>114</i>       <b class="k">SET</b> QuantityRemaining = QuantityRemaining + <b class="n">OLD</b>.Quantity
+<i>115</i>     <b class="k">WHERE</b> BatchID = <b class="n">OLD</b>.BatchID;
+<i>116</i><b class="k">END</b>$$</code></pre><p>نستخدم OLD لأن السجل انحذف وما فيه قيم جديدة.</p></li></ol></article><article><h4 dir="ltr">trg_machine_before_update</h4><p class="what">قبل تعديل مكينة: يمنع نقل مكينة لها مبيعات.</p><ol><li><pre dir="ltr"><code><i>122</i><b class="k">CREATE</b> <b class="k">TRIGGER</b> <b class="t">trg_machine_before_update</b>
+<i>123</i><b class="k">BEFORE</b> <b class="k">UPDATE</b> <b class="k">ON</b> <b class="t">Machine</b>
+<i>124</i><b class="k">FOR</b> <b class="k">EACH</b> <b class="k">ROW</b>
+<i>125</i><b class="k">BEGIN</b>
+<i>126</i>    <b class="k">IF</b> <b class="n">NEW</b>.LocationID &lt;&gt; <b class="n">OLD</b>.LocationID <b class="k">AND</b> <b class="k">EXISTS</b> (
+<i>127</i>        <b class="k">SELECT</b> <b class="n">1</b> <b class="k">FROM</b> <b class="t">Sale</b> s
+<i>128</i>        <b class="k">JOIN</b> <b class="t">StockBatch</b> b <b class="k">ON</b> b.BatchID = s.BatchID
+<i>129</i>        <b class="k">WHERE</b> b.MachineID = <b class="n">OLD</b>.MachineID
+<i>130</i>    ) <b class="k">THEN</b>
+<i>131</i>        <b class="k">SIGNAL</b> <b class="k">SQLSTATE</b> <b class="s">&#x27;45000&#x27;</b> <b class="k">SET</b> <b class="k">MESSAGE_TEXT</b> = <b class="s">&#x27;This machine already has sales, so its location cannot be changed.&#x27;</b>;
+<i>132</i>    <b class="k">END</b> <b class="k">IF</b>;
+<i>133</i><b class="k">END</b>$$</code></pre><p>شرطين مع بعض: الموقع تغيّر، وفيه مبيعات للمكينة. EXISTS يعني لقى صف واحد على الأقل.</p></li></ol></article><article><h4 dir="ltr">trg_batch_before_update</h4><p class="what">قبل تعديل دفعة: يمنع نقل دفعة لها مبيعات.</p><ol><li><pre dir="ltr"><code><i>139</i><b class="k">CREATE</b> <b class="k">TRIGGER</b> <b class="t">trg_batch_before_update</b>
+<i>140</i><b class="k">BEFORE</b> <b class="k">UPDATE</b> <b class="k">ON</b> <b class="t">StockBatch</b>
+<i>141</i><b class="k">FOR</b> <b class="k">EACH</b> <b class="k">ROW</b>
+<i>142</i><b class="k">BEGIN</b>
+<i>143</i>    <b class="k">IF</b> (<b class="n">NEW</b>.MachineID &lt;&gt; <b class="n">OLD</b>.MachineID <b class="k">OR</b> <b class="n">NEW</b>.ProductID &lt;&gt; <b class="n">OLD</b>.ProductID)
+<i>144</i>       <b class="k">AND</b> <b class="k">EXISTS</b> (<b class="k">SELECT</b> <b class="n">1</b> <b class="k">FROM</b> <b class="t">Sale</b> <b class="k">WHERE</b> BatchID = <b class="n">OLD</b>.BatchID) <b class="k">THEN</b>
+<i>145</i>        <b class="k">SIGNAL</b> <b class="k">SQLSTATE</b> <b class="s">&#x27;45000&#x27;</b> <b class="k">SET</b> <b class="k">MESSAGE_TEXT</b> = <b class="s">&#x27;This batch already has sales, so its machine or product cannot be changed.&#x27;</b>;
+<i>146</i>    <b class="k">END</b> <b class="k">IF</b>;
+<i>147</i><b class="k">END</b>$$</code></pre><p>إذا تغيرت المكينة أو المنتج، والدفعة لها مبيعات، يرفض.</p></li></ol></article></div></div>
+<div class="band" id="data" style="background:var(--code)"><div class="in"><h2>ملف 03: البيانات التجريبية</h2><p class="lead">INSERT INTO تضيف صفوف. القوس الأول الأعمدة، والأقواس اللي بعده القيم بنفس الترتيب.</p><article><ol><li><pre dir="ltr"><code><i>12</i><b class="c">-- ---------- Location (6) ----------</b>
+<i>13</i><b class="c">-- Location 6 has no machines yet (useful for OUTER JOIN queries)</b>
+<i>14</i><b class="k">INSERT</b> <b class="k">INTO</b> <b class="t">Location</b> (LocationID, LocationName, Address) <b class="k">VALUES</b>
+<i>15</i>(<b class="n">1</b>, <b class="s">&#x27;UPM Main Building&#x27;</b>,          <b class="s">&#x27;University of Prince Mugrin, King Khalid Rd, Madinah&#x27;</b>),
+<i>16</i>(<b class="n">2</b>, <b class="s">&#x27;King Fahad Hospital Lobby&#x27;</b>,  <b class="s">&#x27;Al Jamiah District, Madinah&#x27;</b>),
+<i>17</i>(<b class="n">3</b>, <b class="s">&#x27;Al Rashid Mega Mall&#x27;</b>,        <b class="s">&#x27;King Abdullah Rd, Madinah&#x27;</b>),
+<i>18</i>(<b class="n">4</b>, <b class="s">&#x27;Madinah Airport Gate B&#x27;</b>,     <b class="s">&#x27;Prince Mohammed bin Abdulaziz Airport, Madinah&#x27;</b>),
+<i>19</i>(<b class="n">5</b>, <b class="s">&#x27;Al Noor Mall Food Court&#x27;</b>,    <b class="s">&#x27;Al Khalidiyah District, Madinah&#x27;</b>),
+<i>20</i>(<b class="n">6</b>, <b class="s">&#x27;Quba Business Center&#x27;</b>,       <b class="s">&#x27;Quba Rd, Madinah&#x27;</b>);</code></pre><p>كل سطر صف. الموقع 6 تركناه بدون مكائن عشان نجرب LEFT JOIN.</p></li><li><pre dir="ltr"><code><i>22</i><b class="c">-- ---------- Supplier (5) ----------</b>
+<i>23</i><b class="c">-- Supplier 5 supplies no products yet; Supplier 4 has no email</b>
+<i>24</i><b class="k">INSERT</b> <b class="k">INTO</b> <b class="t">Supplier</b> (SupplierID, SupplierName, Phone, Email) <b class="k">VALUES</b>
+<i>25</i>(<b class="n">1</b>, <b class="s">&#x27;Al Madinah Foods Co.&#x27;</b>,   <b class="s">&#x27;0148261100&#x27;</b>, <b class="s">&#x27;orders@madinahfoods.sa&#x27;</b>),
+<i>26</i>(<b class="n">2</b>, <b class="s">&#x27;Fresh Bake Bakery&#x27;</b>,      <b class="s">&#x27;0148439922&#x27;</b>, <b class="s">&#x27;sales@freshbake.sa&#x27;</b>),
+<i>27</i>(<b class="n">3</b>, <b class="s">&#x27;Gulf Beverages Co.&#x27;</b>,     <b class="s">&#x27;0126670450&#x27;</b>, <b class="s">&#x27;supply@gulfbev.sa&#x27;</b>),
+<i>28</i>(<b class="n">4</b>, <b class="s">&#x27;Healthy Bites Est.&#x27;</b>,     <b class="s">&#x27;0551234567&#x27;</b>, <b class="k">NULL</b>),
+<i>29</i>(<b class="n">5</b>, <b class="s">&#x27;Desert Snacks Trading&#x27;</b>,  <b class="s">&#x27;0509876543&#x27;</b>, <b class="s">&#x27;info@desertsnacks.sa&#x27;</b>);</code></pre><p>المورد 4 إيميله NULL، والمورد 5 ما له منتجات.</p></li><li><pre dir="ltr"><code><i>39</i><b class="c">-- ---------- Machine (6) ----------</b>
+<i>40</i><b class="c">-- Status column uses DEFAULT &#x27;Active&#x27; for machines 1-5</b>
+<i>41</i><b class="k">INSERT</b> <b class="k">INTO</b> <b class="t">Machine</b> (MachineID, MachineCode, LocationID) <b class="k">VALUES</b>
+<i>42</i>(<b class="n">1</b>, <b class="s">&#x27;VM-UPM-01&#x27;</b>, <b class="n">1</b>),
+<i>43</i>(<b class="n">2</b>, <b class="s">&#x27;VM-UPM-02&#x27;</b>, <b class="n">1</b>),
+<i>44</i>(<b class="n">3</b>, <b class="s">&#x27;VM-KFH-01&#x27;</b>, <b class="n">2</b>),
+<i>45</i>(<b class="n">4</b>, <b class="s">&#x27;VM-RSH-01&#x27;</b>, <b class="n">3</b>),
+<i>46</i>(<b class="n">5</b>, <b class="s">&#x27;VM-AIR-01&#x27;</b>, <b class="n">4</b>);
+<i>47</i><b class="k">INSERT</b> <b class="k">INTO</b> <b class="t">Machine</b> (MachineID, MachineCode, Status, LocationID) <b class="k">VALUES</b>
+<i>48</i>(<b class="n">6</b>, <b class="s">&#x27;VM-NOR-01&#x27;</b>, <b class="s">&#x27;Inactive&#x27;</b>, <b class="n">5</b>);</code></pre><p>المكائن من 1 إلى 5 ما كتبنا حالتها، فأخذت Active من DEFAULT. والسادسة كتبناها Inactive.</p></li><li><pre dir="ltr"><code><i>75</i><b class="c">-- these two use the DEFAULT minimum level (5)</b>
+<i>76</i><b class="k">INSERT</b> <b class="k">INTO</b> <b class="t">MachineStock</b> (MachineID, ProductID) <b class="k">VALUES</b>
+<i>77</i>(<b class="n">4</b>, <b class="n">1</b>);
+<i>78</i><b class="k">INSERT</b> <b class="k">INTO</b> <b class="t">MachineStock</b> (MachineID, ProductID, MinimumStockLevel) <b class="k">VALUES</b>
+<i>79</i>(<b class="n">2</b>, <b class="n">6</b>, <b class="n">5</b>),
+<i>80</i>(<b class="n">3</b>, <b class="n">12</b>, <b class="n">3</b>);   <b class="c">-- newly assigned, no batch loaded yet</b></code></pre><p>أول واحد ما كتبنا له حد أدنى فأخذ 5. والأخير منتج بدون دفعة.</p></li><li><pre dir="ltr"><code><i>82</i><b class="c">-- ---------- StockBatch (25) ----------</b>
+<i>83</i><b class="c">-- QuantityRemaining starts at the loaded quantity; sales reduce it.</b>
+<i>84</i><b class="k">INSERT</b> <b class="k">INTO</b> <b class="t">StockBatch</b> (BatchID, MachineID, ProductID, LoadedDate, ExpiryDate, QuantityRemaining) <b class="k">VALUES</b>
+<i>85</i>(<b class="n">1</b>,  <b class="n">1</b>, <b class="n">1</b>,  <b class="f">CURDATE</b>() - <b class="k">INTERVAL</b> <b class="n">3</b> <b class="k">DAY</b>,  <b class="f">CURDATE</b>() + <b class="k">INTERVAL</b> <b class="n">2</b> <b class="k">DAY</b>,   <b class="n">20</b>),
+<i>86</i>(<b class="n">2</b>,  <b class="n">1</b>, <b class="n">6</b>,  <b class="f">CURDATE</b>() - <b class="k">INTERVAL</b> <b class="n">10</b> <b class="k">DAY</b>, <b class="f">CURDATE</b>() + <b class="k">INTERVAL</b> <b class="n">20</b> <b class="k">DAY</b>,  <b class="n">24</b>),
+<i>87</i>(<b class="n">3</b>,  <b class="n">1</b>, <b class="n">7</b>,  <b class="f">CURDATE</b>() - <b class="k">INTERVAL</b> <b class="n">20</b> <b class="k">DAY</b>, <b class="f">CURDATE</b>() + <b class="k">INTERVAL</b> <b class="n">300</b> <b class="k">DAY</b>, <b class="n">40</b>),
+<i>88</i>(<b class="n">4</b>,  <b class="n">1</b>, <b class="n">10</b>, <b class="f">CURDATE</b>() - <b class="k">INTERVAL</b> <b class="n">2</b> <b class="k">DAY</b>,  <b class="f">CURDATE</b>() + <b class="k">INTERVAL</b> <b class="n">3</b> <b class="k">DAY</b>,   <b class="n">12</b>),
+<i>89</i>(<b class="n">5</b>,  <b class="n">1</b>, <b class="n">12</b>, <b class="f">CURDATE</b>() - <b class="k">INTERVAL</b> <b class="n">15</b> <b class="k">DAY</b>, <b class="f">CURDATE</b>() + <b class="k">INTERVAL</b> <b class="n">150</b> <b class="k">DAY</b>, <b class="n">15</b>),
+<i>90</i>(<b class="n">6</b>,  <b class="n">2</b>, <b class="n">2</b>,  <b class="f">CURDATE</b>() - <b class="k">INTERVAL</b> <b class="n">4</b> <b class="k">DAY</b>,  <b class="f">CURDATE</b>() - <b class="k">INTERVAL</b> <b class="n">1</b> <b class="k">DAY</b>,   <b class="n">15</b>),  <b class="c">-- expired</b>
+<i>91</i>(<b class="n">7</b>,  <b class="n">2</b>, <b class="n">2</b>,  <b class="f">CURDATE</b>() - <b class="k">INTERVAL</b> <b class="n">1</b> <b class="k">DAY</b>,  <b class="f">CURDATE</b>() + <b class="k">INTERVAL</b> <b class="n">4</b> <b class="k">DAY</b>,   <b class="n">15</b>),</code></pre><p>CURDATE() هو تاريخ اليوم. ناقص INTERVAL يعني قبل كم يوم. الدفعة 6 منتهية عمداً عشان التنبيه.</p></li><li><pre dir="ltr"><code><i>111</i><b class="c">-- ---------- Sale (66) ----------</b>
+<i>112</i><b class="c">-- Batch 24 was sold at the old price (11.00) before the chicken</b>
+<i>113</i><b class="c">-- sandwich price changed to 12.00 -&gt; shows why UnitPriceAtSale exists.</b>
+<i>114</i><b class="k">INSERT</b> <b class="k">INTO</b> <b class="t">Sale</b> (BatchID, SaleDateTime, Quantity, UnitPriceAtSale, PaymentMethod) <b class="k">VALUES</b>
+<i>115</i><b class="c">-- Machine 1</b>
+<i>116</i>(<b class="n">24</b>, <b class="f">TIMESTAMP</b>(<b class="f">CURDATE</b>() - <b class="k">INTERVAL</b> <b class="n">7</b> <b class="k">DAY</b>,  <b class="s">&#x27;10:00:00&#x27;</b>), <b class="n">4</b>, <b class="n">11.00</b>, <b class="s">&#x27;Card&#x27;</b>),
+<i>117</i>(<b class="n">24</b>, <b class="f">TIMESTAMP</b>(<b class="f">CURDATE</b>() - <b class="k">INTERVAL</b> <b class="n">5</b> <b class="k">DAY</b>,  <b class="s">&#x27;12:15:00&#x27;</b>), <b class="n">5</b>, <b class="n">11.00</b>, <b class="s">&#x27;Cash&#x27;</b>),
+<i>118</i>(<b class="n">24</b>, <b class="f">TIMESTAMP</b>(<b class="f">CURDATE</b>() - <b class="k">INTERVAL</b> <b class="n">4</b> <b class="k">DAY</b>,  <b class="s">&#x27;13:20:00&#x27;</b>), <b class="n">3</b>, <b class="n">11.00</b>, <b class="s">&#x27;Card&#x27;</b>),
+<i>119</i>(<b class="n">1</b>,  <b class="f">TIMESTAMP</b>(<b class="f">CURDATE</b>() - <b class="k">INTERVAL</b> <b class="n">3</b> <b class="k">DAY</b>,  <b class="s">&#x27;09:10:00&#x27;</b>), <b class="n">2</b>, <b class="n">12.00</b>, <b class="s">&#x27;Card&#x27;</b>),</code></pre><p>الدفعة 24 انباعت بـ 11 ريال قبل ما يصير السعر 12. تثبت فايدة UnitPriceAtSale.</p></li><li><pre dir="ltr"><code><i>187</i><b class="c">-- Machine 5&#x27;s cooling unit failed, so it was set to Maintenance</b>
+<i>188</i><b class="k">UPDATE</b> <b class="t">Machine</b> <b class="k">SET</b> Status = <b class="s">&#x27;Maintenance&#x27;</b> <b class="k">WHERE</b> MachineID = <b class="n">5</b>;</code></pre><p>بعد ما دخلنا مبيعات المكينة 5 صارت صيانة. لو سويناها قبل، الـ Trigger بيرفض مبيعاتها.</p></li><li><pre dir="ltr"><code><i>190</i><b class="c">-- ---------- Visit (17) ----------</b>
+<i>191</i><b class="k">INSERT</b> <b class="k">INTO</b> <b class="t">Visit</b> (MachineID, TechnicianID, VisitDateTime, VisitType, Notes) <b class="k">VALUES</b>
+<i>192</i>(<b class="n">6</b>, <b class="n">2</b>, <b class="f">TIMESTAMP</b>(<b class="f">CURDATE</b>() - <b class="k">INTERVAL</b> <b class="n">40</b> <b class="k">DAY</b>, <b class="s">&#x27;08:00:00&#x27;</b>), <b class="s">&#x27;Refill&#x27;</b>,      <b class="s">&#x27;First load of water&#x27;</b>),
+<i>193</i>(<b class="n">5</b>, <b class="n">3</b>, <b class="f">TIMESTAMP</b>(<b class="f">CURDATE</b>() - <b class="k">INTERVAL</b> <b class="n">30</b> <b class="k">DAY</b>, <b class="s">&#x27;05:30:00&#x27;</b>), <b class="s">&#x27;Refill&#x27;</b>,      <b class="s">&#x27;Loaded water and protein bars&#x27;</b>),</code></pre><p>الزيارات: مكينة وفني ووقت ونوع وملاحظة.</p></li></ol></article></div></div>
+<div class="band" id="views"><div class="in"><h2>ملف 04: الـ Views الستة</h2><p class="lead">استعلام محفوظ باسم. نستخدمه كأنه جدول.</p><article><h4 dir="ltr">vw_SalesDetails</h4><p class="what">كل بيع بتفاصيله الكاملة</p><p class="use">يظهر في: صفحة المبيعات والتقارير</p><ol><li><pre dir="ltr"><code><i>10</i><b class="k">CREATE</b> <b class="k">OR</b> <b class="k">REPLACE</b> <b class="k">VIEW</b> <b class="t">vw_SalesDetails</b> <b class="k">AS</b>
+<i>11</i><b class="k">SELECT</b> s.SaleID,
+<i>12</i>       s.SaleDateTime,
+<i>13</i>       m.MachineID,
+<i>14</i>       m.MachineCode,
+<i>15</i>       l.LocationName,
+<i>16</i>       p.ProductID,
+<i>17</i>       p.ProductName,
+<i>18</i>       p.Category,
+<i>19</i>       s.BatchID,
+<i>20</i>       s.Quantity,
+<i>21</i>       s.UnitPriceAtSale,
+<i>22</i>       s.Quantity * s.UnitPriceAtSale <b class="k">AS</b> SaleValue,
+<i>23</i>       s.PaymentMethod</code></pre><p>الأعمدة اللي تطلع. SaleValue عمود محسوب: الكمية × السعر.</p></li><li><pre dir="ltr"><code><i>24</i><b class="k">FROM</b> <b class="t">Sale</b> s
+<i>25</i><b class="k">INNER</b> <b class="k">JOIN</b> <b class="t">StockBatch</b> b <b class="k">ON</b> b.BatchID   = s.BatchID
+<i>26</i><b class="k">INNER</b> <b class="k">JOIN</b> <b class="t">Machine</b>    m <b class="k">ON</b> m.MachineID = b.MachineID
+<i>27</i><b class="k">INNER</b> <b class="k">JOIN</b> <b class="t">Location</b>   l <b class="k">ON</b> l.LocationID = m.LocationID
+<i>28</i><b class="k">INNER</b> <b class="k">JOIN</b> <b class="t">Product</b>    p <b class="k">ON</b> p.ProductID = b.ProductID;</code></pre><p>يبدأ من البيع، ومنه للدفعة، ومن الدفعة للمكينة والمنتج، ومن المكينة للموقع.</p></li></ol></article><article><h4 dir="ltr">vw_SellableStock</h4><p class="what">كم باقي صالح للبيع</p><p class="use">يظهر في: صفحة Machine Stock</p><ol><li><pre dir="ltr"><code><i>35</i><b class="k">CREATE</b> <b class="k">OR</b> <b class="k">REPLACE</b> <b class="k">VIEW</b> <b class="t">vw_SellableStock</b> <b class="k">AS</b>
+<i>36</i><b class="k">SELECT</b> ms.MachineID,
+<i>37</i>       m.MachineCode,
+<i>38</i>       m.Status,
+<i>39</i>       ms.ProductID,
+<i>40</i>       p.ProductName,
+<i>41</i>       ms.MinimumStockLevel,
+<i>42</i>       <b class="f">COALESCE</b>(<b class="f">SUM</b>(b.QuantityRemaining), <b class="n">0</b>) <b class="k">AS</b> SellableQty</code></pre><p>SUM يجمع الباقي من كل الدفعات. COALESCE يحط 0 إذا ما فيه دفعات.</p></li><li><pre dir="ltr"><code><i>43</i><b class="k">FROM</b> <b class="t">MachineStock</b> ms
+<i>44</i><b class="k">INNER</b> <b class="k">JOIN</b> <b class="t">Machine</b> m <b class="k">ON</b> m.MachineID = ms.MachineID
+<i>45</i><b class="k">INNER</b> <b class="k">JOIN</b> <b class="t">Product</b> p <b class="k">ON</b> p.ProductID = ms.ProductID
+<i>46</i><b class="k">LEFT</b>  <b class="k">JOIN</b> <b class="t">StockBatch</b> b
+<i>47</i>       <b class="k">ON</b>  b.MachineID  = ms.MachineID
+<i>48</i>       <b class="k">AND</b> b.ProductID  = ms.ProductID
+<i>49</i>       <b class="k">AND</b> b.ExpiryDate &gt;= <b class="f">CURDATE</b>()</code></pre><p>LEFT JOIN يخلي المنتج يطلع حتى لو ما له دفعة. وشرط التاريخ يستبعد المنتهي.</p></li><li><pre dir="ltr"><code><i>50</i><b class="k">GROUP</b> <b class="k">BY</b> ms.MachineID, m.MachineCode, m.Status, ms.ProductID,
+<i>51</i>         p.ProductName, ms.MinimumStockLevel;</code></pre><p>التجميع لكل منتج في كل مكينة.</p></li></ol></article><article><h4 dir="ltr">vw_LowStockAlerts</h4><p class="what">تنبيه نقص المخزون</p><p class="use">يظهر في: الصفحة الرئيسية</p><ol><li><pre dir="ltr"><code><i>56</i><b class="k">CREATE</b> <b class="k">OR</b> <b class="k">REPLACE</b> <b class="k">VIEW</b> <b class="t">vw_LowStockAlerts</b> <b class="k">AS</b>
+<i>57</i><b class="k">SELECT</b> MachineID, MachineCode, ProductID, ProductName,
+<i>58</i>       SellableQty, MinimumStockLevel
+<i>59</i><b class="k">FROM</b> <b class="t">vw_SellableStock</b>
+<i>60</i><b class="k">WHERE</b> Status = <b class="s">&#x27;Active&#x27;</b>
+<i>61</i>  <b class="k">AND</b> SellableQty &lt; MinimumStockLevel;</code></pre><p>View مبني على View. ياخذ من اللي قبله المكائن الشغالة اللي كميتها أقل من الحد الأدنى.</p></li></ol></article><article><h4 dir="ltr">vw_ExpiryAlerts</h4><p class="what">تنبيه الانتهاء</p><p class="use">يظهر في: الصفحة الرئيسية</p><ol><li><pre dir="ltr"><code><i>67</i><b class="k">CREATE</b> <b class="k">OR</b> <b class="k">REPLACE</b> <b class="k">VIEW</b> <b class="t">vw_ExpiryAlerts</b> <b class="k">AS</b>
+<i>68</i><b class="k">SELECT</b> b.BatchID,
+<i>69</i>       m.MachineCode,
+<i>70</i>       p.ProductName,
+<i>71</i>       b.ExpiryDate,
+<i>72</i>       <b class="f">DATEDIFF</b>(b.ExpiryDate, <b class="f">CURDATE</b>()) <b class="k">AS</b> DaysLeft,
+<i>73</i>       b.QuantityRemaining,</code></pre><p>DATEDIFF تحسب كم يوم باقي.</p></li><li><pre dir="ltr"><code><i>74</i><b class="k">CASE</b> <b class="k">WHEN</b> b.ExpiryDate &lt; <b class="f">CURDATE</b>() <b class="k">THEN</b> <b class="s">&#x27;Expired - remove&#x27;</b>
+<i>75</i>     <b class="k">ELSE</b> <b class="s">&#x27;Expiring soon&#x27;</b> <b class="k">END</b> <b class="k">AS</b> AlertType</code></pre><p>CASE مثل if: إذا انتهى يكتب Expired، غيرها Expiring soon.</p></li><li><pre dir="ltr"><code><i>76</i><b class="k">FROM</b> <b class="t">StockBatch</b> b
+<i>77</i><b class="k">INNER</b> <b class="k">JOIN</b> <b class="t">Machine</b> m <b class="k">ON</b> m.MachineID = b.MachineID
+<i>78</i><b class="k">INNER</b> <b class="k">JOIN</b> <b class="t">Product</b> p <b class="k">ON</b> p.ProductID = b.ProductID
+<i>79</i><b class="k">WHERE</b> b.QuantityRemaining &gt; <b class="n">0</b>
+<i>80</i>  <b class="k">AND</b> b.ExpiryDate &lt;= <b class="f">CURDATE</b>() + <b class="k">INTERVAL</b> <b class="n">7</b> <b class="k">DAY</b>;</code></pre><p>الدفعات اللي فيها كمية وتنتهي خلال 7 أيام أو انتهت.</p></li></ol></article><article><h4 dir="ltr">vw_MachineSalesSummary</h4><p class="what">ملخص كل مكينة</p><p class="use">يظهر في: الصفحة الرئيسية</p><ol><li><pre dir="ltr"><code><i>85</i><b class="k">CREATE</b> <b class="k">OR</b> <b class="k">REPLACE</b> <b class="k">VIEW</b> <b class="t">vw_MachineSalesSummary</b> <b class="k">AS</b>
+<i>86</i><b class="k">SELECT</b> m.MachineID,
+<i>87</i>       m.MachineCode,
+<i>88</i>       l.LocationName,
+<i>89</i>       m.Status,
+<i>90</i>       <b class="f">COUNT</b>(s.SaleID)                                    <b class="k">AS</b> NumberOfSales,
+<i>91</i>       <b class="f">COALESCE</b>(<b class="f">SUM</b>(s.Quantity), <b class="n">0</b>)                       <b class="k">AS</b> UnitsSold,
+<i>92</i>       <b class="f">COALESCE</b>(<b class="f">SUM</b>(s.Quantity * s.UnitPriceAtSale), <b class="n">0</b>)   <b class="k">AS</b> Revenue</code></pre><p>عدد المبيعات والقطع والإيراد.</p></li><li><pre dir="ltr"><code><i>93</i><b class="k">FROM</b> <b class="t">Machine</b> m
+<i>94</i><b class="k">INNER</b> <b class="k">JOIN</b> <b class="t">Location</b> l <b class="k">ON</b> l.LocationID = m.LocationID
+<i>95</i><b class="k">LEFT</b>  <b class="k">JOIN</b> <b class="t">StockBatch</b> b <b class="k">ON</b> b.MachineID = m.MachineID
+<i>96</i><b class="k">LEFT</b>  <b class="k">JOIN</b> <b class="t">Sale</b> s       <b class="k">ON</b> s.BatchID   = b.BatchID
+<i>97</i><b class="k">GROUP</b> <b class="k">BY</b> m.MachineID, m.MachineCode, l.LocationName, m.Status;</code></pre><p>LEFT JOIN مرتين عشان المكينة اللي ما باعت تطلع بصفر.</p></li></ol></article><article><h4 dir="ltr">vw_VisitHistory</h4><p class="what">سجل الزيارات</p><p class="use">يظهر في: صفحة الزيارات</p><ol><li><pre dir="ltr"><code><i>102</i><b class="k">CREATE</b> <b class="k">OR</b> <b class="k">REPLACE</b> <b class="k">VIEW</b> <b class="t">vw_VisitHistory</b> <b class="k">AS</b>
+<i>103</i><b class="k">SELECT</b> v.VisitID,
+<i>104</i>       v.VisitDateTime,
+<i>105</i>       v.VisitType,
+<i>106</i>       m.MachineCode,
+<i>107</i>       l.LocationName,
+<i>108</i>       t.TechnicianName,
+<i>109</i>       v.Notes
+<i>110</i><b class="k">FROM</b> <b class="t">Visit</b> v
+<i>111</i><b class="k">INNER</b> <b class="k">JOIN</b> <b class="t">Machine</b>    m <b class="k">ON</b> m.MachineID    = v.MachineID
+<i>112</i><b class="k">INNER</b> <b class="k">JOIN</b> <b class="t">Location</b>   l <b class="k">ON</b> l.LocationID   = m.LocationID
+<i>113</i><b class="k">INNER</b> <b class="k">JOIN</b> <b class="t">Technician</b> t <b class="k">ON</b> t.TechnicianID = v.TechnicianID;</code></pre><p>يربط الزيارة بالمكينة والموقع والفني، فتطلع الأسماء بدل الأرقام.</p></li></ol></article></div></div>
+<style>.ord{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0 8px;counter-reset:o}.ord li{background:var(--mint);color:var(--mi);border-radius:8px;padding:10px 14px;font-size:14px;counter-increment:o}.ord b{display:block;font:600 16px 'IBM Plex Mono',monospace;text-align:right}.ord b::after{content:" ." counter(o)}@media(max-width:760px){.ord{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.qs>li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:12px 26px;border-top:1px solid var(--line);padding:22px 0;align-items:start}.qs h4{font-size:19px}.qs h4 span{font:400 14px 'IBM Plex Mono',monospace;color:var(--mut)}.qs p{margin:4px 0 12px}.qs small{color:var(--mut);font-size:13px}
+table.r{font:13px/1.4 'IBM Plex Mono',monospace;width:auto;max-width:none}.r th,.r td{padding:5px 14px 5px 0;white-space:nowrap;text-align:left}.scroll{overflow-x:auto}@media(max-width:860px){.qs>li{grid-template-columns:minmax(0,1fr)}}@media(max-width:760px){.r thead{display:table-header-group}.r tr{display:table-row}.r td{display:table-cell;border-bottom:1px solid var(--line);padding:5px 14px 5px 0}.r td[data-l]::before{content:none}}</style>
+<div class="band" id="queries" style="background:var(--code)"><div class="in"><h2>ملف 05: الاستعلامات الـ 49</h2><p class="lead">الكود ينكتب بترتيب، والقاعدة تنفذه بترتيب ثاني. هذا الترتيب يسهّل فهم أي استعلام:</p>
+<ol class="ord"><li><b dir="ltr">FROM + JOIN</b>من وين البيانات</li><li><b dir="ltr">WHERE</b>فلتر الصفوف</li><li><b dir="ltr">GROUP BY</b>اجمعها مجموعات</li><li><b dir="ltr">HAVING</b>فلتر المجموعات</li><li><b dir="ltr">SELECT</b>اختر الأعمدة</li><li><b dir="ltr">DISTINCT</b>شيل المكرر</li><li><b dir="ltr">ORDER BY</b>رتب</li><li><b dir="ltr">LIMIT</b>خذ أول كم صف</li></ol>
+<p class="lead">تحت كل استعلام نتيجته الفعلية من تشغيل 23 ديسمبر على MariaDB. اللي فيها تواريخ بتتغير حسب يوم التشغيل.</p><h3 class="grp" dir="ltr" style="text-align:right">Location</h3><ul class="qs"><li id="Q1-1"><div><h4>كل المواقع بالترتيب الأبجدي <span dir="ltr">Q1.1</span></h4><p>ORDER BY يرتب من A إلى Z.</p><div class="scroll" dir="ltr"><table class="r" dir="ltr"><thead><tr><th>LocationID</th><th>LocationName</th><th>Address</th></tr></thead><tbody><tr><td>5</td><td>Al Noor Mall Food Court</td><td>Al Khalidiyah District, Madinah</td></tr><tr><td>3</td><td>Al Rashid Mega Mall</td><td>King Abdullah Rd, Madinah</td></tr><tr><td>2</td><td>King Fahad Hospital Lobby</td><td>Al Jamiah District, Madinah</td></tr></tbody></table></div><small>أول 3 من 6 صفوف</small></div><pre dir="ltr"><code><i>17</i><b class="k">SELECT</b> LocationID, LocationName, Address
+<i>18</i><b class="k">FROM</b> <b class="t">Location</b>
+<i>19</i><b class="k">ORDER</b> <b class="k">BY</b> LocationName;</code></pre></li><li id="Q1-2"><div><h4>المولات في المدينة <span dir="ltr">Q1.2</span></h4><p>LIKE يدور جزء من النص. علامة % تعني أي كلام قبل أو بعد.</p><div class="scroll" dir="ltr"><table class="r" dir="ltr"><thead><tr><th>LocationName</th><th>Address</th></tr></thead><tbody><tr><td>Al Rashid Mega Mall</td><td>King Abdullah Rd, Madinah</td></tr><tr><td>Al Noor Mall Food Court</td><td>Al Khalidiyah District, Madinah</td></tr></tbody></table></div><small>النتيجة كاملة</small></div><pre dir="ltr"><code><i>22</i><b class="k">SELECT</b> LocationName, Address
+<i>23</i><b class="k">FROM</b> <b class="t">Location</b>
+<i>24</i><b class="k">WHERE</b> LocationName <b class="k">LIKE</b> <b class="s">&#x27;%Mall%&#x27;</b>
+<i>25</i>  <b class="k">AND</b> Address <b class="k">LIKE</b> <b class="s">&#x27;%Madinah%&#x27;</b>;</code></pre></li><li id="Q1-3"><div><h4>كم مكينة في كل موقع <span dir="ltr">Q1.3</span></h4><p>LEFT JOIN يخلي الموقع اللي بدون مكائن يطلع بـ 0. و COUNT يعد المكائن.</p><div class="scroll" dir="ltr"><table class="r" dir="ltr"><thead><tr><th>LocationName</th><th>NumberOfMachines</th></tr></thead><tbody><tr><td>UPM Main Building</td><td>2</td></tr><tr><td>Al Rashid Mega Mall</td><td>1</td></tr><tr><td>Al Noor Mall Food Court</td><td>1</td></tr></tbody></table></div><small>أول 3 من 6 صفوف</small></div><pre dir="ltr"><code><i>29</i><b class="k">SELECT</b> l.LocationName, <b class="f">COUNT</b>(m.MachineID) <b class="k">AS</b> NumberOfMachines
+<i>30</i><b class="k">FROM</b> <b class="t">Location</b> l
+<i>31</i><b class="k">LEFT</b> <b class="k">JOIN</b> <b class="t">Machine</b> m <b class="k">ON</b> m.LocationID = l.LocationID
+<i>32</i><b class="k">GROUP</b> <b class="k">BY</b> l.LocationID, l.LocationName
+<i>33</i><b class="k">ORDER</b> <b class="k">BY</b> NumberOfMachines <b class="k">DESC</b>;</code></pre></li><li id="Q1-4"><div><h4>المواقع اللي دخلها فوق 100 ريال <span dir="ltr">Q1.4</span></h4><p>GROUP BY يجمّع حسب الموقع، و HAVING يفلتر بعد التجميع.</p><div class="scroll" dir="ltr"><table class="r" dir="ltr"><thead><tr><th>LocationName</th><th>TotalRevenue</th><th>UnitsSold</th></tr></thead><tbody><tr><td>UPM Main Building</td><td>839.50</td><td>134</td></tr><tr><td>Al Rashid Mega Mall</td><td>432.50</td><td>46</td></tr><tr><td>King Fahad Hospital Lobby</td><td>241.00</td><td>57</td></tr></tbody></table></div><small>النتيجة كاملة</small></div><pre dir="ltr"><code><i>37</i><b class="k">SELECT</b> LocationName,
+<i>38</i>       <b class="f">SUM</b>(SaleValue) <b class="k">AS</b> TotalRevenue,
+<i>39</i>       <b class="f">SUM</b>(Quantity)  <b class="k">AS</b> UnitsSold
+<i>40</i><b class="k">FROM</b> <b class="t">vw_SalesDetails</b>
+<i>41</i><b class="k">GROUP</b> <b class="k">BY</b> LocationName
+<i>42</i><b class="k">HAVING</b> <b class="f">SUM</b>(SaleValue) &gt; <b class="n">100</b>
+<i>43</i><b class="k">ORDER</b> <b class="k">BY</b> TotalRevenue <b class="k">DESC</b>;</code></pre></li><li id="Q1-5"><div><h4>مواقع بدون مكائن <span dir="ltr">Q1.5</span></h4><p>بعد LEFT JOIN، الموقع اللي ما له مكينة يطلع قدامه NULL، فنفلتر عليه.</p><div class="scroll" dir="ltr"><table class="r" dir="ltr"><thead><tr><th>LocationID</th><th>LocationName</th></tr></thead><tbody><tr><td>6</td><td>Quba Business Center</td></tr></tbody></table></div><small>النتيجة كاملة</small></div><pre dir="ltr"><code><i>46</i><b class="k">SELECT</b> l.LocationID, l.LocationName
+<i>47</i><b class="k">FROM</b> <b class="t">Location</b> l
+<i>48</i><b class="k">LEFT</b> <b class="k">JOIN</b> <b class="t">Machine</b> m <b class="k">ON</b> m.LocationID = l.LocationID
+<i>49</i><b class="k">WHERE</b> m.MachineID <b class="k">IS</b> <b class="k">NULL</b>;</code></pre></li><li id="Q1-6"><div><h4>متوسط قيمة البيع في كل موقع <span dir="ltr">Q1.6</span></h4><p>AVG المتوسط، و ROUND يقربه لخانتين.</p><div class="scroll" dir="ltr"><table class="r" dir="ltr"><thead><tr><th>LocationName</th><th>NumberOfSales</th><th>AvgSaleValue</th></tr></thead><tbody><tr><td>Al Rashid Mega Mall</td><td>12</td><td>36.04</td></tr><tr><td>King Fahad Hospital Lobby</td><td>12</td><td>20.08</td></tr><tr><td>Madinah Airport Gate B</td><td>6</td><td>13.75</td></tr></tbody></table></div><small>أول 3 من 4 صفوف</small></div><pre dir="ltr"><code><i>52</i><b class="k">SELECT</b> LocationName,
+<i>53</i>       <b class="f">COUNT</b>(*)                  <b class="k">AS</b> NumberOfSales,
+<i>54</i>       <b class="f">ROUND</b>(<b class="f">AVG</b>(SaleValue), <b class="n">2</b>)  <b class="k">AS</b> AvgSaleValue
+<i>55</i><b class="k">FROM</b> <b class="t">vw_SalesDetails</b>
+<i>56</i><b class="k">GROUP</b> <b class="k">BY</b> LocationName;</code></pre></li></ul><h3 class="grp" dir="ltr" style="text-align:right">Supplier</h3><ul class="qs"><li id="Q2-1"><div><h4>موردين بدون إيميل <span dir="ltr">Q2.1</span></h4><p>NULL ما ينفع معها علامة يساوي، لازم IS NULL.</p><div class="scroll" dir="ltr"><table class="r" dir="ltr"><thead><tr><th>SupplierName</th><th>Phone</th></tr></thead><tbody><tr><td>Healthy Bites Est.</td><td>0551234567</td></tr></tbody></table></div><small>النتيجة كاملة</small></div><pre dir="ltr"><code><i>64</i><b class="k">SELECT</b> SupplierName, Phone
+<i>65</i><b class="k">FROM</b> <b class="t">Supplier</b>
+<i>66</i><b class="k">WHERE</b> Email <b class="k">IS</b> <b class="k">NULL</b>;</code></pre></li><li id="Q2-2"><div><h4>عدد منتجات كل مورد ومتوسط سعرها <span dir="ltr">Q2.2</span></h4><p>المورد اللي ما له منتجات يطلع عدده 0 ومتوسطه NULL.</p><div class="scroll" dir="ltr"><table class="r" dir="ltr"><thead><tr><th>SupplierName</th><th>NumberOfProducts</th><th>AvgPrice</th></tr></thead><tbody><tr><td>Gulf Beverages Co.</td><td>4</td><td>4.25</td></tr><tr><td>Fresh Bake Bakery</td><td>3</td><td>5.67</td></tr><tr><td>Al Madinah Foods Co.</td><td>3</td><td>12.17</td></tr></tbody></table></div><small>أول 3 من 5 صفوف</small></div><pre dir="ltr"><code><i>70</i><b class="k">SELECT</b> s.SupplierName,
+<i>71</i>       <b class="f">COUNT</b>(p.ProductID)            <b class="k">AS</b> NumberOfProducts,
+<i>72</i>       <b class="f">ROUND</b>(<b class="f">AVG</b>(p.CurrentPrice), <b class="n">2</b>) <b class="k">AS</b> AvgPrice
+<i>73</i><b class="k">FROM</b> <b class="t">Supplier</b> s
+<i>74</i><b class="k">LEFT</b> <b class="k">JOIN</b> <b class="t">Product</b> p <b class="k">ON</b> p.SupplierID = s.SupplierID
+<i>75</i><b class="k">GROUP</b> <b class="k">BY</b> s.SupplierID, s.SupplierName
+<i>76</i><b class="k">ORDER</b> <b class="k">BY</b> NumberOfProducts <b class="k">DESC</b>;</code></pre></li><li id="Q2-3"><div><h4>موردين باعوا أكثر من 50 قطعة <span dir="ltr">Q2.3</span></h4><p>يبدأ من الـ View، ويوصل للمورد عن طريق المنتج.</p><div class="scroll" dir="ltr"><table class="r" dir="ltr"><thead><tr><th>SupplierName</th><th>UnitsSold</th><th>Revenue</th></tr></thead><tbody><tr><td>Al Madinah Foods Co.</td><td>55</td><td>641.50</td></tr><tr><td>Gulf Beverages Co.</td><td>162</td><td>548.00</td></tr></tbody></table></div><small>النتيجة كاملة</small></div><pre dir="ltr"><code><i>80</i><b class="k">SELECT</b> sup.SupplierName,
+<i>81</i>       <b class="f">SUM</b>(sd.Quantity)  <b class="k">AS</b> UnitsSold,
+<i>82</i>       <b class="f">SUM</b>(sd.SaleValue) <b class="k">AS</b> Revenue
+<i>83</i><b class="k">FROM</b> <b class="t">vw_SalesDetails</b> sd
+<i>84</i><b class="k">INNER</b> <b class="k">JOIN</b> <b class="t">Product</b>  p   <b class="k">ON</b> p.ProductID   = sd.ProductID
+<i>85</i><b class="k">INNER</b> <b class="k">JOIN</b> <b class="t">Supplier</b> sup <b class="k">ON</b> sup.SupplierID = p.SupplierID
+<i>86</i><b class="k">GROUP</b> <b class="k">BY</b> sup.SupplierID, sup.SupplierName
+<i>87</i><b class="k">HAVING</b> <b class="f">SUM</b>(sd.Quantity) &gt; <b class="n">50</b>
+<i>88</i><b class="k">ORDER</b> <b class="k">BY</b> Revenue <b class="k">DESC</b>;</code></pre></li><li id="Q2-4"><div><h4>موردين بدون منتجات <span dir="ltr">Q2.4</span></h4><p>RIGHT JOIN يحافظ على الجدول الثاني، وهو Supplier. عكس LEFT.</p><div class="scroll" dir="ltr"><table class="r" dir="ltr"><thead><tr><th>SupplierID</th><th>SupplierName</th></tr></thead><tbody><tr><td>5</td><td>Desert Snacks Trading</td></tr></tbody></table></div><small>النتيجة كاملة</small></div><pre dir="ltr"><code><i>91</i><b class="k">SELECT</b> s.SupplierID, s.SupplierName
+<i>92</i><b class="k">FROM</b> <b class="t">Product</b> p
+<i>93</i><b class="k">RIGHT</b> <b class="k">JOIN</b> <b class="t">Supplier</b> s <b class="k">ON</b> s.SupplierID = p.SupplierID
+<i>94</i><b class="k">WHERE</b> p.ProductID <b class="k">IS</b> <b class="k">NULL</b>;</code></pre></li><li id="Q2-5"><div><h4>موردين لازم نتصل فيهم <span dir="ltr">Q2.5</span></h4><p>منتجاتهم ناقصة في المكائن. DISTINCT تشيل الصفوف المكررة.</p><div class="scroll" dir="ltr"><table class="r" dir="ltr"><thead><tr><th>SupplierName</th><th>Phone</th><th>ProductName</th><th>MachineCode</th></tr></thead><tbody><tr><td>Al Madinah Foods Co.</td><td>0148261100</td><td>Chicken Sandwich</td><td>VM-RSH-01</td></tr><tr><td>Fresh Bake Bakery</td><td>0148439922</td><td>Zaatar Manakish</td><td>VM-UPM-02</td></tr><tr><td>Healthy Bites Est.</td><td>0551234567</td><td>Protein Bar</td><td>VM-UPM-01</td></tr></tbody></table></div><small>أول 3 من 5 صفوف</small></div><pre dir="ltr"><code><i>97</i><b class="k">SELECT</b> <b class="k">DISTINCT</b> s.SupplierName, s.Phone, a.ProductName, a.MachineCode
+<i>98</i><b class="k">FROM</b> <b class="t">vw_LowStockAlerts</b> a
+<i>99</i><b class="k">INNER</b> <b class="k">JOIN</b> <b class="t">Product</b>  p <b class="k">ON</b> p.ProductID  = a.ProductID
+<i>100</i><b class="k">INNER</b> <b class="k">JOIN</b> <b class="t">Supplier</b> s <b class="k">ON</b> s.SupplierID = p.SupplierID
+<i>101</i><b class="k">ORDER</b> <b class="k">BY</b> s.SupplierName;</code></pre></li></ul><h3 class="grp" dir="ltr" style="text-align:right">Technician</h3><ul class="qs"><li id="Q3-1"><div><h4>كل الفنيين <span dir="ltr">Q3.1</span></h4><p>قراءة بسيطة مع ترتيب.</p><div class="scroll" dir="ltr"><table class="r" dir="ltr"><thead><tr><th>TechnicianID</th><th>TechnicianName</th><th>Phone</th></tr></thead><tbody><tr><td>1</td><td>Faisal Al-Harbi</td><td>0551112233</td></tr><tr><td>3</td><td>Khalid Al-Mutairi</td><td>0533334455</td></tr><tr><td>2</td><td>Omar Al-Juhani</td><td>0562223344</td></tr></tbody></table></div><small>أول 3 من 4 صفوف</small></div><pre dir="ltr"><code><i>109</i><b class="k">SELECT</b> TechnicianID, TechnicianName, Phone
+<i>110</i><b class="k">FROM</b> <b class="t">Technician</b>
+<i>111</i><b class="k">ORDER</b> <b class="k">BY</b> TechnicianName;</code></pre></li><li id="Q3-2"><div><h4>عدد زيارات كل فني <span dir="ltr">Q3.2</span></h4><p>LEFT JOIN عشان الفني اللي ما زار يطلع بـ 0.</p><div class="scroll" dir="ltr"><table class="r" dir="ltr"><thead><tr><th>TechnicianName</th><th>NumberOfVisits</th></tr></thead><tbody><tr><td>Omar Al-Juhani</td><td>6</td></tr><tr><td>Faisal Al-Harbi</td><td>6</td></tr><tr><td>Khalid Al-Mutairi</td><td>5</td></tr></tbody></table></div><small>أول 3 من 4 صفوف</small></div><pre dir="ltr"><code><i>115</i><b class="k">SELECT</b> t.TechnicianName, <b class="f">COUNT</b>(v.VisitID) <b class="k">AS</b> NumberOfVisits
+<i>116</i><b class="k">FROM</b> <b class="t">Technician</b> t
+<i>117</i><b class="k">LEFT</b> <b class="k">JOIN</b> <b class="t">Visit</b> v <b class="k">ON</b> v.TechnicianID = t.TechnicianID
+<i>118</i><b class="k">GROUP</b> <b class="k">BY</b> t.TechnicianID, t.TechnicianName
+<i>119</i><b class="k">ORDER</b> <b class="k">BY</b> NumberOfVisits <b class="k">DESC</b>;</code></pre></li><li id="Q3-3"><div><h4>آخر زيارة وعدد زيارات الصيانة <span dir="ltr">Q3.3</span></h4><p>MAX مع التاريخ تعطي الأحدث. و CASE يحط 1 للصيانة و 0 لغيرها، و SUM يجمعهم.</p><div class="scroll" dir="ltr"><table class="r" dir="ltr"><thead><tr><th>TechnicianName</th><th>LastVisit</th><th>MaintenanceVisits</th></tr></thead><tbody><tr><td>Faisal Al-Harbi</td><td>2026-12-20 07:15:00</td><td>0</td></tr><tr><td>Omar Al-Juhani</td><td>2026-12-20 07:00:00</td><td>0</td></tr><tr><td>Khalid Al-Mutairi</td><td>2026-12-21 06:00:00</td><td>3</td></tr></tbody></table></div><small>النتيجة كاملة</small></div><pre dir="ltr"><code><i>123</i><b class="k">SELECT</b> t.TechnicianName,
+<i>124</i>       <b class="f">MAX</b>(v.VisitDateTime)                                  <b class="k">AS</b> LastVisit,
+<i>125</i>       <b class="f">SUM</b>(<b class="k">CASE</b> <b class="k">WHEN</b> v.VisitType = <b class="s">&#x27;Maintenance&#x27;</b> <b class="k">THEN</b> <b class="n">1</b> <b class="k">ELSE</b> <b class="n">0</b> <b class="k">END</b>) <b class="k">AS</b> MaintenanceVisits
+<i>126</i><b class="k">FROM</b> <b class="t">Technician</b> t
+<i>127</i><b class="k">INNER</b> <b class="k">JOIN</b> <b class="t">Visit</b> v <b class="k">ON</b> v.TechnicianID = t.TechnicianID
+<i>128</i><b class="k">GROUP</b> <b class="k">BY</b> t.TechnicianID, t.TechnicianName;</code></pre></li><li id="Q3-4"><div><h4>فنيين سووا تعبئة وصيانة <span dir="ltr">Q3.4</span></h4><p>DISTINCT داخل COUNT يعد الأنواع المختلفة. إذا 2 يعني سوى النوعين.</p><div class="scroll" dir="ltr"><table class="r" dir="ltr"><thead><tr><th>TechnicianName</th><th>VisitTypes</th></tr></thead><tbody><tr><td>Khalid Al-Mutairi</td><td>2</td></tr></tbody></table></div><small>النتيجة كاملة</small></div><pre dir="ltr"><code><i>132</i><b class="k">SELECT</b> t.TechnicianName, <b class="f">COUNT</b>(<b class="k">DISTINCT</b> v.VisitType) <b class="k">AS</b> VisitTypes
+<i>133</i><b class="k">FROM</b> <b class="t">Technician</b> t
+<i>134</i><b class="k">INNER</b> <b class="k">JOIN</b> <b class="t">Visit</b> v <b class="k">ON</b> v.TechnicianID = t.TechnicianID
+<i>135</i><b class="k">GROUP</b> <b class="k">BY</b> t.TechnicianID, t.TechnicianName
+<i>136</i><b class="k">HAVING</b> <b class="f">COUNT</b>(<b class="k">DISTINCT</b> v.VisitType) = <b class="n">2</b>;</code></pre></li><li id="Q3-5"><div><h4>فنيين ما زاروا آخر 7 أيام <span dir="ltr">Q3.5</span></h4><p>الاستعلام الداخلي يجيب اللي زاروا، و NOT IN يجيب الباقي.</p><div class="scroll" dir="ltr"><table class="r" dir="ltr"><thead><tr><th>TechnicianName</th><th>Phone</th></tr></thead><tbody><tr><td>Yasser Al-Sharif</td><td>0544445566</td></tr></tbody></table></div><small>النتيجة كاملة</small></div><pre dir="ltr"><code><i>139</i><b class="k">SELECT</b> TechnicianName, Phone
+<i>140</i><b class="k">FROM</b> <b class="t">Technician</b>
+<i>141</i><b class="k">WHERE</b> TechnicianID <b class="k">NOT</b> <b class="k">IN</b> (
+<i>142</i>    <b class="k">SELECT</b> TechnicianID <b class="k">FROM</b> <b class="t">Visit</b>
+<i>143</i>    <b class="k">WHERE</b> VisitDateTime &gt;= <b class="f">CURDATE</b>() - <b class="k">INTERVAL</b> <b class="n">7</b> <b class="k">DAY</b>
+<i>144</i>);</code></pre></li></ul><h3 class="grp" dir="ltr" style="text-align:right">Machine</h3><ul class="qs"><li id="Q4-1"><div><h4>المكائن الشغالة ومواقعها <span dir="ltr">Q4.1</span></h4><p>INNER JOIN يجيب المكينة مع موقعها، و WHERE يخلي الشغالة بس.</p><div class="scroll" dir="ltr"><table class="r" dir="ltr"><thead><tr><th>MachineCode</th><th>Status</th><th>LocationName</th><th>Address</th></tr></thead><tbody><tr><td>VM-KFH-01</td><td>Active</td><td>King Fahad Hospital Lobby</td><td>Al Jamiah District, Madinah</td></tr><tr><td>VM-RSH-01</td><td>Active</td><td>Al Rashid Mega Mall</td><td>King Abdullah Rd, Madinah</td></tr><tr><td>VM-UPM-01</td><td>Active</td><td>UPM Main Building</td><td>University of Prince Mugrin, King Khalid Rd, M…</td></tr></tbody></table></div><small>أول 3 من 4 صفوف</small></div><pre dir="ltr"><code><i>152</i><b class="k">SELECT</b> m.MachineCode, m.Status, l.LocationName, l.Address
+<i>153</i><b class="k">FROM</b> <b class="t">Machine</b> m
+<i>154</i><b class="k">INNER</b> <b class="k">JOIN</b> <b class="t">Location</b> l <b class="k">ON</b> l.LocationID = m.LocationID
+<i>155</i><b class="k">WHERE</b> m.Status = <b class="s">&#x27;Active&#x27;</b>
+<i>156</i><b class="k">ORDER</b> <b class="k">BY</b> m.MachineCode;</code></pre></li><li id="Q4-2"><div><h4>كم مكينة في كل حالة <span dir="ltr">Q4.2</span></h4><p>GROUP BY على الحالة، و COUNT يعد.</p><div class="scroll" dir="ltr"><table class="r" dir="ltr"><thead><tr><th>Status</th><th>NumberOfMachines</th></tr></thead><tbody><tr><td>Active</td><td>4</td></tr><tr><td>Inactive</td><td>1</td></tr><tr><td>Maintenance</td><td>1</td></tr></tbody></table></div><small>النتيجة كاملة</small></div><pre dir="ltr"><code><i>159</i><b class="k">SELECT</b> Status, <b class="f">COUNT</b>(*) <b class="k">AS</b> NumberOfMachines
+<i>160</i><b class="k">FROM</b> <b class="t">Machine</b>
+<i>161</i><b class="k">GROUP</b> <b class="k">BY</b> Status;</code></pre></li><li id="Q4-3"><div><h4>ترتيب المكائن حسب الدخل <span dir="ltr">Q4.3</span></h4><p>الحساب كله جاهز في الـ View، وهنا نرتب بس.</p><div class="scroll" dir="ltr"><table class="r" dir="ltr"><thead><tr><th>MachineCode</th><th>LocationName</th><th>NumberOfSales</th><th>UnitsSold</th><th>Revenue</th></tr></thead><tbody><tr><td>VM-UPM-01</td><td>UPM Main Building</td><td>21</td><td>78</td><td>488.50</td></tr><tr><td>VM-RSH-01</td><td>Al Rashid Mega Mall</td><td>12</td><td>46</td><td>432.50</td></tr><tr><td>VM-UPM-02</td><td>UPM Main Building</td><td>15</td><td>56</td><td>351.00</td></tr></tbody></table></div><small>أول 3 من 6 صفوف</small></div><pre dir="ltr"><code><i>164</i><b class="k">SELECT</b> MachineCode, LocationName, NumberOfSales, UnitsSold, Revenue
+<i>165</i><b class="k">FROM</b> <b class="t">vw_MachineSalesSummary</b>
+<i>166</i><b class="k">ORDER</b> <b class="k">BY</b> Revenue <b class="k">DESC</b>;</code></pre></li><li id="Q4-4"><div><h4>مكائن ما باعت آخر 3 أيام <span dir="ltr">Q4.4</span></h4><p>NOT EXISTS: خذ المكينة إذا ما لقيت لها ولا بيع. SELECT 1 لأننا نبي نعرف فيه أو ما فيه بس.</p><div class="scroll" dir="ltr"><table class="r" dir="ltr"><thead><tr><th>MachineCode</th><th>Status</th></tr></thead><tbody><tr><td>VM-AIR-01</td><td>Maintenance</td></tr><tr><td>VM-NOR-01</td><td>Inactive</td></tr></tbody></table></div><small>النتيجة كاملة</small></div><pre dir="ltr"><code><i>169</i><b class="k">SELECT</b> m.MachineCode, m.Status
+<i>170</i><b class="k">FROM</b> <b class="t">Machine</b> m
+<i>171</i><b class="k">WHERE</b> <b class="k">NOT</b> <b class="k">EXISTS</b> (
+<i>172</i>    <b class="k">SELECT</b> <b class="n">1</b>
+<i>173</i>    <b class="k">FROM</b> <b class="t">Sale</b> s
+<i>174</i>    <b class="k">INNER</b> <b class="k">JOIN</b> <b class="t">StockBatch</b> b <b class="k">ON</b> b.BatchID = s.BatchID
+<i>175</i>    <b class="k">WHERE</b> b.MachineID = m.MachineID
+<i>176</i>      <b class="k">AND</b> s.SaleDateTime &gt;= <b class="f">CURDATE</b>() - <b class="k">INTERVAL</b> <b class="n">3</b> <b class="k">DAY</b>
+<i>177</i>);</code></pre></li><li id="Q4-5"><div><h4>مكائن فيها 4 منتجات أو أكثر <span dir="ltr">Q4.5</span></h4><p>COUNT يعد المنتجات، و HAVING يخلي اللي 4 وفوق.</p><div class="scroll" dir="ltr"><table class="r" dir="ltr"><thead><tr><th>MachineCode</th><th>ProductsOffered</th><th>AvgMinLevel</th></tr></thead><tbody><tr><td>VM-UPM-01</td><td>5</td><td>5.4</td></tr><tr><td>VM-UPM-02</td><td>5</td><td>5.6</td></tr><tr><td>VM-KFH-01</td><td>5</td><td>5.2</td></tr></tbody></table></div><small>أول 3 من 4 صفوف</small></div><pre dir="ltr"><code><i>181</i><b class="k">SELECT</b> m.MachineCode,
+<i>182</i>       <b class="f">COUNT</b>(ms.ProductID)                <b class="k">AS</b> ProductsOffered,
+<i>183</i>       <b class="f">ROUND</b>(<b class="f">AVG</b>(ms.MinimumStockLevel),<b class="n">1</b>) <b class="k">AS</b> AvgMinLevel
+<i>184</i><b class="k">FROM</b> <b class="t">Machine</b> m
+<i>185</i><b class="k">INNER</b> <b class="k">JOIN</b> <b class="t">MachineStock</b> ms <b class="k">ON</b> ms.MachineID = m.MachineID
+<i>186</i><b class="k">GROUP</b> <b class="k">BY</b> m.MachineID, m.MachineCode
+<i>187</i><b class="k">HAVING</b> <b class="f">COUNT</b>(ms.ProductID) &gt;= <b class="n">4</b>;</code></pre></li></ul><h3 class="grp" dir="ltr" style="text-align:right">Product</h3><ul class="qs"><li id="Q5-1"><div><h4>المشروبات من الأرخص <span dir="ltr">Q5.1</span></h4><p>WHERE للفئة، و ORDER BY للسعر.</p><div class="scroll" dir="ltr"><table class="r" dir="ltr"><thead><tr><th>ProductName</th><th>CurrentPrice</th><th>Calories</th></tr></thead><tbody><tr><td>Mineral Water 500ml</td><td>1.50</td><td>0</td></tr><tr><td>Orange Juice 300ml</td><td>5.00</td><td>140</td></tr><tr><td>Cold Coffee Latte</td><td>8.00</td><td>190</td></tr></tbody></table></div><small>النتيجة كاملة</small></div><pre dir="ltr"><code><i>195</i><b class="k">SELECT</b> ProductName, CurrentPrice, Calories
+<i>196</i><b class="k">FROM</b> <b class="t">Product</b>
+<i>197</i><b class="k">WHERE</b> Category = <b class="s">&#x27;Beverage&#x27;</b>
+<i>198</i><b class="k">ORDER</b> <b class="k">BY</b> CurrentPrice;</code></pre></li><li id="Q5-2"><div><h4>أكثر 5 منتجات مبيعاً <span dir="ltr">Q5.2</span></h4><p>DESC من الأعلى، و LIMIT 5 أول خمسة.</p><div class="scroll" dir="ltr"><table class="r" dir="ltr"><thead><tr><th>ProductName</th><th>UnitsSold</th><th>Revenue</th></tr></thead><tbody><tr><td>Mineral Water 500ml</td><td>96</td><td>144.00</td></tr><tr><td>Chicken Sandwich</td><td>36</td><td>420.00</td></tr><tr><td>Cold Coffee Latte</td><td>33</td><td>264.00</td></tr></tbody></table></div><small>أول 3 من 5 صفوف</small></div><pre dir="ltr"><code><i>201</i><b class="k">SELECT</b> ProductName, <b class="f">SUM</b>(Quantity) <b class="k">AS</b> UnitsSold, <b class="f">SUM</b>(SaleValue) <b class="k">AS</b> Revenue
+<i>202</i><b class="k">FROM</b> <b class="t">vw_SalesDetails</b>
+<i>203</i><b class="k">GROUP</b> <b class="k">BY</b> ProductID, ProductName
+<i>204</i><b class="k">ORDER</b> <b class="k">BY</b> UnitsSold <b class="k">DESC</b>
+<i>205</i><b class="k">LIMIT</b> <b class="n">5</b>;</code></pre></li><li id="Q5-3"><div><h4>أقل 5 منتجات مبيعاً <span dir="ltr">Q5.3</span></h4><p>LEFT JOIN مرتين عشان المنتج اللي ما انباع أبداً. و COALESCE تحول NULL إلى 0.</p><div class="scroll" dir="ltr"><table class="r" dir="ltr"><thead><tr><th>ProductName</th><th>UnitsSold</th></tr></thead><tbody><tr><td>Date Maamoul</td><td>0</td></tr><tr><td>Fruit Cup</td><td>5</td></tr><tr><td>Tuna Wrap</td><td>5</td></tr></tbody></table></div><small>أول 3 من 5 صفوف</small></div><pre dir="ltr"><code><i>209</i><b class="k">SELECT</b> p.ProductName, <b class="f">COALESCE</b>(<b class="f">SUM</b>(s.Quantity), <b class="n">0</b>) <b class="k">AS</b> UnitsSold
+<i>210</i><b class="k">FROM</b> <b class="t">Product</b> p
+<i>211</i><b class="k">LEFT</b> <b class="k">JOIN</b> <b class="t">StockBatch</b> b <b class="k">ON</b> b.ProductID = p.ProductID
+<i>212</i><b class="k">LEFT</b> <b class="k">JOIN</b> <b class="t">Sale</b> s       <b class="k">ON</b> s.BatchID   = b.BatchID
+<i>213</i><b class="k">GROUP</b> <b class="k">BY</b> p.ProductID, p.ProductName
+<i>214</i><b class="k">ORDER</b> <b class="k">BY</b> UnitsSold <b class="k">ASC</b>
+<i>215</i><b class="k">LIMIT</b> <b class="n">5</b>;</code></pre></li><li id="Q5-4"><div><h4>أقل وأعلى ومتوسط سعر لكل فئة <span dir="ltr">Q5.4</span></h4><p>HAVING تخلي الفئات اللي فيها منتجين أو أكثر.</p><div class="scroll" dir="ltr"><table class="r" dir="ltr"><thead><tr><th>Category</th><th>Products</th><th>MinPrice</th><th>MaxPrice</th><th>AvgPrice</th></tr></thead><tbody><tr><td>Bakery</td><td>2</td><td>6.00</td><td>7.00</td><td>6.50</td></tr><tr><td>Beverage</td><td>3</td><td>1.50</td><td>8.00</td><td>4.83</td></tr><tr><td>Salad</td><td>2</td><td>9.00</td><td>15.00</td><td>12.00</td></tr></tbody></table></div><small>أول 3 من 5 صفوف</small></div><pre dir="ltr"><code><i>219</i><b class="k">SELECT</b> Category,
+<i>220</i>       <b class="f">COUNT</b>(*)                   <b class="k">AS</b> Products,
+<i>221</i>       <b class="f">MIN</b>(CurrentPrice)          <b class="k">AS</b> MinPrice,
+<i>222</i>       <b class="f">MAX</b>(CurrentPrice)          <b class="k">AS</b> MaxPrice,
+<i>223</i>       <b class="f">ROUND</b>(<b class="f">AVG</b>(CurrentPrice),<b class="n">2</b>) <b class="k">AS</b> AvgPrice
+<i>224</i><b class="k">FROM</b> <b class="t">Product</b>
+<i>225</i><b class="k">GROUP</b> <b class="k">BY</b> Category
+<i>226</i><b class="k">HAVING</b> <b class="f">COUNT</b>(*) &gt;= <b class="n">2</b>;</code></pre></li><li id="Q5-5"><div><h4>منتجات أغلى من المتوسط <span dir="ltr">Q5.5</span></h4><p>الاستعلام الداخلي يحسب المتوسط أول، والخارجي يقارن فيه.</p><div class="scroll" dir="ltr"><table class="r" dir="ltr"><thead><tr><th>ProductName</th><th>Category</th><th>CurrentPrice</th></tr></thead><tbody><tr><td>Greek Salad</td><td>Salad</td><td>15.00</td></tr><tr><td>Tuna Wrap</td><td>Sandwich</td><td>13.50</td></tr><tr><td>Chicken Sandwich</td><td>Sandwich</td><td>12.00</td></tr></tbody></table></div><small>أول 3 من 6 صفوف</small></div><pre dir="ltr"><code><i>229</i><b class="k">SELECT</b> ProductName, Category, CurrentPrice
+<i>230</i><b class="k">FROM</b> <b class="t">Product</b>
+<i>231</i><b class="k">WHERE</b> CurrentPrice &gt; (<b class="k">SELECT</b> <b class="f">AVG</b>(CurrentPrice) <b class="k">FROM</b> <b class="t">Product</b>)
+<i>232</i><b class="k">ORDER</b> <b class="k">BY</b> CurrentPrice <b class="k">DESC</b>;</code></pre></li><li id="Q5-6"><div><h4>منتجات انباعت بسعر غير سعرها الحالي <span dir="ltr">Q5.6</span></h4><p>يقارن السعر وقت البيع بالسعر الحالي.</p><div class="scroll" dir="ltr"><table class="r" dir="ltr"><thead><tr><th>ProductName</th><th>UnitPriceAtSale</th><th>CurrentPrice</th></tr></thead><tbody><tr><td>Chicken Sandwich</td><td>11.00</td><td>12.00</td></tr></tbody></table></div><small>النتيجة كاملة</small></div><pre dir="ltr"><code><i>235</i><b class="k">SELECT</b> <b class="k">DISTINCT</b> sd.ProductName, sd.UnitPriceAtSale, p.CurrentPrice
+<i>236</i><b class="k">FROM</b> <b class="t">vw_SalesDetails</b> sd
+<i>237</i><b class="k">INNER</b> <b class="k">JOIN</b> <b class="t">Product</b> p <b class="k">ON</b> p.ProductID = sd.ProductID
+<i>238</i><b class="k">WHERE</b> sd.UnitPriceAtSale &lt;&gt; p.CurrentPrice;</code></pre></li></ul><h3 class="grp" dir="ltr" style="text-align:right">MachineStock</h3><ul class="qs"><li id="Q6-1"><div><h4>وش المنتجات في كل مكينة <span dir="ltr">Q6.1</span></h4><p>ربط 3 جداول. MachineStock في النص بين المكينة والمنتج.</p><div class="scroll" dir="ltr"><table class="r" dir="ltr"><thead><tr><th>MachineCode</th><th>ProductName</th><th>MinimumStockLevel</th></tr></thead><tbody><tr><td>VM-AIR-01</td><td>Cold Coffee Latte</td><td>4</td></tr><tr><td>VM-AIR-01</td><td>Mineral Water 500ml</td><td>10</td></tr><tr><td>VM-AIR-01</td><td>Protein Bar</td><td>3</td></tr></tbody></table></div><small>أول 3 من 24 صفوف</small></div><pre dir="ltr"><code><i>246</i><b class="k">SELECT</b> m.MachineCode, p.ProductName, ms.MinimumStockLevel
+<i>247</i><b class="k">FROM</b> <b class="t">MachineStock</b> ms
+<i>248</i><b class="k">INNER</b> <b class="k">JOIN</b> <b class="t">Machine</b> m <b class="k">ON</b> m.MachineID = ms.MachineID
+<i>249</i><b class="k">INNER</b> <b class="k">JOIN</b> <b class="t">Product</b> p <b class="k">ON</b> p.ProductID = ms.ProductID
+<i>250</i><b class="k">ORDER</b> <b class="k">BY</b> m.MachineCode, p.ProductName;</code></pre></li><li id="Q6-2"><div><h4>الكمية الصالحة لكل منتج في كل مكينة <span dir="ltr">Q6.2</span></h4><p>نفس فكرة vw_SellableStock مكتوبة كاملة.</p><div class="scroll" dir="ltr"><table class="r" dir="ltr"><thead><tr><th>MachineCode</th><th>ProductName</th><th>SellableQty</th><th>MinimumStockLevel</th></tr></thead><tbody><tr><td>VM-AIR-01</td><td>Mineral Water 500ml</td><td>25</td><td>10</td></tr><tr><td>VM-AIR-01</td><td>Cold Coffee Latte</td><td>15</td><td>4</td></tr><tr><td>VM-AIR-01</td><td>Protein Bar</td><td>13</td><td>3</td></tr></tbody></table></div><small>أول 3 من 24 صفوف</small></div><pre dir="ltr"><code><i>254</i><b class="k">SELECT</b> m.MachineCode, p.ProductName,
+<i>255</i>       <b class="f">COALESCE</b>(<b class="f">SUM</b>(b.QuantityRemaining), <b class="n">0</b>) <b class="k">AS</b> SellableQty,
+<i>256</i>       ms.MinimumStockLevel
+<i>257</i><b class="k">FROM</b> <b class="t">MachineStock</b> ms
+<i>258</i><b class="k">INNER</b> <b class="k">JOIN</b> <b class="t">Machine</b> m <b class="k">ON</b> m.MachineID = ms.MachineID
+<i>259</i><b class="k">INNER</b> <b class="k">JOIN</b> <b class="t">Product</b> p <b class="k">ON</b> p.ProductID = ms.ProductID
+<i>260</i><b class="k">LEFT</b> <b class="k">JOIN</b> <b class="t">StockBatch</b> b
+<i>261</i>       <b class="k">ON</b> b.MachineID = ms.MachineID
+<i>262</i>      <b class="k">AND</b> b.ProductID = ms.ProductID
+<i>263</i>      <b class="k">AND</b> b.ExpiryDate &gt;= <b class="f">CURDATE</b>()
+<i>264</i><b class="k">GROUP</b> <b class="k">BY</b> ms.MachineID, ms.ProductID, m.MachineCode, p.ProductName, ms.MinimumStockLevel
+<i>265</i><b class="k">ORDER</b> <b class="k">BY</b> m.MachineCode;</code></pre></li><li id="Q6-3"><div><h4>المنتجات الناقصة <span dir="ltr">Q6.3</span></h4><p>من الـ View مباشرة، والأقل أول.</p><div class="scroll" dir="ltr"><table class="r" dir="ltr"><thead><tr><th>MachineID</th><th>MachineCode</th><th>ProductID</th><th>ProductName</th><th>SellableQty</th><th>MinimumStockLevel</th></tr></thead><tbody><tr><td>3</td><td>VM-KFH-01</td><td>12</td><td>Protein Bar</td><td>0</td><td>3</td></tr><tr><td>1</td><td>VM-UPM-01</td><td>12</td><td>Protein Bar</td><td>2</td><td>3</td></tr><tr><td>3</td><td>VM-KFH-01</td><td>4</td><td>Greek Salad</td><td>2</td><td>3</td></tr></tbody></table></div><small>أول 3 من 5 صفوف</small></div><pre dir="ltr"><code><i>268</i><b class="k">SELECT</b> * <b class="k">FROM</b> <b class="t">vw_LowStockAlerts</b>
+<i>269</i><b class="k">ORDER</b> <b class="k">BY</b> SellableQty;</code></pre></li><li id="Q6-4"><div><h4>منتجات في مكينتين أو أكثر <span dir="ltr">Q6.4</span></h4><p>نجمّع حسب المنتج ونعد المكائن.</p><div class="scroll" dir="ltr"><table class="r" dir="ltr"><thead><tr><th>ProductName</th><th>NumberOfMachines</th></tr></thead><tbody><tr><td>Mineral Water 500ml</td><td>5</td></tr><tr><td>Cold Coffee Latte</td><td>3</td></tr><tr><td>Protein Bar</td><td>3</td></tr></tbody></table></div><small>أول 3 من 6 صفوف</small></div><pre dir="ltr"><code><i>272</i><b class="k">SELECT</b> p.ProductName, <b class="f">COUNT</b>(ms.MachineID) <b class="k">AS</b> NumberOfMachines
+<i>273</i><b class="k">FROM</b> <b class="t">MachineStock</b> ms
+<i>274</i><b class="k">INNER</b> <b class="k">JOIN</b> <b class="t">Product</b> p <b class="k">ON</b> p.ProductID = ms.ProductID
+<i>275</i><b class="k">GROUP</b> <b class="k">BY</b> ms.ProductID, p.ProductName
+<i>276</i><b class="k">HAVING</b> <b class="f">COUNT</b>(ms.MachineID) &gt;= <b class="n">2</b>
+<i>277</i><b class="k">ORDER</b> <b class="k">BY</b> NumberOfMachines <b class="k">DESC</b>;</code></pre></li><li id="Q6-5"><div><h4>منتجات مسجلة بدون أي دفعة <span dir="ltr">Q6.5</span></h4><p>LEFT JOIN ثم IS NULL، نفس فكرة Q1.5.</p><div class="scroll" dir="ltr"><table class="r" dir="ltr"><thead><tr><th>MachineCode</th><th>ProductName</th></tr></thead><tbody><tr><td>VM-KFH-01</td><td>Protein Bar</td></tr></tbody></table></div><small>النتيجة كاملة</small></div><pre dir="ltr"><code><i>280</i><b class="k">SELECT</b> m.MachineCode, p.ProductName
+<i>281</i><b class="k">FROM</b> <b class="t">MachineStock</b> ms
+<i>282</i><b class="k">INNER</b> <b class="k">JOIN</b> <b class="t">Machine</b> m <b class="k">ON</b> m.MachineID = ms.MachineID
+<i>283</i><b class="k">INNER</b> <b class="k">JOIN</b> <b class="t">Product</b> p <b class="k">ON</b> p.ProductID = ms.ProductID
+<i>284</i><b class="k">LEFT</b> <b class="k">JOIN</b> <b class="t">StockBatch</b> b <b class="k">ON</b> b.MachineID = ms.MachineID <b class="k">AND</b> b.ProductID = ms.ProductID
+<i>285</i><b class="k">WHERE</b> b.BatchID <b class="k">IS</b> <b class="k">NULL</b>;</code></pre></li><li id="Q6-6"><div><h4>مجموع الصالح وعدد الناقص لكل مكينة <span dir="ltr">Q6.6</span></h4><p>CASE مع SUM يعد المنتجات اللي تحت الحد الأدنى.</p><div class="scroll" dir="ltr"><table class="r" dir="ltr"><thead><tr><th>MachineCode</th><th>TotalSellableUnits</th><th>LowStockItems</th></tr></thead><tbody><tr><td>VM-UPM-01</td><td>45</td><td>1</td></tr><tr><td>VM-UPM-02</td><td>65</td><td>1</td></tr><tr><td>VM-KFH-01</td><td>31</td><td>2</td></tr></tbody></table></div><small>أول 3 من 6 صفوف</small></div><pre dir="ltr"><code><i>289</i><b class="k">SELECT</b> MachineCode,
+<i>290</i>       <b class="f">SUM</b>(SellableQty) <b class="k">AS</b> TotalSellableUnits,
+<i>291</i>       <b class="f">SUM</b>(<b class="k">CASE</b> <b class="k">WHEN</b> SellableQty &lt; MinimumStockLevel <b class="k">THEN</b> <b class="n">1</b> <b class="k">ELSE</b> <b class="n">0</b> <b class="k">END</b>) <b class="k">AS</b> LowStockItems
+<i>292</i><b class="k">FROM</b> <b class="t">vw_SellableStock</b>
+<i>293</i><b class="k">GROUP</b> <b class="k">BY</b> MachineID, MachineCode;</code></pre></li></ul><h3 class="grp" dir="ltr" style="text-align:right">StockBatch</h3><ul class="qs"><li id="Q7-1"><div><h4>المنتهي واللي قرب ينتهي <span dir="ltr">Q7.1</span></h4><p>من الـ View. الرقم السالب في DaysLeft يعني انتهى.</p><div class="scroll" dir="ltr"><table class="r" dir="ltr"><thead><tr><th>BatchID</th><th>MachineCode</th><th>ProductName</th><th>ExpiryDate</th><th>DaysLeft</th><th>QuantityRemaining</th><th>AlertType</th></tr></thead><tbody><tr><td>23</td><td>VM-NOR-01</td><td>Butter Croissant</td><td>2026-12-15</td><td>-8</td><td>10</td><td>Expired - remove</td></tr><tr><td>24</td><td>VM-UPM-01</td><td>Chicken Sandwich</td><td>2026-12-20</td><td>-3</td><td>8</td><td>Expired - remove</td></tr><tr><td>6</td><td>VM-UPM-02</td><td>Halloumi Sandwich</td><td>2026-12-22</td><td>-1</td><td>3</td><td>Expired - remove</td></tr></tbody></table></div><small>أول 3 من 12 صفوف</small></div><pre dir="ltr"><code><i>301</i><b class="k">SELECT</b> * <b class="k">FROM</b> <b class="t">vw_ExpiryAlerts</b>
+<i>302</i><b class="k">ORDER</b> <b class="k">BY</b> DaysLeft;</code></pre></li><li id="Q7-2"><div><h4>دفعات آخر 7 أيام <span dir="ltr">Q7.2</span></h4><p>BETWEEN يعني بين تاريخين، والطرفين محسوبين.</p><div class="scroll" dir="ltr"><table class="r" dir="ltr"><thead><tr><th>BatchID</th><th>MachineCode</th><th>ProductName</th><th>LoadedDate</th><th>ExpiryDate</th></tr></thead><tbody><tr><td>7</td><td>VM-UPM-02</td><td>Halloumi Sandwich</td><td>2026-12-22</td><td>2026-12-27</td></tr><tr><td>10</td><td>VM-UPM-02</td><td>Zaatar Manakish</td><td>2026-12-21</td><td>2026-12-25</td></tr><tr><td>12</td><td>VM-KFH-01</td><td>Fruit Cup</td><td>2026-12-21</td><td>2026-12-26</td></tr></tbody></table></div><small>أول 3 من 10 صفوف</small></div><pre dir="ltr"><code><i>305</i><b class="k">SELECT</b> b.BatchID, m.MachineCode, p.ProductName, b.LoadedDate, b.ExpiryDate
+<i>306</i><b class="k">FROM</b> <b class="t">StockBatch</b> b
+<i>307</i><b class="k">INNER</b> <b class="k">JOIN</b> <b class="t">Machine</b> m <b class="k">ON</b> m.MachineID = b.MachineID
+<i>308</i><b class="k">INNER</b> <b class="k">JOIN</b> <b class="t">Product</b> p <b class="k">ON</b> p.ProductID = b.ProductID
+<i>309</i><b class="k">WHERE</b> b.LoadedDate <b class="k">BETWEEN</b> <b class="f">CURDATE</b>() - <b class="k">INTERVAL</b> <b class="n">7</b> <b class="k">DAY</b> <b class="k">AND</b> <b class="f">CURDATE</b>()
+<i>310</i><b class="k">ORDER</b> <b class="k">BY</b> b.LoadedDate <b class="k">DESC</b>;</code></pre></li><li id="Q7-3"><div><h4>قيمة المنتجات اللي خربت <span dir="ltr">Q7.3</span></h4><p>الكمية المنتهية × السعر، مجموعة لكل مكينة.</p><div class="scroll" dir="ltr"><table class="r" dir="ltr"><thead><tr><th>MachineCode</th><th>WastedUnits</th><th>WastedValue</th></tr></thead><tbody><tr><td>VM-UPM-01</td><td>8</td><td>96.00</td></tr><tr><td>VM-UPM-02</td><td>3</td><td>33.00</td></tr><tr><td>VM-NOR-01</td><td>10</td><td>60.00</td></tr></tbody></table></div><small>النتيجة كاملة</small></div><pre dir="ltr"><code><i>314</i><b class="k">SELECT</b> m.MachineCode,
+<i>315</i>       <b class="f">SUM</b>(b.QuantityRemaining)                  <b class="k">AS</b> WastedUnits,
+<i>316</i>       <b class="f">SUM</b>(b.QuantityRemaining * p.CurrentPrice) <b class="k">AS</b> WastedValue
+<i>317</i><b class="k">FROM</b> <b class="t">StockBatch</b> b
+<i>318</i><b class="k">INNER</b> <b class="k">JOIN</b> <b class="t">Machine</b> m <b class="k">ON</b> m.MachineID = b.MachineID
+<i>319</i><b class="k">INNER</b> <b class="k">JOIN</b> <b class="t">Product</b> p <b class="k">ON</b> p.ProductID = b.ProductID
+<i>320</i><b class="k">WHERE</b> b.ExpiryDate &lt; <b class="f">CURDATE</b>()
+<i>321</i>  <b class="k">AND</b> b.QuantityRemaining &gt; <b class="n">0</b>
+<i>322</i><b class="k">GROUP</b> <b class="k">BY</b> m.MachineID, m.MachineCode;</code></pre></li><li id="Q7-4"><div><h4>كم انباع من كل دفعة <span dir="ltr">Q7.4</span></h4><p>LEFT JOIN عشان الدفعة اللي ما انباع منها تطلع.</p><div class="scroll" dir="ltr"><table class="r" dir="ltr"><thead><tr><th>BatchID</th><th>ProductName</th><th>QuantityRemaining</th><th>NumberOfSales</th><th>UnitsSold</th></tr></thead><tbody><tr><td>13</td><td>Mineral Water 500ml</td><td>14</td><td>4</td><td>34</td></tr><tr><td>3</td><td>Mineral Water 500ml</td><td>11</td><td>5</td><td>29</td></tr><tr><td>9</td><td>Mineral Water 500ml</td><td>22</td><td>3</td><td>18</td></tr></tbody></table></div><small>أول 3 من 25 صفوف</small></div><pre dir="ltr"><code><i>326</i><b class="k">SELECT</b> b.BatchID, p.ProductName, b.QuantityRemaining,
+<i>327</i>       <b class="f">COUNT</b>(s.SaleID)              <b class="k">AS</b> NumberOfSales,
+<i>328</i>       <b class="f">COALESCE</b>(<b class="f">SUM</b>(s.Quantity), <b class="n">0</b>) <b class="k">AS</b> UnitsSold
+<i>329</i><b class="k">FROM</b> <b class="t">StockBatch</b> b
+<i>330</i><b class="k">INNER</b> <b class="k">JOIN</b> <b class="t">Product</b> p <b class="k">ON</b> p.ProductID = b.ProductID
+<i>331</i><b class="k">LEFT</b> <b class="k">JOIN</b> <b class="t">Sale</b> s     <b class="k">ON</b> s.BatchID   = b.BatchID
+<i>332</i><b class="k">GROUP</b> <b class="k">BY</b> b.BatchID, p.ProductName, b.QuantityRemaining
+<i>333</i><b class="k">ORDER</b> <b class="k">BY</b> UnitsSold <b class="k">DESC</b>;</code></pre></li><li id="Q7-5"><div><h4>متوسط مدة الصلاحية لكل فئة <span dir="ltr">Q7.5</span></h4><p>DATEDIFF الفرق بالأيام بين التحميل والانتهاء.</p><div class="scroll" dir="ltr"><table class="r" dir="ltr"><thead><tr><th>Category</th><th>AvgShelfLifeDays</th><th>Batches</th></tr></thead><tbody><tr><td>Bakery</td><td>4.3</td><td>3</td></tr><tr><td>Salad</td><td>4.5</td><td>2</td></tr><tr><td>Sandwich</td><td>5.0</td><td>6</td></tr></tbody></table></div><small>أول 3 من 6 صفوف</small></div><pre dir="ltr"><code><i>336</i><b class="k">SELECT</b> p.Category,
+<i>337</i>       <b class="f">ROUND</b>(<b class="f">AVG</b>(<b class="f">DATEDIFF</b>(b.ExpiryDate, b.LoadedDate)), <b class="n">1</b>) <b class="k">AS</b> AvgShelfLifeDays,
+<i>338</i>       <b class="f">COUNT</b>(*) <b class="k">AS</b> Batches
+<i>339</i><b class="k">FROM</b> <b class="t">StockBatch</b> b
+<i>340</i><b class="k">INNER</b> <b class="k">JOIN</b> <b class="t">Product</b> p <b class="k">ON</b> p.ProductID = b.ProductID
+<i>341</i><b class="k">GROUP</b> <b class="k">BY</b> p.Category
+<i>342</i><b class="k">ORDER</b> <b class="k">BY</b> AvgShelfLifeDays;</code></pre></li></ul><h3 class="grp" dir="ltr" style="text-align:right">Sale</h3><ul class="qs"><li id="Q8-1"><div><h4>مبيعات آخر 7 أيام <span dir="ltr">Q8.1</span></h4><p>من الـ View، والأحدث أول.</p><div class="scroll" dir="ltr"><table class="r" dir="ltr"><thead><tr><th>SaleID</th><th>SaleDateTime</th><th>MachineCode</th><th>ProductName</th><th>Quantity</th><th>UnitPriceAtSale</th><th>SaleValue</th><th>PaymentMethod</th></tr></thead><tbody><tr><td>54</td><td>2026-12-22 21:00:00</td><td>VM-RSH-01</td><td>Tuna Wrap</td><td>2</td><td>13.50</td><td>27.00</td><td>Card</td></tr><tr><td>7</td><td>2026-12-22 16:40:00</td><td>VM-UPM-01</td><td>Chicken Sandwich</td><td>1</td><td>12.00</td><td>12.00</td><td>Card</td></tr><tr><td>25</td><td>2026-12-22 14:00:00</td><td>VM-UPM-02</td><td>Halloumi Sandwich</td><td>2</td><td>11.00</td><td>22.00</td><td>Card</td></tr></tbody></table></div><small>أول 3 من 45 صفوف</small></div><pre dir="ltr"><code><i>350</i><b class="k">SELECT</b> SaleID, SaleDateTime, MachineCode, ProductName,
+<i>351</i>       Quantity, UnitPriceAtSale, SaleValue, PaymentMethod
+<i>352</i><b class="k">FROM</b> <b class="t">vw_SalesDetails</b>
+<i>353</i><b class="k">WHERE</b> SaleDateTime &gt;= <b class="f">CURDATE</b>() - <b class="k">INTERVAL</b> <b class="n">7</b> <b class="k">DAY</b>
+<i>354</i><b class="k">ORDER</b> <b class="k">BY</b> SaleDateTime <b class="k">DESC</b>;</code></pre></li><li id="Q8-2"><div><h4>دخل كل يوم <span dir="ltr">Q8.2</span></h4><p>DATE تشيل الوقت وتخلي اليوم، فنقدر نجمّع حسبه.</p><div class="scroll" dir="ltr"><table class="r" dir="ltr"><thead><tr><th>SaleDay</th><th>NumberOfSales</th><th>Revenue</th></tr></thead><tbody><tr><td>2026-12-16</td><td>3</td><td>63.50</td></tr><tr><td>2026-12-17</td><td>3</td><td>74.00</td></tr><tr><td>2026-12-18</td><td>5</td><td>144.00</td></tr></tbody></table></div><small>أول 3 من 7 صفوف</small></div><pre dir="ltr"><code><i>357</i><b class="k">SELECT</b> <b class="f">DATE</b>(SaleDateTime)          <b class="k">AS</b> SaleDay,
+<i>358</i>       <b class="f">COUNT</b>(*)                    <b class="k">AS</b> NumberOfSales,
+<i>359</i>       <b class="f">SUM</b>(Quantity * UnitPriceAtSale) <b class="k">AS</b> Revenue
+<i>360</i><b class="k">FROM</b> <b class="t">Sale</b>
+<i>361</i><b class="k">WHERE</b> SaleDateTime &gt;= <b class="f">CURDATE</b>() - <b class="k">INTERVAL</b> <b class="n">7</b> <b class="k">DAY</b>
+<i>362</i><b class="k">GROUP</b> <b class="k">BY</b> <b class="f">DATE</b>(SaleDateTime)
+<i>363</i><b class="k">ORDER</b> <b class="k">BY</b> SaleDay;</code></pre></li><li id="Q8-3"><div><h4>كاش ولا بطاقة؟ <span dir="ltr">Q8.3</span></h4><p>تجميع حسب طريقة الدفع مع العدد والدخل.</p><div class="scroll" dir="ltr"><table class="r" dir="ltr"><thead><tr><th>PaymentMethod</th><th>NumberOfSales</th><th>Revenue</th><th>AvgUnitsPerSale</th></tr></thead><tbody><tr><td>Card</td><td>43</td><td>1135.50</td><td>3.58</td></tr><tr><td>Cash</td><td>23</td><td>460.00</td><td>4.57</td></tr></tbody></table></div><small>النتيجة كاملة</small></div><pre dir="ltr"><code><i>366</i><b class="k">SELECT</b> PaymentMethod,
+<i>367</i>       <b class="f">COUNT</b>(*)                         <b class="k">AS</b> NumberOfSales,
+<i>368</i>       <b class="f">SUM</b>(Quantity * UnitPriceAtSale)  <b class="k">AS</b> Revenue,
+<i>369</i>       <b class="f">ROUND</b>(<b class="f">AVG</b>(Quantity), <b class="n">2</b>)          <b class="k">AS</b> AvgUnitsPerSale
+<i>370</i><b class="k">FROM</b> <b class="t">Sale</b>
+<i>371</i><b class="k">GROUP</b> <b class="k">BY</b> PaymentMethod;</code></pre></li><li id="Q8-4"><div><h4>مبيعات أكبر من المتوسط <span dir="ltr">Q8.4</span></h4><p>Subquery يحسب متوسط قيمة البيع.</p><div class="scroll" dir="ltr"><table class="r" dir="ltr"><thead><tr><th>SaleID</th><th>SaleDateTime</th><th>Quantity</th><th>UnitPriceAtSale</th><th>SaleValue</th></tr></thead><tbody><tr><td>50</td><td>2026-12-19 19:30:00</td><td>5</td><td>12.00</td><td>60.00</td></tr><tr><td>2</td><td>2026-12-18 12:15:00</td><td>5</td><td>11.00</td><td>55.00</td></tr><tr><td>23</td><td>2026-12-20 13:30:00</td><td>5</td><td>11.00</td><td>55.00</td></tr></tbody></table></div><small>أول 3 من 27 صفوف</small></div><pre dir="ltr"><code><i>374</i><b class="k">SELECT</b> SaleID, SaleDateTime, Quantity, UnitPriceAtSale,
+<i>375</i>       Quantity * UnitPriceAtSale <b class="k">AS</b> SaleValue
+<i>376</i><b class="k">FROM</b> <b class="t">Sale</b>
+<i>377</i><b class="k">WHERE</b> Quantity * UnitPriceAtSale &gt; (
+<i>378</i>    <b class="k">SELECT</b> <b class="f">AVG</b>(Quantity * UnitPriceAtSale) <b class="k">FROM</b> <b class="t">Sale</b>
+<i>379</i>)
+<i>380</i><b class="k">ORDER</b> <b class="k">BY</b> SaleValue <b class="k">DESC</b>;</code></pre></li><li id="Q8-5"><div><h4>مبيعات كل مكينة بالشهر <span dir="ltr">Q8.5</span></h4><p>DATE_FORMAT تحول التاريخ لسنة وشهر، ونجمّع حسب المكينة والشهر.</p><div class="scroll" dir="ltr"><table class="r" dir="ltr"><thead><tr><th>MachineCode</th><th>SaleMonth</th><th>Revenue</th></tr></thead><tbody><tr><td>VM-AIR-01</td><td>2026-12</td><td>53.50</td></tr><tr><td>VM-KFH-01</td><td>2026-12</td><td>241.00</td></tr><tr><td>VM-RSH-01</td><td>2026-12</td><td>432.50</td></tr></tbody></table></div><small>أول 3 من 5 صفوف</small></div><pre dir="ltr"><code><i>384</i><b class="k">SELECT</b> MachineCode,
+<i>385</i>       <b class="f">DATE_FORMAT</b>(SaleDateTime, <b class="s">&#x27;%Y-%m&#x27;</b>) <b class="k">AS</b> SaleMonth,
+<i>386</i>       <b class="f">SUM</b>(SaleValue) <b class="k">AS</b> Revenue
+<i>387</i><b class="k">FROM</b> <b class="t">vw_SalesDetails</b>
+<i>388</i><b class="k">GROUP</b> <b class="k">BY</b> MachineCode, <b class="f">DATE_FORMAT</b>(SaleDateTime, <b class="s">&#x27;%Y-%m&#x27;</b>)
+<i>389</i><b class="k">HAVING</b> <b class="f">SUM</b>(SaleValue) &gt; <b class="n">50</b>
+<i>390</i><b class="k">ORDER</b> <b class="k">BY</b> MachineCode, SaleMonth;</code></pre></li><li id="Q8-6"><div><h4>أكثر الساعات زحمة <span dir="ltr">Q8.6</span></h4><p>HOUR تاخذ الساعة من الوقت.</p><div class="scroll" dir="ltr"><table class="r" dir="ltr"><thead><tr><th>SaleHour</th><th>UnitsSold</th></tr></thead><tbody><tr><td>10</td><td>29</td></tr><tr><td>9</td><td>26</td></tr><tr><td>12</td><td>24</td></tr></tbody></table></div><small>أول 3 من 5 صفوف</small></div><pre dir="ltr"><code><i>393</i><b class="k">SELECT</b> <b class="f">HOUR</b>(SaleDateTime) <b class="k">AS</b> SaleHour, <b class="f">SUM</b>(Quantity) <b class="k">AS</b> UnitsSold
+<i>394</i><b class="k">FROM</b> <b class="t">Sale</b>
+<i>395</i><b class="k">GROUP</b> <b class="k">BY</b> <b class="f">HOUR</b>(SaleDateTime)
+<i>396</i><b class="k">ORDER</b> <b class="k">BY</b> UnitsSold <b class="k">DESC</b>
+<i>397</i><b class="k">LIMIT</b> <b class="n">5</b>;</code></pre></li></ul><h3 class="grp" dir="ltr" style="text-align:right">Visit</h3><ul class="qs"><li id="Q9-1"><div><h4>كل الزيارات <span dir="ltr">Q9.1</span></h4><p>من الـ View، والأحدث أول.</p><div class="scroll" dir="ltr"><table class="r" dir="ltr"><thead><tr><th>VisitID</th><th>VisitDateTime</th><th>VisitType</th><th>MachineCode</th><th>LocationName</th><th>TechnicianName</th><th>Notes</th></tr></thead><tbody><tr><td>17</td><td>2026-12-21 06:00:00</td><td>Maintenance</td><td>VM-AIR-01</td><td>Madinah Airport Gate B</td><td>Khalid Al-Mutairi</td><td>Cooling unit not keeping temperature; machine …</td></tr><tr><td>15</td><td>2026-12-20 07:15:00</td><td>Refill</td><td>VM-UPM-01</td><td>UPM Main Building</td><td>Faisal Al-Harbi</td><td>Loaded fresh sandwiches</td></tr><tr><td>16</td><td>2026-12-20 07:00:00</td><td>Refill</td><td>VM-KFH-01</td><td>King Fahad Hospital Lobby</td><td>Omar Al-Juhani</td><td>Loaded salads</td></tr></tbody></table></div><small>أول 3 من 17 صفوف</small></div><pre dir="ltr"><code><i>405</i><b class="k">SELECT</b> * <b class="k">FROM</b> <b class="t">vw_VisitHistory</b>
+<i>406</i><b class="k">ORDER</b> <b class="k">BY</b> VisitDateTime <b class="k">DESC</b>;</code></pre></li><li id="Q9-2"><div><h4>زيارات صيانة عليها ملاحظات <span dir="ltr">Q9.2</span></h4><p>IN يعني القيمة وحدة من القائمة. و IS NOT NULL يعني فيه ملاحظة.</p><div class="scroll" dir="ltr"><table class="r" dir="ltr"><thead><tr><th>VisitDateTime</th><th>MachineCode</th><th>TechnicianName</th><th>Notes</th></tr></thead><tbody><tr><td>2026-12-11 10:00:00</td><td>VM-NOR-01</td><td>Khalid Al-Mutairi</td><td>Very low sales; machine switched off</td></tr><tr><td>2026-12-13 11:30:00</td><td>VM-KFH-01</td><td>Khalid Al-Mutairi</td><td>Coin acceptor cleaned</td></tr><tr><td>2026-12-21 06:00:00</td><td>VM-AIR-01</td><td>Khalid Al-Mutairi</td><td>Cooling unit not keeping temperature; machine …</td></tr></tbody></table></div><small>النتيجة كاملة</small></div><pre dir="ltr"><code><i>409</i><b class="k">SELECT</b> VisitDateTime, MachineCode, TechnicianName, Notes
+<i>410</i><b class="k">FROM</b> <b class="t">vw_VisitHistory</b>
+<i>411</i><b class="k">WHERE</b> VisitType <b class="k">IN</b> (<b class="s">&#x27;Maintenance&#x27;</b>)
+<i>412</i>  <b class="k">AND</b> Notes <b class="k">IS</b> <b class="k">NOT</b> <b class="k">NULL</b>;</code></pre></li><li id="Q9-3"><div><h4>عدد الزيارات لكل مكينة ونوع <span dir="ltr">Q9.3</span></h4><p>التجميع على عمودين مع بعض.</p><div class="scroll" dir="ltr"><table class="r" dir="ltr"><thead><tr><th>MachineCode</th><th>VisitType</th><th>NumberOfVisits</th></tr></thead><tbody><tr><td>VM-AIR-01</td><td>Maintenance</td><td>1</td></tr><tr><td>VM-AIR-01</td><td>Refill</td><td>1</td></tr><tr><td>VM-KFH-01</td><td>Maintenance</td><td>1</td></tr></tbody></table></div><small>أول 3 من 9 صفوف</small></div><pre dir="ltr"><code><i>415</i><b class="k">SELECT</b> m.MachineCode, v.VisitType, <b class="f">COUNT</b>(*) <b class="k">AS</b> NumberOfVisits
+<i>416</i><b class="k">FROM</b> <b class="t">Visit</b> v
+<i>417</i><b class="k">INNER</b> <b class="k">JOIN</b> <b class="t">Machine</b> m <b class="k">ON</b> m.MachineID = v.MachineID
+<i>418</i><b class="k">GROUP</b> <b class="k">BY</b> m.MachineCode, v.VisitType
+<i>419</i><b class="k">ORDER</b> <b class="k">BY</b> m.MachineCode, v.VisitType;</code></pre></li><li id="Q9-4"><div><h4>آخر تعبئة لكل مكينة وكم يوم مر <span dir="ltr">Q9.4</span></h4><p>شرط النوع داخل ON عشان المكينة اللي ما تعبت تبقى تطلع.</p><div class="scroll" dir="ltr"><table class="r" dir="ltr"><thead><tr><th>MachineCode</th><th>LastRefill</th><th>DaysSinceRefill</th></tr></thead><tbody><tr><td>VM-NOR-01</td><td>2026-11-13 08:00:00</td><td>40</td></tr><tr><td>VM-AIR-01</td><td>2026-11-23 05:30:00</td><td>30</td></tr><tr><td>VM-RSH-01</td><td>2026-12-18 08:45:00</td><td>5</td></tr></tbody></table></div><small>أول 3 من 6 صفوف</small></div><pre dir="ltr"><code><i>423</i><b class="k">SELECT</b> m.MachineCode,
+<i>424</i>       <b class="f">MAX</b>(v.VisitDateTime)                           <b class="k">AS</b> LastRefill,
+<i>425</i>       <b class="f">DATEDIFF</b>(<b class="f">CURDATE</b>(), <b class="f">MAX</b>(v.VisitDateTime))      <b class="k">AS</b> DaysSinceRefill
+<i>426</i><b class="k">FROM</b> <b class="t">Machine</b> m
+<i>427</i><b class="k">LEFT</b> <b class="k">JOIN</b> <b class="t">Visit</b> v <b class="k">ON</b> v.MachineID = m.MachineID <b class="k">AND</b> v.VisitType = <b class="s">&#x27;Refill&#x27;</b>
+<i>428</i><b class="k">GROUP</b> <b class="k">BY</b> m.MachineID, m.MachineCode
+<i>429</i><b class="k">ORDER</b> <b class="k">BY</b> DaysSinceRefill <b class="k">DESC</b>;</code></pre></li><li id="Q9-5"><div><h4>مكائن زاروها أكثر من 3 مرات في الشهر <span dir="ltr">Q9.5</span></h4><p>WHERE للتاريخ قبل التجميع، و HAVING للعدد بعده.</p><div class="scroll" dir="ltr"><table class="r" dir="ltr"><thead><tr><th>MachineCode</th><th>VisitsLast30Days</th></tr></thead><tbody><tr><td>VM-UPM-01</td><td>4</td></tr><tr><td>VM-KFH-01</td><td>4</td></tr></tbody></table></div><small>النتيجة كاملة</small></div><pre dir="ltr"><code><i>432</i><b class="k">SELECT</b> m.MachineCode, <b class="f">COUNT</b>(v.VisitID) <b class="k">AS</b> VisitsLast30Days
+<i>433</i><b class="k">FROM</b> <b class="t">Machine</b> m
+<i>434</i><b class="k">INNER</b> <b class="k">JOIN</b> <b class="t">Visit</b> v <b class="k">ON</b> v.MachineID = m.MachineID
+<i>435</i><b class="k">WHERE</b> v.VisitDateTime &gt;= <b class="f">CURDATE</b>() - <b class="k">INTERVAL</b> <b class="n">30</b> <b class="k">DAY</b>
+<i>436</i><b class="k">GROUP</b> <b class="k">BY</b> m.MachineID, m.MachineCode
+<i>437</i><b class="k">HAVING</b> <b class="f">COUNT</b>(v.VisitID) &gt; <b class="n">3</b>;</code></pre></li></ul></div></div>
 
 <script>{
 const FL={"sale": ["إضافة بيع", ["add_row", "get_table", "load_options", "read_form", "query", "execute", "get_connection"], "لو القاعدة رفضت، تشتغل friendly_error."], "list": ["عرض جدول", ["list_rows", "get_table", "query", "get_connection"], "البحث والفلترة يصيرون داخل list_rows."], "edit": ["تعديل سجل", ["edit_row", "get_table", "pk_from_args", "query", "read_form", "execute", "get_connection"], "مرة تفتح الفورم، ومرة تحفظ."], "del": ["حذف سجل", ["delete_row", "get_table", "execute", "get_connection"], "لو السجل مربوط بغيره، friendly_error تعرض السبب."], "home": ["فتح الموقع", ["dashboard", "query", "get_connection", "inject_tables"], "query تشتغل أربع مرات."]},tray=document.getElementById('tray'),slots=[...document.querySelectorAll('[data-f]')];
 const show=k=>{const [t,o,n]=FL[k];slots.forEach(a=>{const i=o.indexOf(a.dataset.f);a.classList.toggle('on',i>=0);a.dataset.n=i+1});tray.textContent=t+': '+o.length+' functions. '+n;document.querySelectorAll('[data-k]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k))};
 document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>show(b.dataset.k));show('sale');
-document.querySelectorAll('table').forEach(t=>{const h=[...t.rows[0].cells].map(c=>c.textContent);[...t.tBodies[0].rows].forEach(r=>[...r.cells].forEach((c,i)=>i&&(c.dataset.l=h[i])))});
+document.querySelectorAll('table:not(.r)').forEach(t=>{const h=[...t.rows[0].cells].map(c=>c.textContent);[...t.tBodies[0].rows].forEach(r=>[...r.cells].forEach((c,i)=>i&&(c.dataset.l=h[i])))});
 }</script></body></html>
