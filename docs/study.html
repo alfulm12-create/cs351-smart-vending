@@ -1,0 +1,225 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>شرح كود المشروع</title>
+<meta name="claude:search" content="Arabic guide that explains the code of a Smart Vending database project built with Flask and MySQL. A vending machine picture holds the 15 Python functions; pick an operation to see which functions run and in what order. Covers every file, function, table, trigger and view.">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Readex+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#171112);--ink:light-dark(#1d1416,#f6ecec);--red:light-dark(#c8102e,#d92a45);--mint:light-dark(#d5f0e6,#16382f);--mi:light-dark(#0b4a39,#b9ecdb);--mut:light-dark(#65565a,#bba9ac);--line:light-dark(#e6dcde,#3a2c2f);--code:light-dark(#f8f3f3,#221a1c);--rt:light-dark(#b50e29,#ff8b9b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 'Readex Pro',Tahoma,sans-serif;overflow-x:clip}
+.band{padding:clamp(32px,5vw,64px) max(5vw,16px)}.in{max-width:1160px;margin:auto}
+h1,h2,h3,h4,p,dl,dd,ol,ul{margin:0;padding:0}ol,ul{list-style:none}h1{font-size:clamp(32px,5vw,50px);line-height:1.25}h2{font-size:clamp(26px,3.4vw,36px);line-height:1.3;margin-bottom:10px}
+[dir=ltr]{unicode-bidi:isolate}code,pre,h4[dir],dt[dir],td b[dir],td bdi{font-family:'IBM Plex Mono',Consolas,monospace}
+p code{background:var(--code);padding:1px 6px;border-radius:4px;font-size:.9em}
+pre{overflow-x:auto;margin:0;background:var(--code);border-radius:8px;padding:12px 14px;font-size:13px;line-height:1.65;text-align:left}pre i{display:inline-block;width:3.4em;color:var(--mut);font-style:normal;user-select:none}
+.lead{color:var(--mut);max-width:62ch;margin-bottom:26px}a{color:inherit}:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.hero{background:var(--red);color:#fff}.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:36px;align-items:center}
+.hero p{margin:12px 0 20px;max-width:46ch}.ops{display:flex;flex-wrap:wrap;gap:8px}.ops button{font:600 16px 'Readex Pro',Tahoma,sans-serif;min-height:46px;padding:6px 18px;border-radius:8px;border:2px solid #fff;background:transparent;color:#fff;cursor:pointer}.ops button[aria-pressed=true]{background:#fff;color:#a30d25}
+.mach{background:#2a1a1d;border-radius:18px;padding:16px;box-shadow:inset 0 0 0 4px #45292e,0 14px 0 #7d0a1c}.shelf{border-bottom:7px solid #6b4b51;padding:8px 4px 12px;margin-bottom:8px}.shelf b{font-size:13px;font-weight:400;color:#e9cfd3}.shelf div{display:flex;flex-wrap:wrap;gap:7px;margin-top:6px}
+.shelf a{position:relative;flex:1 1 118px;min-height:52px;background:#fbf1f2;color:#2a1a1d;border-radius:7px 7px 3px 3px;padding:6px 8px;text-decoration:none;font:600 13px/1.35 'IBM Plex Mono',monospace;opacity:.62;transition:opacity .2s}.shelf small{display:block;font-weight:400;font-size:13px}
+.shelf a.on{opacity:1;background:#b9ecdb}.shelf a.on::after{content:attr(data-n);position:absolute;bottom:4px;right:4px;width:24px;height:24px;border-radius:50%;background:#fff;color:#a30d25;display:grid;place-items:center;font-size:13px}
+.tray{color:#fff;background:#150c0e;border-radius:8px;padding:10px 14px;font-size:14px;min-height:48px}
+@media(max-width:860px){.hero .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="band hero"><div class="in"><div><h1>شرح كود المشروع</h1><p>الموقع كله 15 function. اختر عملية وشوف مين يشتغل وبأي ترتيب، واضغط على أي function يوديك لشرحها.</p><div class="ops"><button type="button" id="b-sale" data-k="sale" aria-pressed="true">إضافة بيع</button><button type="button" id="b-list" data-k="list" aria-pressed="false">عرض جدول</button><button type="button" id="b-edit" data-k="edit" aria-pressed="false">تعديل سجل</button><button type="button" id="b-del" data-k="del" aria-pressed="false">حذف سجل</button><button type="button" id="b-home" data-k="home" aria-pressed="false">فتح الموقع</button></div></div>
+<div class="mach"><div class="shelf"><b>الاتصال بالقاعدة</b><div><a href="#f-get_connection" data-f="get_connection" dir="ltr"><span>get_connection</span><small>A1</small></a><a href="#f-query" data-f="query" dir="ltr"><span>query</span><small>A2</small></a><a href="#f-execute" data-f="execute" dir="ltr"><span>execute</span><small>A3</small></a><a href="#f-friendly_error" data-f="friendly_error" dir="ltr"><span>friendly_error</span><small>A4</small></a></div></div><div class="shelf"><b>دوال مساعدة</b><div><a href="#f-get_table" data-f="get_table" dir="ltr"><span>get_table</span><small>B1</small></a><a href="#f-load_options" data-f="load_options" dir="ltr"><span>load_options</span><small>B2</small></a><a href="#f-read_form" data-f="read_form" dir="ltr"><span>read_form</span><small>B3</small></a><a href="#f-pk_from_args" data-f="pk_from_args" dir="ltr"><span>pk_from_args</span><small>B4</small></a><a href="#f-inject_tables" data-f="inject_tables" dir="ltr"><span>inject_tables</span><small>B5</small></a></div></div><div class="shelf"><b>صفحات الموقع</b><div><a href="#f-dashboard" data-f="dashboard" dir="ltr"><span>dashboard</span><small>C1</small></a><a href="#f-list_rows" data-f="list_rows" dir="ltr"><span>list_rows</span><small>C2</small></a><a href="#f-add_row" data-f="add_row" dir="ltr"><span>add_row</span><small>C3</small></a><a href="#f-edit_row" data-f="edit_row" dir="ltr"><span>edit_row</span><small>C4</small></a><a href="#f-delete_row" data-f="delete_row" dir="ltr"><span>delete_row</span><small>C5</small></a><a href="#f-reports" data-f="reports" dir="ltr"><span>reports</span><small>C6</small></a></div></div><div class="tray" id="tray" aria-live="polite"></div></div></div></div>
+
+
+<style>.files{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 48px}.files h3{font-size:20px;border-bottom:3px solid var(--red);padding-bottom:6px}.files dl div,.words div{padding:11px 0;border-bottom:1px solid var(--line)}dt[dir=ltr]{font-weight:600;font-size:15px;text-align:right;overflow-wrap:anywhere}@media(max-width:760px){.files{grid-template-columns:minmax(0,1fr)}}</style>
+<div class="band" id="files"><div class="in"><h2>كل ملف وش فايدته</h2><p class="lead">فايدة كل ملف في جملة.</p><div class="files"><section><h3>قاعدة البيانات</h3><dl><div><dt dir="ltr">sql/01_create_tables.sql</dt><dd>ينشئ القاعدة والجداول التسعة بكل القيود. يحذف القاعدة القديمة أول.</dd></div><div><dt dir="ltr">sql/02_triggers.sql</dt><dd>سبع قواعد تشتغل تلقائياً على البيع والمكائن والدفعات.</dd></div><div><dt dir="ltr">sql/03_insert_data.sql</dt><dd>يعبي البيانات التجريبية. التواريخ محسوبة من يوم التشغيل.</dd></div><div><dt dir="ltr">sql/04_views.sql</dt><dd>ستة استعلامات محفوظة بأسماء.</dd></div><div><dt dir="ltr">sql/05_queries.sql</dt><dd>الـ 49 استعلام المطلوبة. الموقع ما يعتمد عليه.</dd></div></dl></section><section><h3>البرنامج</h3><dl><div><dt dir="ltr">app.py</dt><dd>قلب الموقع. فيه الـ 15 function وإعدادات الجداول والتقارير.</dd></div><div><dt dir="ltr">config.py</dt><dd>بيانات الاتصال. إذا تغير الباسورد نعدله هنا بس.</dd></div><div><dt dir="ltr">requirements.txt</dt><dd>أسماء المكتبات المطلوبة: Flask و PyMySQL و cryptography.</dd></div></dl></section><section><h3>شكل الصفحات</h3><dl><div><dt dir="ltr">templates/base.html</dt><dd>الإطار المشترك: القائمة الجانبية ومكان الرسائل. باقي الصفحات تنبني عليه.</dd></div><div><dt dir="ltr">templates/dashboard.html</dt><dd>الصفحة الرئيسية.</dd></div><div><dt dir="ltr">templates/list.html</dt><dd>جدول العرض، والبحث، وأزرار التعديل والحذف.</dd></div><div><dt dir="ltr">templates/form.html</dt><dd>فورم واحد للإضافة والتعديل. يرسم كل خانة حسب نوعها.</dd></div><div><dt dir="ltr">templates/reports.html</dt><dd>صفحة التقارير.</dd></div><div><dt dir="ltr">static/style.css</dt><dd>الألوان والخطوط والمسافات.</dd></div></dl></section><section><h3>التشغيل</h3><dl><div><dt dir="ltr">setup_database.bat</dt><dd>يشغّل ملفات SQL من 01 إلى 04 بالترتيب.</dd></div><div><dt dir="ltr">run_app.bat</dt><dd>يثبت المكتبات ويفتح المتصفح ويشغّل app.py.</dd></div><div><dt dir="ltr">README.md</dt><dd>تعريف المشروع وطريقة تشغيله في GitHub.</dd></div><div><dt dir="ltr">.gitignore</dt><dd>يقول لـ Git وش الملفات اللي يتجاهلها.</dd></div><div><dt dir="ltr">docs/index.html</dt><dd>نسخة الأونلاين. SQLite داخل المتصفح، بدون Flask ولا MySQL. موجود في GitHub بس.</dd></div></dl></section></div></div></div>
+
+<style>.words{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px}@media(max-width:700px){.words{grid-template-columns:minmax(0,1fr)}}</style>
+<div class="band" id="words" style="background:var(--code)"><div class="in"><h2>مصطلحات قبل الكود</h2><dl class="words"><div><dt dir="ltr">Flask</dt><dd>مكتبة Python تسوي مواقع.</dd></div><div><dt dir="ltr">@app.route</dt><dd>يربط الرابط بالـ function. تفتح الرابط، تشتغل الدالة.</dd></div><div><dt dir="ltr">GET</dt><dd>طلب عرض: افتح لي الصفحة.</dd></div><div><dt dir="ltr">POST</dt><dd>طلب إرسال: احفظ أو احذف.</dd></div><div><dt dir="ltr">render_template</dt><dd>ياخذ ملف HTML ويعبيه بالبيانات.</dd></div><div><dt dir="ltr">redirect</dt><dd>ينقل المستخدم لصفحة ثانية.</dd></div><div><dt dir="ltr">flash</dt><dd>رسالة تطلع مرة وحدة فوق الصفحة.</dd></div><div><dt dir="ltr">Jinja</dt><dd>اللي بين {{ }} و {% %} داخل ملفات HTML. يحط البيانات ويسوي loop.</dd></div><div><dt dir="ltr">%s</dt><dd>مكان فاضي للقيمة في أمر SQL. يحمي من SQL Injection.</dd></div><div><dt dir="ltr">dict</dt><dd>قائمة فيها اسم وقيمة، مثل القاموس.</dd></div></dl></div></div>
+
+<style>
+.grp{font-size:22px;color:var(--rt);margin:38px 0 6px}article{border-top:2px solid var(--ink);padding:20px 0 30px;scroll-margin-top:12px}article header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}article h4{font-size:clamp(20px,3vw,26px)}
+.what{font-size:20px;font-weight:600;margin:6px 0 10px}article dl{display:flex;flex-wrap:wrap;gap:4px 36px;margin-bottom:16px}article dl div{display:flex;gap:8px}article dt{color:var(--mut)}
+article ol li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:18px;align-items:center;padding:7px 0}article ol li pre{order:2}@media(max-width:800px){article ol li{grid-template-columns:minmax(0,1fr);gap:6px;padding:10px 0}article ol li pre{order:0}}
+</style>
+<div class="band" id="functions"><div class="in"><h2>كل function سطر سطر</h2><p class="lead">أرقام الأسطر نفس اللي في ملف app.py.</p><h3 class="grp">الاتصال بالقاعدة</h3><article id="f-get_connection"><header><h4 dir="ltr">get_connection()</h4></header>
+<p class="what">تفتح اتصال بقاعدة البيانات.</p><dl><div><dt>تاخذ</dt><dd>ولا شي</dd></div><div><dt>ترجّع</dt><dd>الاتصال</dd></div></dl><ol><li><pre dir="ltr"><code><i>21</i>def get_connection():
+<i>22</i>    return pymysql.connect(
+<i>23</i>        host=config.DB_HOST,
+<i>24</i>        port=config.DB_PORT,
+<i>25</i>        user=config.DB_USER,
+<i>26</i>        password=config.DB_PASSWORD,
+<i>27</i>        database=config.DB_NAME,</code></pre><p>تاخذ العنوان والمستخدم والباسورد واسم القاعدة من ملف <code dir="ltr">config.py</code> وتفتح الاتصال.</p></li><li><pre dir="ltr"><code><i>28</i>cursorclass=pymysql.cursors.DictCursor,</code></pre><p>كل صف يرجع كـ dict، يعني نوصل للعمود باسمه بدل رقمه.</p></li><li><pre dir="ltr"><code><i>29</i>autocommit=False,</code></pre><p>ما ينحفظ أي تغيير إلا لما نقول <code dir="ltr">commit</code> بأنفسنا.</p></li></ol></article><article id="f-query"><header><h4 dir="ltr">query()</h4></header>
+<p class="what">تقرأ من القاعدة. لكل أوامر SELECT.</p><dl><div><dt>تاخذ</dt><dd>أمر SQL والقيم</dd></div><div><dt>ترجّع</dt><dd>قائمة صفوف</dd></div></dl><ol><li><pre dir="ltr"><code><i>35</i>conn = get_connection()</code></pre><p>تفتح اتصال.</p></li><li><pre dir="ltr"><code><i>37</i>with conn.cursor() as cur:
+<i>38</i>    cur.execute(sql, params or ())
+<i>39</i>    return cur.fetchall()</code></pre><p>الـ cursor هو اللي ينفذ الأمر. <code dir="ltr">fetchall</code> ترجع كل الصفوف.</p></li><li><pre dir="ltr"><code><i>40</i>finally:
+<i>41</i>    conn.close()</code></pre><p>تقفل الاتصال دايماً، حتى لو صار خطأ.</p></li></ol></article><article id="f-execute"><header><h4 dir="ltr">execute()</h4></header>
+<p class="what">تغيّر البيانات. لكل INSERT و UPDATE و DELETE.</p><dl><div><dt>تاخذ</dt><dd>أمر SQL والقيم</dd></div><div><dt>ترجّع</dt><dd>ولا شي</dd></div></dl><ol><li><pre dir="ltr"><code><i>48</i>with conn.cursor() as cur:
+<i>49</i>    cur.execute(sql, params or ())
+<i>50</i>conn.commit()</code></pre><p>تنفذ الأمر، وإذا نجح <code dir="ltr">commit</code> يحفظه نهائياً.</p></li><li><pre dir="ltr"><code><i>51</i>except Exception:
+<i>52</i>    conn.rollback()      # failed operation leaves no partial data
+<i>53</i>    raise</code></pre><p>إذا فشل، <code dir="ltr">rollback</code> يلغي كل شي، و <code dir="ltr">raise</code> يمرر الخطأ للصفحة عشان تعرضه.</p></li><li><pre dir="ltr"><code><i>54</i>finally:
+<i>55</i>    conn.close()</code></pre><p>تقفل الاتصال في الحالتين.</p></li></ol></article><article id="f-friendly_error"><header><h4 dir="ltr">friendly_error()</h4></header>
+<p class="what">تحوّل رقم خطأ القاعدة لجملة مفهومة.</p><dl><div><dt>تاخذ</dt><dd>الخطأ</dd></div><div><dt>ترجّع</dt><dd>رسالة</dd></div></dl><ol><li><pre dir="ltr"><code><i>60</i>code, msg = err.args[0], err.args[1]</code></pre><p>كل خطأ يجي معه رقم ورسالة. تفصلهم.</p></li><li><pre dir="ltr"><code><i>61</i>if code == 1451:
+<i>62</i>    return &quot;Cannot delete or change this record because other records depend on it.&quot;
+<i>63</i>if code == 1452:
+<i>64</i>    return &quot;The selected parent record does not exist (for a batch, the product must first be added to that machine in Machine Stock).&quot;</code></pre><p><code dir="ltr">1451</code> تحاول تحذف سجل مربوط فيه سجلات. <code dir="ltr">1452</code> السجل الأب ما هو موجود.</p></li><li><pre dir="ltr"><code><i>65</i>if code == 1048:
+<i>66</i>    return &quot;Please fill in all required fields.&quot;
+<i>67</i>if code == 1062:
+<i>68</i>    return &quot;Duplicate value: &quot; + msg
+<i>69</i>if code in (3819, 4025):      # 3819 = MySQL, 4025 = MariaDB (XAMPP)
+<i>70</i>    return &quot;Invalid value (check constraint failed): &quot; + msg</code></pre><p><code dir="ltr">1048</code> خانة مطلوبة فاضية. <code dir="ltr">1062</code> قيمة مكررة. <code dir="ltr">3819</code> أو <code dir="ltr">4025</code> قيد CHECK رفض القيمة.</p></li><li><pre dir="ltr"><code><i>71</i>if code == 1644:          # message raised by our triggers
+<i>72</i>    return msg</code></pre><p><code dir="ltr">1644</code> رسالة كتبناها إحنا في الـ Trigger، فتنعرض مثل ما هي.</p></li><li><pre dir="ltr"><code><i>73</i>return f&quot;Database error {code}: {msg}&quot;</code></pre><p>أي خطأ ثاني يطلع برقمه.</p></li></ol></article><h3 class="grp">دوال مساعدة</h3><article id="f-get_table"><header><h4 dir="ltr">get_table()</h4></header>
+<p class="what">تجيب إعدادات الجدول المطلوب من القاموس TABLES.</p><dl><div><dt>تاخذ</dt><dd>اسم الجدول</dd></div><div><dt>ترجّع</dt><dd>الإعدادات أو None</dd></div></dl><ol><li><pre dir="ltr"><code><i>239</i>if name not in TABLES:
+<i>240</i>    return None</code></pre><p>إذا الاسم مو واحد من التسعة ترجع <code dir="ltr">None</code>، والصفحة تعطي 404.</p></li><li><pre dir="ltr"><code><i>241</i>return TABLES[name]</code></pre><p>إذا موجود ترجع إعداداته.</p></li></ol></article><article id="f-load_options"><header><h4 dir="ltr">load_options()</h4></header>
+<p class="what">تعبي القوائم المنسدلة في الفورم.</p><dl><div><dt>تاخذ</dt><dd>إعدادات الجدول</dd></div><div><dt>ترجّع</dt><dd>الاختيارات</dd></div></dl><ol><li><pre dir="ltr"><code><i>247</i>for f in table[&quot;fields&quot;]:
+<i>248</i>    if f[&quot;type&quot;] == &quot;fk&quot;:
+<i>249</i>        options[f[&quot;name&quot;]] = query(f[&quot;options_sql&quot;])</code></pre><p>تمر على الحقول، وأي حقل نوعه <code dir="ltr">fk</code> تجيب له الاختيارات من الجدول الثاني. مثال: قائمة المواقع لما تضيف مكينة.</p></li></ol></article><article id="f-read_form"><header><h4 dir="ltr">read_form()</h4></header>
+<p class="what">تقرأ اللي كتبه المستخدم في الفورم.</p><dl><div><dt>تاخذ</dt><dd>الإعدادات، وهل هو تعديل</dd></div><div><dt>ترجّع</dt><dd>العمود وقيمته</dd></div></dl><ol><li><pre dir="ltr"><code><i>257</i>if editing and (f.get(&quot;lock_on_edit&quot;) or f[&quot;name&quot;] in table[&quot;pk&quot;]):
+<i>258</i>    continue                       # these columns are not changed on edit</code></pre><p>وقت التعديل تتخطى المفتاح الأساسي والحقول المقفلة، لأنها ما تتغير.</p></li><li><pre dir="ltr"><code><i>259</i>raw = request.form.get(f[&quot;name&quot;], &quot;&quot;).strip()
+<i>260</i>if raw == &quot;&quot;:
+<i>261</i>    values[f[&quot;name&quot;]] = None       # NULL (only allowed for optional fields)</code></pre><p>الخانة الفاضية تصير <code dir="ltr">None</code>، يعني NULL في القاعدة.</p></li><li><pre dir="ltr"><code><i>262</i>elif f[&quot;type&quot;] == &quot;datetime&quot;:
+<i>263</i>    values[f[&quot;name&quot;]] = raw.replace(&quot;T&quot;, &quot; &quot;)</code></pre><p>المتصفح يحط حرف T بين التاريخ والوقت، فنبدله بمسافة.</p></li><li><pre dir="ltr"><code><i>264</i>    else:
+<i>265</i>        values[f[&quot;name&quot;]] = raw
+<i>266</i>return values</code></pre><p>الباقي ينحفظ مثل ما هو، وترجع كل القيم.</p></li></ol></article><article id="f-pk_from_args"><header><h4 dir="ltr">pk_from_args()</h4></header>
+<p class="what">تاخذ المفتاح الأساسي من الرابط.</p><dl><div><dt>تاخذ</dt><dd>الإعدادات</dd></div><div><dt>ترجّع</dt><dd>المفتاح وقيمته</dd></div></dl><ol><li><pre dir="ltr"><code><i>269</i>def pk_from_args(table):
+<i>270</i>    return {k: request.args.get(k) for k in table[&quot;pk&quot;]}</code></pre><p>تمر على أعمدة المفتاح وتجيب قيمتها من الرابط. تشتغل مع المفتاح المركّب حق MachineStock لأنها تمر على كل الأعمدة.</p></li></ol></article><article id="f-inject_tables"><header><h4 dir="ltr">inject_tables()</h4></header>
+<p class="what">تخلي قائمة الجداول متوفرة في كل الصفحات.</p><dl><div><dt>تاخذ</dt><dd>ولا شي</dd></div><div><dt>ترجّع</dt><dd>TABLES</dd></div></dl><ol><li><pre dir="ltr"><code><i>276</i>@app.context_processor
+<i>277</i>def inject_tables():
+<i>278</i>    return {&quot;TABLES&quot;: TABLES}</code></pre><p>القائمة الجانبية في <code dir="ltr">base.html</code> تحتاج أسماء الجداول في كل صفحة، وهذي توفرها تلقائياً.</p></li></ol></article><h3 class="grp">صفحات الموقع</h3><article id="f-dashboard"><header><h4 dir="ltr">dashboard()</h4></header>
+<p class="what">الصفحة الرئيسية: الأرقام والتنبيهات.</p><dl><div><dt>تاخذ</dt><dd>ولا شي</dd></div><div><dt>ترجّع</dt><dd>صفحة dashboard.html</dd></div></dl><ol><li><pre dir="ltr"><code><i>281</i>@app.route(&quot;/&quot;)
+<i>282</i>def dashboard():</code></pre><p>الرابط <code dir="ltr">/</code> يشغّل هذي الدالة.</p></li><li><pre dir="ltr"><code><i>283</i>counts = query(&quot;&quot;&quot;
+<i>284</i>    SELECT (SELECT COUNT(*) FROM Machine WHERE Status = &#x27;Active&#x27;) AS active_machines,
+<i>285</i>           (SELECT COUNT(*) FROM Machine)                         AS machines,
+<i>286</i>           (SELECT COUNT(*) FROM Product)                         AS products,
+<i>287</i>           (SELECT COALESCE(SUM(Quantity * UnitPriceAtSale), 0) FROM Sale
+<i>288</i>             WHERE SaleDateTime &gt;= CURDATE() - INTERVAL 7 DAY)    AS revenue_7d,
+<i>289</i>           (SELECT COUNT(*) FROM vw_LowStockAlerts)               AS low_stock,
+<i>290</i>           (SELECT COUNT(*) FROM vw_ExpiryAlerts)                 AS expiry
+<i>291</i>&quot;&quot;&quot;)[0]</code></pre><p>استعلام واحد يجيب خمس أرقام: المكائن الشغالة، كل المكائن، المنتجات، إيراد آخر 7 أيام، وعدد التنبيهات بنوعيها.</p></li><li><pre dir="ltr"><code><i>292</i>low_stock = query(&quot;SELECT * FROM vw_LowStockAlerts ORDER BY SellableQty&quot;)
+<i>293</i>expiry = query(&quot;SELECT * FROM vw_ExpiryAlerts ORDER BY DaysLeft&quot;)
+<i>294</i>machines = query(&quot;SELECT * FROM vw_MachineSalesSummary ORDER BY Revenue DESC&quot;)</code></pre><p>الجداول الثلاثة تحت تجي جاهزة من الـ Views.</p></li><li><pre dir="ltr"><code><i>295</i>return render_template(&quot;dashboard.html&quot;, counts=counts, low_stock=low_stock,
+<i>296</i>                       expiry=expiry, machines=machines)</code></pre><p>ترسل كل شي لملف الـ HTML.</p></li></ol></article><article id="f-list_rows"><header><h4 dir="ltr">list_rows()</h4></header>
+<p class="what">تعرض سجلات أي جدول. هذي الـ Read.</p><dl><div><dt>تاخذ</dt><dd>اسم الجدول</dd></div><div><dt>ترجّع</dt><dd>صفحة list.html</dd></div></dl><ol><li><pre dir="ltr"><code><i>299</i>@app.route(&quot;/t/&lt;name&gt;&quot;)
+<i>300</i>def list_rows(name):
+<i>301</i>    table = get_table(name)
+<i>302</i>    if table is None:
+<i>303</i>        return &quot;Unknown table&quot;, 404</code></pre><p>تجيب إعدادات الجدول، وإذا الاسم غلط ترجع 404.</p></li><li><pre dir="ltr"><code><i>308</i>search = request.args.get(&quot;q&quot;, &quot;&quot;).strip()
+<i>309</i>if search:
+<i>310</i>    cols = &quot;, &quot;.join(table[&quot;search&quot;])
+<i>311</i>    where.append(f&quot;CONCAT_WS(&#x27; &#x27;, {cols}) LIKE %s&quot;)
+<i>312</i>    params.append(f&quot;%{search}%&quot;)</code></pre><p>البحث: يدمج أعمدة البحث ويدور فيها بـ <code dir="ltr">LIKE</code>.</p></li><li><pre dir="ltr"><code><i>314</i>date_from = request.args.get(&quot;from&quot;, &quot;&quot;)
+<i>315</i>date_to = request.args.get(&quot;to&quot;, &quot;&quot;)
+<i>316</i>if table.get(&quot;date_col&quot;):
+<i>317</i>    if date_from:
+<i>318</i>        where.append(f&quot;DATE({table[&#x27;date_col&#x27;]}) &gt;= %s&quot;)
+<i>319</i>        params.append(date_from)
+<i>320</i>    if date_to:
+<i>321</i>        where.append(f&quot;DATE({table[&#x27;date_col&#x27;]}) &lt;= %s&quot;)
+<i>322</i>        params.append(date_to)</code></pre><p>فلترة من تاريخ إلى تاريخ، للجداول اللي فيها عمود تاريخ بس.</p></li><li><pre dir="ltr"><code><i>324</i>if where:
+<i>325</i>    sql += &quot; WHERE &quot; + &quot; AND &quot;.join(where)
+<i>326</i>sql += &quot; ORDER BY &quot; + table[&quot;order&quot;]</code></pre><p>تركّب الشروط بـ WHERE و AND، وترتب بـ ORDER BY.</p></li><li><pre dir="ltr"><code><i>328</i>rows = query(sql, params)
+<i>329</i>columns = list(rows[0].keys()) if rows else []
+<i>330</i>hidden = table.get(&quot;hide&quot;, [])
+<i>331</i>return render_template(&quot;list.html&quot;, name=name, table=table, rows=rows,
+<i>332</i>                       columns=[c for c in columns if c not in hidden],
+<i>333</i>                       search=search, date_from=date_from, date_to=date_to)</code></pre><p>تنفذ الاستعلام وترسل الصفوف للصفحة، وتخفي الأعمدة اللي ما نبي نعرضها.</p></li></ol></article><article id="f-add_row"><header><h4 dir="ltr">add_row()</h4></header>
+<p class="what">تضيف سجل جديد. هذي الـ Create.</p><dl><div><dt>تاخذ</dt><dd>اسم الجدول</dd></div><div><dt>ترجّع</dt><dd>فورم فاضي، أو حفظ ورجوع للقائمة</dd></div></dl><ol><li><pre dir="ltr"><code><i>342</i>if request.method == &quot;POST&quot;:
+<i>343</i>    values = read_form(table, editing=False)</code></pre><p>GET يعني افتح الفورم. POST يعني المستخدم ضغط حفظ، فتقرأ القيم.</p></li><li><pre dir="ltr"><code><i>344</i># Sale with no price entered: use the product&#x27;s current price
+<i>345</i>if name == &quot;Sale&quot; and values.get(&quot;UnitPriceAtSale&quot;) is None and values.get(&quot;BatchID&quot;):
+<i>346</i>    price = query(&quot;&quot;&quot;SELECT p.CurrentPrice FROM StockBatch b
+<i>347</i>                     JOIN Product p ON p.ProductID = b.ProductID
+<i>348</i>                     WHERE b.BatchID = %s&quot;&quot;&quot;, [values[&quot;BatchID&quot;]])
+<i>349</i>    if price:
+<i>350</i>        values[&quot;UnitPriceAtSale&quot;] = price[0][&quot;CurrentPrice&quot;]</code></pre><p>للبيع بس: إذا السعر فاضي تاخذ السعر الحالي للمنتج.</p></li><li><pre dir="ltr"><code><i>351</i>cols = &quot;, &quot;.join(values.keys())
+<i>352</i>marks = &quot;, &quot;.join([&quot;%s&quot;] * len(values))
+<i>353</i>try:
+<i>354</i>    execute(f&quot;INSERT INTO {name} ({cols}) VALUES ({marks})&quot;, list(values.values()))</code></pre><p>تبني أمر <code dir="ltr">INSERT</code> وتحط <code dir="ltr">%s</code> مكان كل قيمة.</p></li><li><pre dir="ltr"><code><i>355</i>flash(&quot;Record added successfully.&quot;, &quot;ok&quot;)
+<i>356</i>return redirect(url_for(&quot;list_rows&quot;, name=name))</code></pre><p>نجح: رسالة خضراء ورجوع للقائمة.</p></li><li><pre dir="ltr"><code><i>357</i>except pymysql.MySQLError as e:
+<i>358</i>    flash(friendly_error(e), &quot;error&quot;)
+<i>359</i>    current = request.form</code></pre><p>فشل: رسالة الخطأ، والفورم يبقى معبى باللي كتبه.</p></li><li><pre dir="ltr"><code><i>360</i>else:
+<i>361</i>    # fill default values (same defaults as the database)
+<i>362</i>    current = {}
+<i>363</i>    for f in table[&quot;fields&quot;]:
+<i>364</i>        if f.get(&quot;default&quot;) == &quot;now&quot;:
+<i>365</i>            current[f[&quot;name&quot;]] = datetime.now().strftime(&quot;%Y-%m-%dT%H:%M&quot;)
+<i>366</i>        elif &quot;default&quot; in f:
+<i>367</i>            current[f[&quot;name&quot;]] = f[&quot;default&quot;]</code></pre><p>أول ما يفتح الفورم تحط القيم الافتراضية، مثل الوقت الحالي.</p></li></ol></article><article id="f-edit_row"><header><h4 dir="ltr">edit_row()</h4></header>
+<p class="what">تعدّل سجل موجود. هذي الـ Update.</p><dl><div><dt>تاخذ</dt><dd>اسم الجدول، والمفتاح من الرابط</dd></div><div><dt>ترجّع</dt><dd>فورم معبى، أو حفظ ورجوع للقائمة</dd></div></dl><ol><li><pre dir="ltr"><code><i>378</i>pk = pk_from_args(table)
+<i>379</i>pk_where = &quot; AND &quot;.join(f&quot;{k} = %s&quot; for k in pk)</code></pre><p>تاخذ المفتاح وتبني منه شرط WHERE.</p></li><li><pre dir="ltr"><code><i>381</i>if request.method == &quot;POST&quot;:
+<i>382</i>    values = read_form(table, editing=True)
+<i>383</i>    sets = &quot;, &quot;.join(f&quot;{c} = %s&quot; for c in values)
+<i>384</i>    try:
+<i>385</i>        execute(f&quot;UPDATE {name} SET {sets} WHERE {pk_where}&quot;,
+<i>386</i>                list(values.values()) + list(pk.values()))
+<i>387</i>        flash(&quot;Record updated successfully.&quot;, &quot;ok&quot;)
+<i>388</i>        return redirect(url_for(&quot;list_rows&quot;, name=name))</code></pre><p>POST: تبني أمر <code dir="ltr">UPDATE</code> للسجل هذا بس، وترجع للقائمة.</p></li><li><pre dir="ltr"><code><i>389</i>except pymysql.MySQLError as e:
+<i>390</i>    flash(friendly_error(e), &quot;error&quot;)</code></pre><p>إذا رفضت القاعدة تطلع رسالة الخطأ.</p></li><li><pre dir="ltr"><code><i>392</i>rows = query(f&quot;SELECT * FROM {name} WHERE {pk_where}&quot;, list(pk.values()))
+<i>393</i>if not rows:
+<i>394</i>    flash(&quot;Record not found.&quot;, &quot;error&quot;)
+<i>395</i>    return redirect(url_for(&quot;list_rows&quot;, name=name))</code></pre><p>تجيب بيانات السجل الحالية. إذا ما لقته ترجع للقائمة.</p></li><li><pre dir="ltr"><code><i>397</i>current = {}
+<i>398</i>for k, v in rows[0].items():
+<i>399</i>    if isinstance(v, datetime):
+<i>400</i>        current[k] = v.strftime(&quot;%Y-%m-%dT%H:%M&quot;)
+<i>401</i>    else:
+<i>402</i>        current[k] = &quot;&quot; if v is None else v
+<i>403</i>if request.method == &quot;POST&quot;:      # keep what the user typed after an error
+<i>404</i>    current.update({k: v for k, v in request.form.items()})</code></pre><p>تعبي الفورم بالقيم الحالية، وبعد الخطأ تخلي اللي كتبه المستخدم.</p></li></ol></article><article id="f-delete_row"><header><h4 dir="ltr">delete_row()</h4></header>
+<p class="what">تحذف سجل. هذي الـ Delete.</p><dl><div><dt>تاخذ</dt><dd>اسم الجدول والمفتاح</dd></div><div><dt>ترجّع</dt><dd>رجوع للقائمة</dd></div></dl><ol><li><pre dir="ltr"><code><i>410</i>@app.route(&quot;/t/&lt;name&gt;/delete&quot;, methods=[&quot;POST&quot;])
+<i>411</i>def delete_row(name):</code></pre><p>تقبل POST بس، فما أحد يحذف بمجرد فتح رابط.</p></li><li><pre dir="ltr"><code><i>415</i>pk = {k: request.form.get(k) for k in table[&quot;pk&quot;]}
+<i>416</i>pk_where = &quot; AND &quot;.join(f&quot;{k} = %s&quot; for k in pk)</code></pre><p>تاخذ المفتاح من الفورم وتبني الشرط.</p></li><li><pre dir="ltr"><code><i>417</i>try:
+<i>418</i>    execute(f&quot;DELETE FROM {name} WHERE {pk_where}&quot;, list(pk.values()))
+<i>419</i>    flash(&quot;Record deleted.&quot;, &quot;ok&quot;)
+<i>420</i>except pymysql.MySQLError as e:
+<i>421</i>    flash(friendly_error(e), &quot;error&quot;)</code></pre><p>تنفذ <code dir="ltr">DELETE</code>. إذا السجل مربوط بغيره القاعدة ترفض وتطلع الرسالة.</p></li><li><pre dir="ltr"><code><i>422</i>return redirect(url_for(&quot;list_rows&quot;, name=name))</code></pre><p>ترجع للقائمة في الحالتين.</p></li></ol></article><article id="f-reports"><header><h4 dir="ltr">reports()</h4></header>
+<p class="what">صفحة التقارير: ستة تقارير بفترة تختارها.</p><dl><div><dt>تاخذ</dt><dd>نوع التقرير والتاريخين من الرابط</dd></div><div><dt>ترجّع</dt><dd>صفحة reports.html</dd></div></dl><ol><li><pre dir="ltr"><code><i>470</i>key = request.args.get(&quot;r&quot;, &quot;location&quot;)
+<i>471</i>if key not in REPORTS:
+<i>472</i>    key = &quot;location&quot;</code></pre><p>أي تقرير؟ إذا الاسم غلط تعرض تقرير المواقع.</p></li><li><pre dir="ltr"><code><i>473</i>date_from = request.args.get(&quot;from&quot;) or (datetime.now() - timedelta(days=30)).strftime(&quot;%Y-%m-%d&quot;)
+<i>474</i>date_to = request.args.get(&quot;to&quot;) or datetime.now().strftime(&quot;%Y-%m-%d&quot;)</code></pre><p>إذا ما اخترت تاريخ تاخذ آخر 30 يوم.</p></li><li><pre dir="ltr"><code><i>475</i>title, sql = REPORTS[key]
+<i>476</i>rows = query(sql, (date_from, date_to))</code></pre><p>تجيب الاستعلام من القاموس REPORTS وتنفذه بالتاريخين.</p></li><li><pre dir="ltr"><code><i>477</i>columns = list(rows[0].keys()) if rows else []
+<i>478</i>return render_template(&quot;reports.html&quot;, reports=REPORTS, key=key, title=title,
+<i>479</i>                       rows=rows, columns=columns, date_from=date_from, date_to=date_to)</code></pre><p>ترسل النتيجة للصفحة.</p></li></ol></article></div></div>
+
+<style>table{width:100%;border-collapse:collapse}th{text-align:start;color:var(--mut);font-weight:400}td,th{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}td bdi{font-size:14px;overflow-wrap:anywhere}
+.tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}.tr h4{font-size:16px;text-align:right;overflow-wrap:anywhere}.tr p{margin-bottom:8px}.tr b{color:var(--rt)}
+@media(max-width:760px){.tr{grid-template-columns:minmax(0,1fr)}thead{display:none}tr{display:block;padding:10px 0;border-bottom:1px solid var(--line)}td{display:block;border:0;padding:2px 0}td[data-l]::before{content:attr(data-l) ": ";color:var(--mut)}}</style>
+<div class="band" id="tables" style="background:var(--code)"><div class="in"><h2>الجداول التسعة</h2><table><thead><tr><th>الجدول</th><th>Primary Key</th><th>Foreign Key</th><th>وش فيه</th></tr></thead><tbody><tr><td><b dir="ltr">Location</b></td><td><bdi dir="ltr">LocationID</bdi></td><td><bdi dir="ltr">—</bdi></td><td>مواقع المكائن.</td></tr><tr><td><b dir="ltr">Supplier</b></td><td><bdi dir="ltr">SupplierID</bdi></td><td><bdi dir="ltr">—</bdi></td><td>الموردين. الإيميل اختياري.</td></tr><tr><td><b dir="ltr">Technician</b></td><td><bdi dir="ltr">TechnicianID</bdi></td><td><bdi dir="ltr">—</bdi></td><td>الفنيين.</td></tr><tr><td><b dir="ltr">Machine</b></td><td><bdi dir="ltr">MachineID</bdi></td><td><bdi dir="ltr">LocationID</bdi></td><td>الكود ما يتكرر. الحالة: Active أو Maintenance أو Inactive.</td></tr><tr><td><b dir="ltr">Product</b></td><td><bdi dir="ltr">ProductID</bdi></td><td><bdi dir="ltr">SupplierID</bdi></td><td>السعر أكبر من صفر.</td></tr><tr><td><b dir="ltr">MachineStock</b></td><td><bdi dir="ltr">MachineID + ProductID</bdi></td><td><bdi dir="ltr">MachineID, ProductID</bdi></td><td>أي منتج في أي مكينة. الحد الأدنى الافتراضي 5.</td></tr><tr><td><b dir="ltr">StockBatch</b></td><td><bdi dir="ltr">BatchID</bdi></td><td><bdi dir="ltr">(MachineID, ProductID)</bdi></td><td>دفعة بتاريخ انتهاء. الكمية ما تنزل تحت الصفر.</td></tr><tr><td><b dir="ltr">Sale</b></td><td><bdi dir="ltr">SaleID</bdi></td><td><bdi dir="ltr">BatchID</bdi></td><td>البيع. الدفع Cash أو Card بس.</td></tr><tr><td><b dir="ltr">Visit</b></td><td><bdi dir="ltr">VisitID</bdi></td><td><bdi dir="ltr">MachineID, TechnicianID</bdi></td><td>زيارة. النوع Refill أو Maintenance.</td></tr></tbody></table></div></div>
+<div class="band" id="triggers"><div class="in"><h2>الـ Triggers السبعة</h2><p class="lead">تشتغل لحالها داخل القاعدة. SIGNAL يعني ارفض العملية وطلّع هذي الرسالة.</p><ul class="tr"><li><h4 dir="ltr">trg_sale_before_insert</h4><b>قبل إضافة بيع</b><p>يتأكد إن المكينة شغالة، والتاريخ داخل الصلاحية، والكمية تكفي. وإذا السعر فاضي ياخذ السعر الحالي.</p><pre dir="ltr"><code><i>43</i>IF v_status &lt;&gt; &#x27;Active&#x27; THEN
+<i>44</i>    SIGNAL SQLSTATE &#x27;45000&#x27; SET MESSAGE_TEXT = &#x27;Sale rejected: machine is not Active.&#x27;;
+<i>45</i>END IF;
+<i>46</i>
+<i>47</i>IF DATE(NEW.SaleDateTime) &lt; v_loaded OR DATE(NEW.SaleDateTime) &gt; v_expiry THEN
+<i>48</i>    SIGNAL SQLSTATE &#x27;45000&#x27; SET MESSAGE_TEXT = &#x27;Sale rejected: sale date is outside the batch loaded/expiry dates.&#x27;;
+<i>49</i>END IF;
+<i>50</i>
+<i>51</i>IF NEW.Quantity &gt; v_remaining THEN
+<i>52</i>    SIGNAL SQLSTATE &#x27;45000&#x27; SET MESSAGE_TEXT = &#x27;Sale rejected: not enough units in this batch.&#x27;;
+<i>53</i>END IF;</code></pre></li><li><h4 dir="ltr">trg_sale_after_insert</h4><b>بعد إضافة بيع</b><p>ينقص الكمية من الدفعة.</p><pre dir="ltr"><code><i>67</i>UPDATE StockBatch
+<i>68</i>   SET QuantityRemaining = QuantityRemaining - NEW.Quantity
+<i>69</i> WHERE BatchID = NEW.BatchID;</code></pre></li><li><h4 dir="ltr">trg_sale_before_update</h4><b>قبل تعديل بيع</b><p>يمنع تغيير الدفعة، ويتأكد إن الزيادة متوفرة.</p><pre dir="ltr"><code><i>82</i>IF NEW.BatchID &lt;&gt; OLD.BatchID THEN
+<i>83</i>    SIGNAL SQLSTATE &#x27;45000&#x27; SET MESSAGE_TEXT = &#x27;The batch of an existing sale cannot be changed. Delete the sale and add a new one.&#x27;;
+<i>84</i>END IF;
+<i>85</i>
+<i>86</i>SELECT QuantityRemaining INTO v_remaining
+<i>87</i>  FROM StockBatch WHERE BatchID = NEW.BatchID;
+<i>88</i>
+<i>89</i>IF NEW.Quantity - OLD.Quantity &gt; v_remaining THEN
+<i>90</i>    SIGNAL SQLSTATE &#x27;45000&#x27; SET MESSAGE_TEXT = &#x27;Update rejected: not enough units in this batch.&#x27;;
+<i>91</i>END IF;</code></pre></li><li><h4 dir="ltr">trg_sale_after_update</h4><b>بعد تعديل بيع</b><p>يطبق الفرق بس على المخزون. كان 2 وصار 5؟ ينقص 3.</p><pre dir="ltr"><code><i>101</i>UPDATE StockBatch
+<i>102</i>   SET QuantityRemaining = QuantityRemaining + OLD.Quantity - NEW.Quantity
+<i>103</i> WHERE BatchID = NEW.BatchID;</code></pre></li><li><h4 dir="ltr">trg_sale_after_delete</h4><b>بعد حذف بيع</b><p>يرجع الكمية للدفعة.</p><pre dir="ltr"><code><i>113</i>UPDATE StockBatch
+<i>114</i>   SET QuantityRemaining = QuantityRemaining + OLD.Quantity
+<i>115</i> WHERE BatchID = OLD.BatchID;</code></pre></li><li><h4 dir="ltr">trg_machine_before_update</h4><b>قبل تعديل مكينة</b><p>يمنع نقل مكينة لها مبيعات لموقع ثاني، عشان تقارير المواقع القديمة تبقى صحيحة.</p><pre dir="ltr"><code><i>126</i>IF NEW.LocationID &lt;&gt; OLD.LocationID AND EXISTS (
+<i>127</i>    SELECT 1 FROM Sale s
+<i>128</i>    JOIN StockBatch b ON b.BatchID = s.BatchID
+<i>129</i>    WHERE b.MachineID = OLD.MachineID
+<i>130</i>) THEN
+<i>131</i>    SIGNAL SQLSTATE &#x27;45000&#x27; SET MESSAGE_TEXT = &#x27;This machine already has sales, so its location cannot be changed.&#x27;;
+<i>132</i>END IF;</code></pre></li><li><h4 dir="ltr">trg_batch_before_update</h4><b>قبل تعديل دفعة</b><p>يمنع تغيير مكينة أو منتج دفعة لها مبيعات.</p><pre dir="ltr"><code><i>143</i>IF (NEW.MachineID &lt;&gt; OLD.MachineID OR NEW.ProductID &lt;&gt; OLD.ProductID)
+<i>144</i>   AND EXISTS (SELECT 1 FROM Sale WHERE BatchID = OLD.BatchID) THEN
+<i>145</i>    SIGNAL SQLSTATE &#x27;45000&#x27; SET MESSAGE_TEXT = &#x27;This batch already has sales, so its machine or product cannot be changed.&#x27;;
+<i>146</i>END IF;</code></pre></li></ul></div></div>
+<div class="band" id="views" style="background:var(--code)"><div class="in"><h2>الـ Views الستة</h2><table><thead><tr><th>الاسم</th><th>وش يطلع</th><th>وين نستخدمه</th></tr></thead><tbody><tr><td><b dir="ltr">vw_SalesDetails</b></td><td>كل بيع مع اسم المكينة والموقع والمنتج والقيمة.</td><td>صفحة المبيعات والتقارير</td></tr><tr><td><b dir="ltr">vw_SellableStock</b></td><td>الكمية الصالحة للبيع لكل منتج في كل مكينة. المنتهي ما ينحسب.</td><td>صفحة Machine Stock</td></tr><tr><td><b dir="ltr">vw_LowStockAlerts</b></td><td>اللي كميته أقل من الحد الأدنى في المكائن الشغالة. مبني على اللي قبله.</td><td>الصفحة الرئيسية</td></tr><tr><td><b dir="ltr">vw_ExpiryAlerts</b></td><td>الدفعات المنتهية أو اللي باقي لها 7 أيام أو أقل.</td><td>الصفحة الرئيسية</td></tr><tr><td><b dir="ltr">vw_MachineSalesSummary</b></td><td>عدد مبيعات وإيراد كل مكينة. اللي ما باعت تطلع 0.</td><td>الصفحة الرئيسية</td></tr><tr><td><b dir="ltr">vw_VisitHistory</b></td><td>الزيارات مع اسم المكينة والفني.</td><td>صفحة الزيارات</td></tr></tbody></table></div></div>
+
+<script>{
+const FL={"sale": ["إضافة بيع", ["add_row", "get_table", "load_options", "read_form", "query", "execute", "get_connection"], "لو القاعدة رفضت، تشتغل friendly_error."], "list": ["عرض جدول", ["list_rows", "get_table", "query", "get_connection"], "البحث والفلترة يصيرون داخل list_rows."], "edit": ["تعديل سجل", ["edit_row", "get_table", "pk_from_args", "query", "read_form", "execute", "get_connection"], "مرة تفتح الفورم، ومرة تحفظ."], "del": ["حذف سجل", ["delete_row", "get_table", "execute", "get_connection"], "لو السجل مربوط بغيره، friendly_error تعرض السبب."], "home": ["فتح الموقع", ["dashboard", "query", "get_connection", "inject_tables"], "query تشتغل أربع مرات."]},tray=document.getElementById('tray'),slots=[...document.querySelectorAll('[data-f]')];
+const show=k=>{const [t,o,n]=FL[k];slots.forEach(a=>{const i=o.indexOf(a.dataset.f);a.classList.toggle('on',i>=0);a.dataset.n=i+1});tray.textContent=t+': '+o.length+' functions. '+n;document.querySelectorAll('[data-k]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k))};
+document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>show(b.dataset.k));show('sale');
+document.querySelectorAll('table').forEach(t=>{const h=[...t.rows[0].cells].map(c=>c.textContent);[...t.tBodies[0].rows].forEach(r=>[...r.cells].forEach((c,i)=>i&&(c.dataset.l=h[i])))});
+}</script></body></html>
